@@ -17,8 +17,7 @@
     "brand": "Pit Boss",
     "features": [
       "Portable pellet grill format for smaller spaces and travel.",
-      "Useful for testing rubs, smoking smaller cuts, and cooking for a small group.",
-      "Add a product image URL later to replace the generated placeholder."
+      "Useful for testing rubs, smoking smaller cuts, and cooking for a small group."
     ],
     "changefreq": "monthly",
     "priority": "0.5"
@@ -33,17 +32,13 @@
       "BBQ Accessories"
     ],
     "productType": "Outdoor Cooking Gear",
-    "description": "Recommended BBQ and outdoor cooking product for grill setup, smoker prep, and seasoning work.",
+    "description": "Check the current item, dimensions and included accessories on Amazon before choosing gear for your grill.",
     "affiliateUrl": "https://amzn.to/44SfvB8",
     "imageUrl": null,
     "imageAlt": null,
     "brand": null,
     "asin": "B0DDPP6CH2",
-    "features": [
-      "Useful candidate for the PitBlend gear library.",
-      "Affiliate short link resolves to Amazon ASIN B0DDPP6CH2.",
-      "Update title, category, description, brand, and image once exact product details are confirmed."
-    ],
+    "features": [],
     "changefreq": "monthly",
     "priority": "0.5"
   },
