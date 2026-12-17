@@ -1,5 +1,14 @@
 [
   {
+    "path": "/weekly-smoke/",
+    "title": "The Weekly Smoke",
+    "changefreq": "weekly"
+  },
+  {
+    "path": "/weekly-smoke/2026-12-17-smoked-paprika-texas-brisket-rub/",
+    "title": "Can smoked paprika earn a spot in a Texas brisket rub?"
+  },
+  {
     "path": "/articles/what-are-the-5-basic-spices-every-home-cook-needs/",
     "title": "5 Basic Spices for Cooking and How to Use Them",
     "changefreq": "monthly",

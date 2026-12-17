@@ -1,5 +1,13 @@
 # PitBlend
 
+## The Weekly Smoke
+
+Hank Pepper publishes a side-by-side seasoning experiment on Thursdays. The scheduled GitHub Actions job uses the stored voice in [Hank’s prompt](prompts/hank-pepper.md). Each issue compares a preset and an experimental swap, links to the original and inspiration recipes, and joins the homepage, archive and sitemap. Recipe weights, the comparison table and the builder links come from code. Copilot writes only the prose. Runs check the article shape, text, batch weights and links. The previous edition remains online if checks fail. A manual workflow run drafts only when the week has no published issue and never publishes.
+
+For local checks run `node --test scripts/edition.test.mjs` and `node scripts/check-site.js`. The archive lives at [The Weekly Smoke](https://pitblend.com/weekly-smoke/).
+
+## Builder
+
 A free, browser-based BBQ rub builder. Design custom dry rubs by ingredient
 percentage and get live flavor profile scoring, meat pairings, BBQ style
 matching, batch weight calculations, and a printable recipe card - no

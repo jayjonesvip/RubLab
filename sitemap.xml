@@ -247,6 +247,16 @@
   </url>
 
   <url>
+    <loc>https://pitblend.com/weekly-smoke/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pitblend.com/weekly-smoke/2026-12-17-smoked-paprika-texas-brisket-rub/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pitblend.com/articles/what-are-the-5-basic-spices-every-home-cook-needs/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

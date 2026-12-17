@@ -66,6 +66,7 @@ jobs:
           node scripts/edition.mjs apply
           node scripts/generate-ingredient-pages.js
           node scripts/check-site.js
+          node --test scripts/edition.test.mjs
           git add articles/index.json weekly-smoke sitemap.xml index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
