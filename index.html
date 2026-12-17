@@ -576,7 +576,7 @@ input[type="file"]{display:none;}
 .recipe-actions{display:flex;justify-content:flex-end;margin-top:14px;}
 
 /* ---------- Toasts ---------- */
-.toast-container{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:10px;z-index:1000;}
+.toast-container{position:fixed;bottom:22px;right:22px;max-width:calc(100% - 44px);pointer-events:none;z-index:1000;}
 .toast{
   background:var(--card-2);border:1px solid var(--accent);color:var(--text);
   padding:12px 18px;border-radius:var(--radius-sm);font-size:.85rem;box-shadow:var(--shadow);
@@ -1248,7 +1248,7 @@ function showToast(message, type){
   const container = document.getElementById("toastContainer");
   const t = el("div", "toast" + (type==="error" ? " error" : ""));
   t.textContent = message;
-  container.appendChild(t);
+  container.replaceChildren(t);
   setTimeout(()=>{
     t.classList.add("leaving");
     setTimeout(()=> t.remove(), 260);
@@ -1875,7 +1875,7 @@ function loadRecipeById(id){
   if(previewing) return;
   if(recipe.base) window.gtag?.("event", "recipe_click", {recipe_id: id, placement:"preset"});
   const msg = recipe.base
-    ? "Loaded \u201c"+recipe.name+"\u201d — tweak any slider to make it yours."
+    ? "Loaded \u201c"+recipe.name+"\u201d"
     : "Loaded \u201c"+recipe.name+"\u201d by "+(recipe.author||"a PitBlend user")+".";
   showToast(msg);
 }
