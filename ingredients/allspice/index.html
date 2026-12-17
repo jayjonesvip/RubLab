@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Allspice Flavor Profile for Seasoning Blends | PitBlend</title>
-<meta name="description" content="Allspice flavor profile for seasoning blends. Clove-like warmth with peppery, sweet-earthy depth. Learn its category, flavor impact, and recipes that use it.">
+<title>Allspice in Spice Blends – Flavor and Uses | PitBlend</title>
+<meta name="description" content="Allspice in spice blends. Clove-like warmth with peppery, sweet-earthy depth. Try 1.9 g per 100 g in Seafood Spice and adjust the recipe by weight.">
 <link rel="canonical" href="https://pitblend.com/ingredients/allspice/">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/pitblend-icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -24,7 +24,7 @@ main{padding:42px 0 56px}
 h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;margin:0 0 14px}
 .lead{font-size:1.1rem;color:var(--muted);max-width:760px;margin:0 0 28px}
 .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.grid aside{grid-row:1}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
 .card h2{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--good)}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
@@ -39,12 +39,14 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
 .pill{display:inline-flex;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:.84rem;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--accent);background:var(--accent);color:#170d08;text-decoration:none;border-radius:6px;padding:10px 13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem}
 .muted{color:var(--muted)}
-.disclosure{color:var(--faint);font-size:.78rem;margin-top:12px}
+.recipes a:hover,.recipes a:focus-visible{color:var(--text);border-color:var(--accent)}
+.disclosure{color:var(--muted);font-size:.78rem;margin-top:12px}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .ingredient-link{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .ingredient-link strong{display:block;margin-bottom:3px}
 .ingredient-link span{color:var(--muted);font-size:.86rem}
 </style>
+<script defer src="/assets/analytics.js"></script>
 </head>
 <body>
 <header class="top">
@@ -78,11 +80,12 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
         <div><span class="label">Category</span>Warm Spice</div>
         <div><span class="label">Density</span>6 g/tbsp</div>
       </div>
-      <a class="btn" href="https://amzn.to/3RAaji2" target="_blank" rel="noopener sponsored nofollow">View Product</a><p class="disclosure">Product links may be affiliate links.</p>
+      <a class="btn" data-placement="ingredient" data-item="allspice" href="https://amzn.to/3RAaji2" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a><p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </aside>
     <section class="card">
-      <h2>Used In Base Recipes</h2>
-      <div class="recipes"><span class="pill">Seafood Spice</span></div>
+      <h2>Customize a Recipe</h2>
+      <p class="muted">Each percentage shows how much allspice the recipe uses by weight.</p>
+      <div class="recipes"><a class="pill" data-placement="ingredient" data-recipe="base_seafood_spice" href="/?recipe=base_seafood_spice#builder">Seafood Spice · 1.9% →</a></div>
     </section>
   </div>
 </main>

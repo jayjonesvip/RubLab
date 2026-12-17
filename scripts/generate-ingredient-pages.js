@@ -102,6 +102,7 @@ function loadArticles() {
     .filter(entry => entry && typeof entry.path === "string" && entry.path.startsWith("/"))
     .map(entry => ({
       path: entry.path.endsWith("/") ? entry.path : `${entry.path}/`,
+      recipe: entry.recipe,
       changefreq: entry.changefreq || "monthly",
       priority: entry.priority || "0.6"
     }));
@@ -148,7 +149,7 @@ function buildSlugMap(ingredients) {
 
 function dominantFlavorText(flavor = {}) {
   const top = Object.entries(flavor)
-    .filter(([key]) => key in FLAVOR_LABELS)
+    .filter(([key]) => key in FLAVOR_LABELS && key !== "bark" && key !== "color")
     .sort((a, b) => Number(b[1] || 0) - Number(a[1] || 0))
     .slice(0, 3)
     .filter(([, value]) => Number(value) > 0)
@@ -158,6 +159,41 @@ function dominantFlavorText(flavor = {}) {
   if (top.length === 1) return `It mainly contributes ${top[0]}.`;
   return `It mainly contributes ${top.slice(0, -1).join(", ")} and ${top[top.length - 1]}.`;
 }
+
+// Keep the guide's initial recipe useful without JS and in sync with the builder.
+function updateGuideRecipe(article, recipe, ingredients) {
+  const file = path.join(ROOT, article.path, "index.html");
+  const source = fs.readFileSync(file, "utf8");
+  const block = /<!-- guide-recipe -->[\s\S]*?<!-- end guide-recipe -->/;
+  if (!recipe || !block.test(source)) throw new Error(`Missing recipe or card in ${file}`);
+  const rows = Object.entries(recipe.items).map(([key, percent]) => {
+    const { name, affiliateLink } = ingredients[key];
+    const shop = affiliateLink
+      ? `<a href="${escapeAttr(affiliateLink)}" aria-label="Shop ${escapeAttr(name)} on Amazon" data-item="${escapeAttr(key)}" data-placement="guide" target="_blank" rel="noopener sponsored nofollow">Amazon ↗</a>`
+      : "<span></span>";
+    return `        <li><span>${escapeHtml(name)}</span><span data-percent="${percent}">${percent / 2} g</span>${shop}</li>`;
+  });
+  const id = escapeAttr(recipe.id);
+  const card = `<!-- guide-recipe -->
+    <section class="guide-recipe" aria-labelledby="rub-heading">
+      <p class="eyebrow">Mix your own rub</p>
+      <h2 id="rub-heading">${escapeHtml(recipe.name)}</h2>
+      <div class="portions" role="group" aria-label="Rub batch size" hidden>
+        <span>Batch size</span>
+        <button type="button" data-grams="25" aria-pressed="false">25 g</button>
+        <button type="button" data-grams="50" aria-pressed="true">50 g</button>
+        <button type="button" data-grams="100" aria-pressed="false">100 g</button>
+      </div>
+      <ul aria-live="polite">
+${rows.join("\n")}
+      </ul>
+      <small>As an Amazon Associate I earn from qualifying purchases.</small>
+      <a class="btn" data-placement="guide" data-recipe="${id}" href="/?recipe=${id}&amp;grams=50#builder">Customize this rub →</a>
+    </section>
+    <!-- end guide-recipe -->`;
+  writeFileIfChanged(file, source.replace(block, () => card));
+}
+
 
 function pageShell({ title, description, canonicalPath, body }) {
   const canonical = `${SITE_URL}${canonicalPath}`;
@@ -187,7 +223,7 @@ main{padding:42px 0 56px}
 h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;margin:0 0 14px}
 .lead{font-size:1.1rem;color:var(--muted);max-width:760px;margin:0 0 28px}
 .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.grid aside{grid-row:1}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
 .card h2{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--good)}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
@@ -202,12 +238,14 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
 .pill{display:inline-flex;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:.84rem;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--accent);background:var(--accent);color:#170d08;text-decoration:none;border-radius:6px;padding:10px 13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem}
 .muted{color:var(--muted)}
-.disclosure{color:var(--faint);font-size:.78rem;margin-top:12px}
+.recipes a:hover,.recipes a:focus-visible{color:var(--text);border-color:var(--accent)}
+.disclosure{color:var(--muted);font-size:.78rem;margin-top:12px}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .ingredient-link{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .ingredient-link strong{display:block;margin-bottom:3px}
 .ingredient-link span{color:var(--muted);font-size:.86rem}
 </style>
+<script defer src="/assets/analytics.js"></script>
 </head>
 <body>
 <header class="top">
@@ -224,17 +262,21 @@ ${body}
 
 function ingredientPage(key, ingredient, slug, recipesUsingIngredient) {
   const productUrl = ingredient.affiliateAddToCartLink || ingredient.affiliateLink || "";
-  const description = `${ingredient.name} flavor profile for seasoning blends. ${sentence(ingredient.desc)} Learn its category, flavor impact, and recipes that use it.`;
+  const example = recipesUsingIngredient[0];
+  const usage = example
+    ? `Try ${example.items[key]} g per 100 g in ${example.name} and adjust the recipe by weight.`
+    : "See its flavor profile and estimated grams per tablespoon for homemade rubs.";
+  const description = `${ingredient.name} in spice blends. ${sentence(ingredient.desc)} ${usage}`;
   const flavorRows = Object.entries(FLAVOR_LABELS).map(([keyName, label]) => {
     const value = Math.max(0, Math.min(10, Number(ingredient.flavor?.[keyName] || 0)));
     return `<div class="bar"><span>${escapeHtml(label)}</span><div class="track"><div class="fill" style="width:${value * 10}%"></div></div><strong>${value}</strong></div>`;
   }).join("\n");
   const recipeLinks = recipesUsingIngredient.length
-    ? recipesUsingIngredient.map(recipe => `<span class="pill">${escapeHtml(recipe.name)}</span>`).join("\n")
-    : `<p class="muted">No base recipes currently use this ingredient.</p>`;
+    ? recipesUsingIngredient.map(recipe => `<a class="pill" data-placement="ingredient" data-recipe="${escapeAttr(recipe.id)}" href="/?recipe=${encodeURIComponent(recipe.id)}#builder">${escapeHtml(recipe.name)} · ${recipe.items[key]}% →</a>`).join("\n")
+    : `<p class="muted"><a href="/#builder">Build your own seasoning blend →</a></p>`;
   const productLink = productUrl
-    ? `<a class="btn" href="${escapeAttr(productUrl)}" target="_blank" rel="noopener sponsored nofollow">View Product</a><p class="disclosure">Product links may be affiliate links.</p>`
-    : `<p class="muted">No product link is set for this ingredient yet.</p>`;
+    ? `<a class="btn" data-placement="ingredient" data-item="${escapeAttr(key)}" href="${escapeAttr(productUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a><p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>`
+    : `<p class="muted"><a href="/ingredients/">Explore more seasonings →</a></p>`;
 
   const body = `<main class="wrap">
   <p class="eyebrow">${escapeHtml(ingredient.category || "Ingredient")}</p>
@@ -254,14 +296,15 @@ function ingredientPage(key, ingredient, slug, recipesUsingIngredient) {
       ${productLink}
     </aside>
     <section class="card">
-      <h2>Used In Base Recipes</h2>
+      <h2>Customize a Recipe</h2>
+${recipesUsingIngredient.length ? `      <p class="muted">Each percentage shows how much ${escapeHtml(ingredient.name.toLowerCase())} the recipe uses by weight.</p>` : ""}
       <div class="recipes">${recipeLinks}</div>
     </section>
   </div>
 </main>`;
 
   return pageShell({
-    title: `${ingredient.name} Flavor Profile for Seasoning Blends | PitBlend`,
+    title: `${ingredient.name} in Spice Blends – Flavor and Uses | PitBlend`,
     description,
     canonicalPath: `/ingredients/${slug}/`,
     body
@@ -276,7 +319,7 @@ function ingredientIndexPage(ingredients, slugMap) {
   const body = `<main class="wrap">
   <p class="eyebrow">Ingredient Library</p>
   <h1>Seasoning Ingredient Flavor Profiles</h1>
-  <p class="lead">Browse PitBlend ingredients by flavor, category, and seasoning role. Each page is generated from the ingredient data used by the blend builder.</p>
+  <p class="lead">Compare flavors and estimated weights per tablespoon. Pick a spice to see how much to use in a blend.</p>
   <section class="list">${links}</section>
 </main>`;
 
@@ -291,32 +334,27 @@ function ingredientIndexPage(ingredients, slugMap) {
 function productPage(product) {
   const image = product.imageUrl
     ? `<img src="${escapeAttr(product.imageUrl)}" alt="${escapeAttr(product.imageAlt || product.title)}" style="display:block;max-width:100%;height:auto;border-radius:8px">`
-    : `<div style="width:100%;min-height:220px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:800;background:var(--panel2)">Image pending</div>`;
+    : "";
   const features = Array.isArray(product.features) && product.features.length
     ? `<ul>${product.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join("\n")}</ul>`
-    : `<p class="muted">More product notes can be added in products.json.</p>`;
+    : "";
   const body = `<main class="wrap">
   <p class="eyebrow">${escapeHtml(product.category)}</p>
   <h1>${escapeHtml(product.title)}</h1>
   <p class="lead">${escapeHtml(sentence(product.description))}</p>
   <div class="grid">
-    <section class="card" style="min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-      ${image}
-    </section>
+${image ? `    <section class="card">${image}</section>` : ""}
     <aside class="card">
       <h2>Product Details</h2>
       <div class="meta">
         <div><span class="label">Category</span>${escapeHtml(product.category)}</div>
         <div><span class="label">Type</span>${escapeHtml(product.productType || "Gear")}</div>
       </div>
-      <div class="recipes">${product.categories.map(category => `<span class="pill">${escapeHtml(category)}</span>`).join("\n")}</div>
-      <a class="btn" href="${escapeAttr(product.affiliateUrl)}" target="_blank" rel="noopener sponsored nofollow">View Product</a>
-      <p class="disclosure">Product links may be affiliate links.</p>
+      <div class="recipes" style="margin-bottom:18px">${product.categories.map(category => `<span class="pill">${escapeHtml(category)}</span>`).join("\n")}</div>
+      <a class="btn" data-placement="product" data-item="${escapeAttr(product.slug)}" href="${escapeAttr(product.affiliateUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a>
+      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </aside>
-    <section class="card">
-      <h2>Why It Is Listed</h2>
-      ${features}
-    </section>
+${features ? `    <section class="card"><h2>What to consider</h2>${features}</section>` : ""}
   </div>
 </main>`;
 
@@ -336,13 +374,13 @@ function productIndexPage(products) {
   const body = `<main class="wrap">
   <p class="eyebrow">Gear Picks</p>
   <h1>BBQ and Grilling Product Picks</h1>
-  <p class="lead">Browse PitBlend product picks for grills, smokers, pellets, brushes, jars, and outdoor cooking gear. Product pages are generated from products.json.</p>
+  <p class="lead">Choose a grill or smoker for your next cook, or find jars for your homemade rubs.</p>
   <section class="list">${links}</section>
 </main>`;
 
   return pageShell({
     title: "BBQ and Grilling Product Picks | PitBlend",
-    description: "Browse PitBlend product picks for grills, smokers, pellets, brushes, jars, and outdoor cooking gear with affiliate product links.",
+    description: "Compare grills and smokers for your next cook and find spice jars for homemade seasoning blends.",
     canonicalPath: "/products/",
     body
   });
@@ -401,12 +439,28 @@ ${productUrls ? "\n" + productUrls : ""}
   writeFileIfChanged(SITEMAP_PATH, sitemap);
 }
 
+// Keep the standalone builder and hosted version on identical ingredient
+// scores, densities, affiliate destinations and recipe percentages.
+function updateBuilderSeeds(ingredients, recipes) {
+  const file = path.join(ROOT, "index.html");
+  const source = normalizeNewlines(fs.readFileSync(file, "utf8"));
+  const inline = value => JSON.stringify(value).replace(/</g, "\\u003c");
+  const library = Object.entries(ingredients).map(([key, ing]) => "  " + inline(key) + ": " + inline(ing));
+  const presets = recipes.map(recipe => "  " + inline(recipe));
+  const updated = source
+    .replace(/const SEED_INGREDIENTS = \{[\s\S]*?\n\};/, () => "const SEED_INGREDIENTS = {\n" + library.join(",\n") + "\n};")
+    .replace(/const SEED_BASE_RECIPES = \[[\s\S]*?\n\];/, () => "const SEED_BASE_RECIPES = [\n" + presets.join(",\n") + "\n];");
+  writeFileIfChanged(file, updated);
+}
+
+
 function main() {
   const ingredients = readJson(INGREDIENTS_PATH);
   const recipes = loadRecipes();
   const articles = loadArticles();
   const products = loadProducts();
   const slugMap = buildSlugMap(ingredients);
+  updateBuilderSeeds(ingredients, recipes);
 
   fs.mkdirSync(INGREDIENTS_DIR, { recursive: true });
   writeFileIfChanged(path.join(INGREDIENTS_DIR, "index.html"), ingredientIndexPage(ingredients, slugMap));
@@ -429,6 +483,11 @@ function main() {
     });
   }
 
+  for (const article of articles) {
+    if (article.recipe) {
+      updateGuideRecipe(article, recipes.find(recipe => recipe.id === article.recipe), ingredients);
+    }
+  }
   writeSitemap(slugMap, articles, products);
   console.log(`Generated ${Object.keys(ingredients).length} ingredient pages, ${products.length} product pages and sitemap.xml`);
 }

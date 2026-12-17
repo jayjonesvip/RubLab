@@ -1,27 +1,29 @@
 [
   {
     "path": "/articles/what-are-the-5-basic-spices-every-home-cook-needs/",
-    "title": "What Are the 5 Basic Spices Every Home Cook Needs?",
+    "title": "5 Basic Spices for Cooking and How to Use Them",
     "changefreq": "monthly",
     "priority": "0.6"
   },
   {
     "path": "/articles/how-do-you-know-which-seasonings-go-together/",
-    "title": "How Do You Know Which Seasonings Go Together?",
+    "title": "What Seasonings Go Together? A Guide by Food",
     "changefreq": "monthly",
     "priority": "0.6"
   },
   {
     "path": "/articles/how-long-should-dry-rub-sit-on-brisket-before-smoking/",
-    "title": "How Long Should You Let Dry Rub Sit on Brisket Before Smoking?",
+    "title": "How Long Before Smoking Should You Rub Brisket?",
     "changefreq": "monthly",
-    "priority": "0.6"
+    "priority": "0.6",
+    "recipe": "base_texas_brisket"
   },
   {
     "path": "/articles/should-you-use-a-binder-for-dry-rub/",
-    "title": "Should You Use a Binder for Dry Rub?",
+    "title": "Do You Need a Binder for Dry Rub? Mustard, Oil or None",
     "changefreq": "monthly",
-    "priority": "0.6"
+    "priority": "0.6",
+    "recipe": "base_sweet_rib"
   },
   {
     "path": "/articles/celtic-sea-salt-in-water-myth-or-real/",
@@ -31,7 +33,7 @@
   },
   {
     "path": "/articles/how-to-bloom-spices-in-hot-oil/",
-    "title": "How to Bloom Spices in Hot Oil",
+    "title": "How to Bloom Spices in Oil Without Burning Them",
     "changefreq": "monthly",
     "priority": "0.6"
   }

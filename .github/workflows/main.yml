@@ -13,4 +13,5 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/generate-ingredient-pages.js
+      - run: node scripts/check-site.js
       - run: git diff --exit-code

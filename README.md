@@ -51,7 +51,7 @@ Each ingredient has two affiliate fields:
 Leave both fields as `null` when there is no affiliate URL. When either field
 contains an `http` or `https` URL, the Recipe Card shows a purchase button for
 that ingredient. `affiliateAddToCartLink` is preferred and renders as
-`Add to Cart`; otherwise `affiliateLink` renders as `Buy`.
+`Add to Cart`; otherwise `affiliateLink` displays the Amazon link.
 
 If fetch is not available, the app falls back to the embedded ingredient seed
 inside `index.html` so opening the file directly still works.
@@ -69,7 +69,7 @@ After adding or changing ingredients, run:
 node scripts/generate-ingredient-pages.js
 ```
 
-Then commit the updated `ingredients/` pages and `sitemap.xml`. This keeps
+Then commit the regenerated pages, including the embedded builder data and any guide recipes. This keeps
 GitHub Pages fully static while avoiding hand-written HTML for each
 ingredient.
 
@@ -109,10 +109,15 @@ then visit `http://localhost:8000/`.
 2. In the repo settings, enable **GitHub Pages** for the branch/folder you pushed to.
 3. Your app will be live at `https://<your-username>.github.io/<repo-name>/`.
 
-Before deploying, update the placeholder URLs in `index.html`'s `<head>`
-(canonical link, Open Graph tags, Twitter Card tags, and the JSON-LD `url`
-field) from `https://pitblend.app/` to your real domain, and add a 1200x630
-`og-image.png` for social link previews.
+## Guided recipes and analytics
+
+Run `node scripts/generate-ingredient-pages.js` and `node scripts/check-site.js` after changing ingredients, recipes, articles or gear. The generator updates both offline data sets in index.html and the recipe cards marked in the brisket and binder guides. Public preset links accept a base recipe ID and an optional batch size of 25, 50 or 100 grams, e.g. `/?recipe=base_texas_brisket&grams=50#builder`. Opening a link previews a preset. Editing the mix replaces the current draft.
+
+The profile is an estimate. Each 0–10 value is a weight-adjusted average of the ingredient ratings, rounded to one decimal. The radar, bars, preview and recipe summary share those values. Totals other than 100% still show the relative flavor profile, while weights reflect the entered percentages. Auto Balance allocates tenths by largest remainder. Pairings use ingredient-based style matches first and flavor affinity second. The numbers are suggestions, not probabilities.
+
+The shared tag loads only on pitblend.com and www.pitblend.com. Use `affiliate_click` as the primary signal of shopping intent. Mark it as a key event in the PitBlend GA4 property. The event includes `item_id`, `placement` and `link_domain`. Neither orders nor revenue can be inferred from a click. Compare sales separately in Amazon Associates.
+
+Secondary events include `recipe_click`, `batch_select` (article cards), `guided_recipe_complete`, `shopping_list_click`, `recipe_print` (opens print dialog) and `recipe_export`. Compare search clicks and impressions by landing page in Search Console, then compare affiliate clicks per landing session in Analytics. Page tracking outside the builder begins with this release, so earlier Analytics traffic is incomplete.
 
 ## Adding a new base recipe
 

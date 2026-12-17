@@ -1,23 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT2ZSV299F"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DT2ZSV299F');
-</script>
-  
 <meta charset="UTF-8">
+<script defer src="assets/analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===================== Primary SEO ===================== -->
-<title>PitBlend — Free Seasoning Blend Builder & Flavor Profile Calculator</title>
+<title>Free BBQ Rub Calculator &amp; Spice Blend Builder | PitBlend</title>
 
-<meta name="description" content="Build custom seasoning blends online for free. Adjust ingredient percentages and instantly preview flavor, heat, salt, sweetness, texture, food pairings, batch weights, and a printable recipe card. No signup required.">
+<meta name="description" content="Make a dry rub for brisket, ribs or chicken. Adjust heat and sweetness, calculate grams or spoon measures, and print your recipe for free. No sign-up.">
 <meta name="keywords"  content="seasoning blend builder, seasoning blend calculator, custom seasoning recipe, spice blend calculator, flavor profile calculator, homemade seasoning blend, spice recipe generator, dry rub calculator, BBQ rub builder, custom BBQ rub recipe, meat seasoning calculator">
 <meta name="author" content="PitBlend">
 <meta name="robots" content="index, follow">
@@ -28,21 +19,19 @@
 <!-- ===================== Open Graph / Facebook ===================== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PitBlend">
-<meta property="og:title" content="PitBlend — Free Seasoning Blend Builder & Flavor Profile Calculator">
-<meta property="og:description" content="Build your perfect seasoning blend. Adjust every ingredient by percentage and instantly preview its flavor, heat, texture, food pairings, and batch weights—free with no signup.">
+<meta property="og:title" content="Free BBQ Rub Calculator &amp; Spice Blend Builder | PitBlend">
+<meta property="og:description" content="Build your own dry rub. Adjust every ingredient by percentage and instantly preview its flavor, heat, texture, food pairings, and batch weights—free with no signup.">
 <meta property="og:url" content="https://pitblend.com/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://pitblend.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PitBlend seasoning blend builder and flavor profile calculator">
+<meta property="og:image" content="https://pitblend.com/assets/pitblend-icon.png">
+<meta property="og:image:alt" content="PitBlend logo">
 
   <!-- ===================== Twitter Card ===================== -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PitBlend — Free Seasoning Blend Builder & Flavor Profile Calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free BBQ Rub Calculator &amp; Spice Blend Builder | PitBlend">
 <meta name="twitter:description" content="Create custom seasoning blends and instantly preview flavor, heat, texture, food pairings, and batch weights—free with no signup.">
-<meta name="twitter:image" content="https://pitblend.com/og-image.png">
-<meta name="twitter:image:alt" content="PitBlend seasoning blend builder and flavor profile calculator">
+<meta name="twitter:image" content="https://pitblend.com/assets/pitblend-icon.png">
+<meta name="twitter:image:alt" content="PitBlend logo">
 
 <!-- ===================== Icons ===================== -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -93,7 +82,7 @@
   --accent-glow:rgba(217,94,22,.22);
   --text:#ffffff;
   --text-dim:#b3b3b3;
-  --text-faint:#808080;
+  --text-faint:#aaa;
   --good:#5cd68a;
   --warn:#f2b23d;
   --bad:#e8503f;
@@ -131,11 +120,11 @@ button{font-family:inherit;}
 
 /* ---------- Header ---------- */
 header.site-header{
-  padding:36px 24px 28px;
+  padding:18px 24px;
   border-bottom:1px solid var(--border-soft);
   background:var(--bg-2);
 }
-.header-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:auto minmax(320px, 1fr) auto;align-items:center;gap:36px;}
+.header-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns: minmax(140px,220px) minmax(240px,1fr) auto;align-items:center;gap:36px;}
 .logo-block{min-width:0;}
 .logo{
   margin:0;
@@ -144,7 +133,7 @@ header.site-header{
 }
 .logo img{
   display:block;
-  width:min(440px, 100%);
+  width:min(220px, 100%);
   height:auto;
 }
 .sr-only{
@@ -157,9 +146,38 @@ header.site-header{
   border:0;
 }
 .header-copy{display:flex;flex-direction:column;gap:10px;max-width:520px;min-width:0;}
-.tagline{font-size:1.05rem;color:var(--text-dim);font-weight:500;}
-.subdesc{font-size:.92rem;color:var(--text-faint);max-width:520px;}
-.header-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.tagline{font-size:1.35rem;font-weight:700;margin:0;}
+.subdesc{margin:0;font-size:.92rem;color:var(--text-dim);max-width:520px;}
+.header-actions,.blend-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.header-actions a,.blend-actions a{text-decoration:none;}
+.blend-actions{margin:0 0 16px;}
+.blend-actions .btn-primary,.header-actions .btn-primary{background:var(--accent-light);}
+#builder,#batch,#recipe,#flavor{scroll-margin-top:16px;}
+#blendTitle{overflow-wrap:anywhere;}
+#previousBlend{color:var(--text-dim);font-size:.86rem;}
+#shopDisclosure{color:var(--text-dim);font-size:.78rem;}
+.import-export{padding-bottom:14px;}
+.col-left,.col-right{min-width:0;}
+@media(max-width:720px){
+  .site-header .header-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;}
+  .site-header .header-copy{grid-column:1/-1;grid-row:2;gap:3px;}
+  .site-header .tagline{font-size:1.12rem;}
+  .site-header .subdesc{font-size:.85rem;}
+  .logo img{width:min(150px,100%);}
+  .wrap{padding:0 12px 40px;}
+  .site-header .header-actions .btn{padding:12px 13px;}
+  .main-grid .card,.bottom-grid .card{padding:14px;}
+  .main-grid .recipe-card{padding:10px;}
+  .ing-row .ing-cat-badge{display:none;}
+  .ing-controls input[type="range"],.search-row input[type="text"]{min-width:0;}
+  .total-indicator .total-track{margin:0;}
+  .main-grid .total-indicator{gap:8px;padding:12px;}
+  .recipe-table{overflow-wrap:anywhere;}
+  .main-grid .recipe-affiliate-btn{padding:8px 5px;}
+  .main-grid .batch-table td,.main-grid .batch-table th{padding:6px 3px;}
+  .main-grid .profile-layout{grid-template-columns:minmax(0,1fr);}
+  [data-tip]:hover::after,[data-tip]:focus-visible::after{display:none;}
+}
 
 /* ---------- Testimonials ---------- */
 .testimonials{
@@ -263,11 +281,6 @@ header.site-header{
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
 
 /* ---------- Presets bar ---------- */
-.presets{
-  max-width:1320px;margin:0 auto;padding:20px 24px 0;
-  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-}
-.presets .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-faint);font-weight:700;margin-right:4px;}
 .preset-btn{
   border:1px solid var(--border);
   background:var(--card);
@@ -280,21 +293,6 @@ header.site-header{
 }
 .preset-btn:hover{border-color:var(--accent);background:var(--card-2);}
 .preset-dot{width:7px;height:7px;background:var(--accent);}
-.article-callout{
-  max-width:1320px;margin:14px auto 0;padding:0 24px;
-}
-.article-callout-inner{
-  border:1px solid var(--border-soft);
-  background:var(--card);
-  border-radius:var(--radius-sm);
-  padding:16px 18px;
-  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
-}
-.article-callout h2{
-  font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:4px;
-}
-.article-callout p{color:var(--text-muted);margin:0;font-size:.92rem;}
-.article-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;}
 .article-guide{
   display:inline-flex;align-items:center;
   border:1px solid var(--border);
@@ -306,10 +304,7 @@ header.site-header{
   font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;
 }
 .article-guide:hover{border-color:var(--accent);color:var(--accent);}
-@media (max-width:720px){
-  .article-callout-inner{align-items:flex-start;flex-direction:column;}
-  .article-links{justify-content:flex-start;}
-}
+
 
 /* ---------- Main grid ---------- */
 .main-grid{
@@ -455,14 +450,14 @@ header.site-header{
 
 /* ---------- Summary / warnings ---------- */
 .summary-text{font-size:1.02rem;line-height:1.65;color:var(--text);}
-.style-match{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-soft);}
+.style-match{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-soft);}
 .style-badge{
   font-family:'Oswald';font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;
   padding:8px 16px;border-radius:var(--radius-sm);
   background:var(--accent);color:#181008;
   flex-shrink:0;
 }
-.style-explain{font-size:.85rem;color:var(--text-dim);}
+.style-explain{flex:1 1 180px;font-size:.85rem;color:var(--text-dim);}
 
 .feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 @media (max-width:640px){.feedback-grid{grid-template-columns:1fr;}}
@@ -603,6 +598,59 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   white-space:nowrap;border:1px solid var(--border);z-index:50;pointer-events:none;
 }
 
+/* Guided recipe preview */
+#walkthrough{
+  width:min(492px,94vw);max-height:92dvh;overflow:auto;color:var(--text);
+  margin:auto;padding:clamp(16px,4vw,28px);background:var(--card);
+  border:1px solid var(--border);border-top:3px solid var(--accent-light);border-radius:6px;
+}
+#walkthrough::backdrop{background:rgba(0,0,0,.78);}
+.walk-top,.walk-actions,.walk-row,.walk-choice,.walk-sizes{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.walk-top,#walkBody .walk-caption{font-size:.75rem;text-transform:uppercase;font-weight:700;letter-spacing:.09em;color:var(--accent-light);}
+#walkClose{background:none;color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;border:0;width:40px;height:40px;}
+#walkTitle{font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.2;outline:none;}
+#walkBody p{color:var(--text-dim);font-size:.94rem;margin:12px 0 16px;}
+.walk-choice,.walk-sizes button{
+  background:var(--bg-2);border:1px solid var(--border);color:var(--text);padding:14px;
+  text-align:left;width:100%;margin:8px 0;border-radius:4px;font-size:1rem;cursor:pointer;
+}
+.walk-choice span{display:block;color:var(--text-dim);font-size:.85rem;margin-top:3px;}
+.walk-choice::after{content:"→";color:var(--accent-light);}
+.walk-choice:hover,.walk-sizes button:hover,.walk-sizes [aria-pressed="true"]{border-color:var(--accent-light);background:#34261d;}
+.walk-sizes button{text-align:center;padding:11px 4px;font-weight:bold;font-size:.87rem;}
+.walk-sizes [aria-pressed="true"]{color:#ffac74;}
+.walk-actions{margin-top:20px;flex-wrap:wrap;}
+.walk-row{font-size:.9rem;padding:7px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;}
+.walk-row strong{color:#ffc08d;}
+.walk-actions .btn{min-height:44px;}
+.walk-actions .btn-primary{background:var(--accent-light);}
+.walk-actions [hidden]{display:none;}
+#walkBody .walk-caption{margin-bottom:4px;}
+#walkBody .walk-note{font-size:.81rem;margin-bottom:0;}
+#wizardBtn:disabled{cursor:progress;}
+.nav-drawers{max-width:1320px;margin:0 auto;padding:14px 24px 0;display:flex;position:relative;gap:10px;}
+.nav-drawers summary{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
+.nav-drawers details[open] summary,.nav-drawers summary:hover{border-color:var(--accent);color:var(--accent-light);}
+.nav-drawers summary:focus-visible{outline:2px solid var(--accent-light);}
+.nav-drawers .drawer{position:absolute;z-index:5;top:100%;left:24px;right:24px;max-width:950px;max-height:55dvh;overflow:auto;background:var(--bg-2);box-shadow:var(--shadow);padding:12px;border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;}
+.nav-drawers .drawer>*{min-height:42px;}
+
+@media(max-width:720px){
+  .nav-drawers{padding:12px 12px 0;}
+  .nav-label{display:none;}
+  .blend-actions .btn{padding:11px 10px;font-size:.74rem;}
+  .blend-actions .btn-primary{flex-basis:100%;text-align:center;}
+  .blend-actions .btn:not(.btn-primary){flex:1;text-align:center;}
+  .blend-actions #previousBlend{flex-basis:100%;}
+  .main-grid .style-badge{max-width:100%;white-space:normal;font-family:Oswald,system-ui,sans-serif;}
+  .nav-drawers details{flex:1;}
+  .nav-drawers summary{padding:10px 5px;font-size:.76rem;text-align:center;}
+  .nav-drawers .drawer{left:12px;right:12px;}
+  .nav-drawers .drawer>*{width:100%;}
+  .main-grid{margin-top:12px;}
+}
+
+
 /* ---------- Print ---------- */
 @media print{
   body *{visibility:hidden;}
@@ -610,10 +658,11 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   #recipeCardPrintArea{position:absolute;top:0;left:0;width:100%;background:#fff;color:#111;padding:20px;}
   #recipeCardPrintArea .recipe-card{border:none;background:#fff;}
   #recipeCardPrintArea .notes-field{border:1px solid #999;}
-  #recipeCardPrintArea .recipe-actions, #recipeCardPrintArea .recipe-affiliate-btn, #recipeCardPrintArea .recipe-unit-row{display:none;}
+  #shopDisclosure, #recipeCardPrintArea .recipe-actions, #recipeCardPrintArea .recipe-affiliate-btn, #recipeCardPrintArea .recipe-unit-row{display:none;}
 }
 
 @media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
   *{animation-duration:.001s !important;transition-duration:.001s !important;}
 }
 </style>
@@ -627,49 +676,52 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   <div class="header-inner">
     <div class="logo-block">
       <h1 class="logo">
-        <span class="sr-only">PitBlend</span>
+        <span class="sr-only">PitBlend BBQ rub calculator and seasoning blend builder</span>
         <img src="assets/pitblend-logo-badge.png" alt="PitBlend logo" aria-hidden="true">
       </h1>
     </div>
     <div class="header-copy">
-      <p class="tagline">Build your perfect seasoning blend.</p>
-      <p class="subdesc">Dial in every ingredient by weight and instantly preview the flavor, heat, texture, and best food pairings—before you mix a single batch.</p>
+      <p class="tagline">Build your own dry rub</p>
+      <p class="subdesc">Choose your meat, adjust the flavor and get a printable recipe. Free, with no sign-up.</p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-danger" id="resetBtn" data-tip="Clear the blend back to empty">Reset Blend</button>
+      <button class="btn btn-primary" id="wizardBtn" aria-haspopup="dialog" disabled>Guide me →</button>
     </div>
   </div>
 </header>
 
-<section class="testimonials" aria-label="Customer testimonials">
-  <div class="testimonial-carousel">
-    <div class="testimonial-track" id="testimonialTrack" aria-live="polite"></div>
-    <div class="testimonial-dots" id="testimonialDots" aria-label="Choose testimonial"></div>
-  </div>
-</section>
-
-<div class="presets">
-  <span class="label">Base recipes — load one, then tweak every slider:</span>
-  <div id="baseRecipeBar" class="preset-bar-inner" style="display:contents;"></div>
-</div>
-
-<section class="article-callout" aria-labelledby="articleCalloutHeading">
-  <div class="article-callout-inner">
-    <div>
-      <h2 id="articleCalloutHeading">Seasoning Guides</h2>
-      <p>Practical spice basics, BBQ prep notes, and gear picks before you start moving sliders.</p>
-    </div>
-    <div class="article-links">
+<nav class="nav-drawers" aria-label="Recipe library">
+  <details name="library">
+    <summary>Base recipes</summary>
+    <div class="drawer" id="baseRecipeBar"></div>
+  </details>
+  <details name="library">
+    <summary><span class="nav-label">Seasoning </span>Guides</summary>
+    <div class="drawer">
       <a class="article-guide" href="/articles/what-are-the-5-basic-spices-every-home-cook-needs/">5 Basic Spices</a>
       <a class="article-guide" href="/articles/how-do-you-know-which-seasonings-go-together/">Seasoning Pairings</a>
       <a class="article-guide" href="/articles/how-long-should-dry-rub-sit-on-brisket-before-smoking/">Brisket Rub Timing</a>
       <a class="article-guide" href="/articles/should-you-use-a-binder-for-dry-rub/">Rub Binders</a>
       <a class="article-guide" href="/articles/how-to-bloom-spices-in-hot-oil/">Bloom Spices</a>
       <a class="article-guide" href="/articles/celtic-sea-salt-in-water-myth-or-real/">Salt Water Myth</a>
+      <a class="article-guide" href="/ingredients/">Ingredient library</a>
       <a class="article-guide" href="/products/">Gear Picks</a>
     </div>
+  </details>
+</nav>
+
+<dialog id="walkthrough" aria-labelledby="walkTitle">
+  <div class="walk-top">
+    <span id="walkStep"></span>
+    <button type="button" id="walkClose" aria-label="Close recipe guide">×</button>
   </div>
-</section>
+  <h2 id="walkTitle" tabindex="-1"></h2>
+  <div id="walkBody"></div>
+  <div class="walk-actions">
+    <button class="btn" id="walkBack">Back</button>
+    <button class="btn btn-primary" id="walkNext">Next</button>
+  </div>
+</dialog>
 
 <main class="wrap" id="builder">
   <div class="main-grid">
@@ -679,10 +731,16 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 
       <section class="card" aria-labelledby="builderHeading">
         <div class="card-head">
-          <h2 id="builderHeading">Blend Builder</h2>
+          <h2 id="builderHeading"><span id="blendTitle">Blend Builder</span></h2>
           <span class="hint">Percentages are by weight</span>
         </div>
 
+        <div class="blend-actions">
+          <a class="btn btn-primary" href="#recipe">Recipe &amp; shopping list ↓</a>
+          <a class="btn" href="#batch" id="batchLink">Batch size</a>
+          <a class="btn" href="#flavor">Flavor ↓</a>
+          <a href="/#builder" id="previousBlend" hidden>Return to previous blend</a>
+        </div>
         <div id="totalIndicator" class="total-indicator total-ok" role="status" aria-live="polite">
           <div>
             <div class="total-label">Total</div>
@@ -692,13 +750,14 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
           <button class="btn btn-sm" id="autoBalanceBtn" data-tip="Proportionally scale ingredients to 100%">Auto Balance</button>
         </div>
 
+        <div class="active-list" id="activeList"></div>
+
         <div class="import-export" aria-label="Import or export blend JSON">
           <button class="btn btn-sm" id="exportBtn">Export JSON</button>
           <button class="btn btn-sm" id="importBtn">Import JSON</button>
+          <button class="btn btn-sm btn-danger" id="resetBtn">Reset Blend</button>
           <input type="file" id="importFile" accept="application/json">
         </div>
-
-        <div class="active-list" id="activeList"></div>
 
         <div style="margin-top:18px;">
           <div class="card-head" style="margin-bottom:10px;">
@@ -712,7 +771,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
         </div>
       </section>
 
-      <section class="card" aria-labelledby="batchHeading">
+      <section class="card" id="batch" aria-labelledby="batchHeading">
         <div class="card-head">
           <h2 id="batchHeading">Batch Calculator</h2>
           <span class="hint">Weigh out your finished blend</span>
@@ -738,15 +797,16 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
     <!-- RIGHT COLUMN -->
     <div class="col-right">
 
-      <section class="card" aria-labelledby="profileHeading">
+      <section class="card" id="flavor" aria-labelledby="profileHeading">
         <div class="card-head">
           <h2 id="profileHeading">Flavor Profile</h2>
-          <span class="hint">Live, weighted by percentage</span>
+          <span class="hint">Estimated intensity · 0–10</span>
         </div>
         <div class="profile-layout">
-          <div class="radar-wrap"><svg id="radarChart" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Radar chart of flavor profile"></svg></div>
+          <div class="radar-wrap"><svg id="radarChart" width="200" height="200" viewBox="-13 -13 226 226" role="img" aria-label="Radar chart of flavor profile"></svg></div>
           <div class="bars" id="barsList"></div>
         </div>
+        <p class="batch-note">Scores average ingredient ratings by weight. Bark and color estimate appearance. Grind, cooking method and chile variety can change the result.</p>
       </section>
 
       <section class="card" aria-labelledby="summaryHeading">
@@ -774,16 +834,16 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 
       <section class="card" aria-labelledby="meatHeading">
         <div class="card-head">
-          <h2 id="meatHeading">Meat Compatibility</h2>
-          <span class="hint">Top 3 highlighted</span>
+          <h2 id="meatHeading">Suggested Pairings</h2>
+          <span class="hint">Style and flavor estimates · top 3 highlighted</span>
         </div>
         <div class="meat-grid" id="meatGrid"></div>
       </section>
 
-      <section class="card" aria-labelledby="recipeHeading">
+      <section class="card" id="recipe" aria-labelledby="recipeHeading">
         <div class="card-head">
-          <h2 id="recipeHeading">Recipe Card</h2>
-          <span class="hint">Printable</span>
+          <h2 id="recipeHeading">Recipe &amp; Shopping List</h2>
+          <a class="btn btn-sm" href="#builder">Edit blend ↑</a>
         </div>
         <div id="recipeCardPrintArea">
           <div class="recipe-card" id="recipeCard">
@@ -797,6 +857,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
                 <button type="button" data-recipe-unit="volume" aria-pressed="false">Tbsp</button>
               </div>
             </div>
+            <p id="shopDisclosure" hidden>Need a spice? As an Amazon Associate I earn from qualifying purchases.</p>
             <table class="recipe-table" id="rcTable"></table>
             <p class="summary-text" id="rcSummary"></p>
             <p class="recipe-sub" id="rcMeats"></p>
@@ -821,7 +882,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
         <h2 id="communityHeading">Community Recipes</h2>
         <span class="hint" id="communityModeHint">Visible to everyone using this app</span>
       </div>
-      <p style="font-size:.8rem;color:var(--text-faint);margin:-6px 0 14px;">Load someone else's blend, "doctor" it with your own tweaks, then share your version back — it's saved as a new recipe so the original stays intact.</p>
+      <p id="saveHelp" style="font-size:.8rem;color:var(--text-faint);margin:-6px 0 14px;">Load someone else's blend, "doctor" it with your own tweaks, then share your version back — it's saved as a new recipe so the original stays intact.</p>
       <div class="save-row">
         <input type="text" id="communityNameInput" placeholder="Recipe name…">
         <input type="text" id="communityAuthorInput" placeholder="Your name (optional)" style="max-width:180px;">
@@ -832,7 +893,14 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   </div>
 </main>
 
-<footer class="site-footer">PitBlend — experiment with confidence before you mix. All calculations run locally in your browser; nothing leaves your device.</footer>
+<section class="testimonials" aria-label="Customer testimonials">
+  <div class="testimonial-carousel">
+    <div class="testimonial-track" id="testimonialTrack" aria-live="polite"></div>
+    <div class="testimonial-dots" id="testimonialDots" aria-label="Choose testimonial"></div>
+  </div>
+</section>
+
+<footer class="site-footer">PitBlend — experiment with confidence before you mix. Calculations run in your browser. We use Google Analytics to measure site activity and affiliate clicks.</footer>
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -847,95 +915,58 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 ========================================================= */
 let INGREDIENTS = {};
 const SEED_INGREDIENTS = {
-  kosherSalt:     { name:"Kosher Salt",      category:"Base / Salt",   desc:"Pure salty backbone; sharpens every other flavor.", density:15,
-    affiliateLink:"https://example.com/test-kosher-salt", affiliateAddToCartLink:null,
-    flavor:{salt:10,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:3,herb:0,earthy:0,bark:2,color:0} },
-  seaSalt:        { name:"Sea Salt",         category:"Base / Salt",   desc:"Clean mineral salinity with a slightly firmer bite than kosher salt.", density:18,
-    flavor:{salt:10,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:3,herb:0,earthy:0,bark:2,color:0} },
-  celticSeaSalt:  { name:"Celtic Sea Salt",  category:"Base / Salt",   desc:"Coarse mineral sea salt with clean salinity and a subtle briny finish.", density:18,
-    affiliateLink:"https://amzn.to/4glgGPP", affiliateAddToCartLink:null,
-    flavor:{salt:10,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:3,herb:0,earthy:1,bark:2,color:0} },
-  celerySalt:     { name:"Celery Salt",      category:"Base / Salt",   desc:"Salty celery backbone with a classic seafood-boil aroma.", density:14,
-    flavor:{salt:9,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:6,herb:2,earthy:2,bark:1,color:0} },
-  blackPepper:    { name:"Black Pepper",     category:"Pepper",        desc:"Sharp, woody bite with mild background heat.", density:6,
-    flavor:{salt:0,sweet:0,heat:3,pepper:10,garlic:0,smoke:0,savory:2,herb:0,earthy:2,bark:3,color:2} },
-  garlicPowder:   { name:"Garlic Powder",    category:"Aromatic",      desc:"Concentrated savory, roasted garlic depth.", density:9,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:10,smoke:0,savory:6,herb:1,earthy:1,bark:1,color:1} },
-  dehydratedGarlic:{ name:"Dehydrated Garlic", category:"Aromatic",    desc:"Coarser garlic pieces with a punchy allium pop and visible texture.", density:4,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:10,smoke:0,savory:6,herb:1,earthy:1,bark:1,color:1} },
-  onionPowder:    { name:"Onion Powder",     category:"Aromatic",      desc:"Sweet, savory allium base note.", density:8,
-    flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:3,smoke:0,savory:6,herb:0,earthy:1,bark:1,color:1} },
-  paprika:        { name:"Paprika",          category:"Color / Mild",  desc:"Gentle sweetness with vivid red color.", density:7,
-    flavor:{salt:0,sweet:2,heat:1,pepper:0,garlic:0,smoke:1,savory:2,herb:0,earthy:2,bark:3,color:7} },
-  smokedPaprika:  { name:"Smoked Paprika",   category:"Smoke / Color", desc:"Deep wood-smoke aroma and dark red hue.", density:7,
-    flavor:{salt:0,sweet:1,heat:1,pepper:0,garlic:0,smoke:8,savory:2,herb:0,earthy:3,bark:4,color:7} },
-  cayennePepper:  { name:"Cayenne Pepper",   category:"Heat",          desc:"Sharp, straightforward capsaicin heat.", density:6,
-    flavor:{salt:0,sweet:0,heat:10,pepper:2,garlic:0,smoke:0,savory:1,herb:0,earthy:1,bark:2,color:3} },
-  carolinaReaperPowder: {name:"Carolina Reaper Powder",category:"Extreme Heat",desc:"Extremely hot chile powder with fruity heat; measure carefully.",density:6,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:1,heat:10,pepper:2,garlic:0,smoke:0,savory:1,herb:0,earthy:2,bark:2,color:4}},
-  chiliPowder:    { name:"Chili Powder",     category:"Heat / Color",  desc:"Blended warmth with earthy, dusty color.", density:8,
-    flavor:{salt:1,sweet:2,heat:5,pepper:1,garlic:2,smoke:2,savory:3,herb:1,earthy:3,bark:3,color:5} },
-  chipotlePowder: { name:"Chipotle Powder",  category:"Heat / Smoke",  desc:"Smoky, dried-chile heat with lingering depth.", density:7,
-    flavor:{salt:0,sweet:1,heat:6,pepper:0,garlic:0,smoke:8,savory:2,herb:0,earthy:4,bark:4,color:5} },
-  brownSugar:     { name:"Brown Sugar",      category:"Sweetener",     desc:"Molasses sweetness; drives caramelized bark.", density:12,
-    flavor:{salt:0,sweet:10,heat:0,pepper:0,garlic:0,smoke:0,savory:0,herb:0,earthy:1,bark:6,color:2} },
-  whiteSugar:     { name:"White Sugar",      category:"Sweetener",     desc:"Clean, direct sweetness with fast caramelization.", density:12,
-    flavor:{salt:0,sweet:9,heat:0,pepper:0,garlic:0,smoke:0,savory:0,herb:0,earthy:0,bark:4,color:0} },
-  mustardPowder:  { name:"Mustard Powder",   category:"Tangy",         desc:"Sharp, tangy warmth — a Carolina signature.", density:6,
-    flavor:{salt:0,sweet:0,heat:3,pepper:1,garlic:0,smoke:0,savory:3,herb:0,earthy:2,bark:2,color:1} },
-  cumin:          { name:"Cumin",            category:"Earthy Spice",  desc:"Warm, earthy, slightly smoky — Southwest staple.", density:6,
-    flavor:{salt:0,sweet:0,heat:1,pepper:0,garlic:0,smoke:1,savory:3,herb:1,earthy:7,bark:2,color:2} },
-  coriander:      { name:"Coriander",        category:"Citrusy Spice", desc:"Light citrus-floral note that lifts a blend.", density:5,
-    flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:2,earthy:4,bark:1,color:1} },
-  lemonPeelPowder: {name:"Lemon Peel Powder",category:"Citrus",desc:"Bright lemon aroma and tart citrus lift for poultry, seafood, and vegetables.",density:5,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:1,herb:1,earthy:1,bark:0,color:3}},
-  oregano:        { name:"Oregano",          category:"Herb",          desc:"Peppery, slightly bitter dried herb.", density:3,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:1,smoke:0,savory:2,herb:8,earthy:2,bark:0,color:1} },
-  basil:          { name:"Dried Basil",      category:"Herb",          desc:"Sweet, leafy herb note with gentle green aroma.", density:3,
-    flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:8,earthy:1,bark:0,color:1} },
-  thyme:          { name:"Thyme",            category:"Herb",          desc:"Earthy, minty-woody herb note.", density:3,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:8,earthy:2,bark:0,color:1} },
-  marjoram:       { name:"Dried Marjoram",   category:"Herb",          desc:"Soft oregano-like herb with a sweeter floral edge.", density:3,
-    flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:8,earthy:2,bark:0,color:1} },
-  driedSavory:    { name:"Dried Savory",     category:"Herb / Savory", desc:"Peppery, thyme-like herb that adds a salt-free savory lift.", density:3,
-    flavor:{salt:0,sweet:0,heat:0,pepper:1,garlic:0,smoke:0,savory:4,herb:7,earthy:2,bark:0,color:1} },
-  dill: {name:"Dried Dill",category:"Herb",desc:"Fresh grassy herb note with a classic Greek and seafood lean.",density:2,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:9,earthy:1,bark:0,color:1}},
-  groundSage: {name:"Ground Sage",category:"Herb",desc:"Earthy, piney, slightly peppery herb with classic poultry seasoning character.",density:2,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:0,heat:0,pepper:1,garlic:0,smoke:0,savory:3,herb:9,earthy:4,bark:0,color:1}},
-  sesameSeeds: {name:"Sesame Seeds",category:"Seed / Nutty",desc:"Nutty, toasty seed flavor with visible texture and classic za'atar character.",density:9,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:4,herb:0,earthy:5,bark:1,color:2}},
-  groundSumac: {name:"Ground Sumac",category:"Tangy Spice",desc:"Tart, lemony Middle Eastern spice that adds tang without extra salt.",density:6,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:1,earthy:3,bark:0,color:5}},
-  parsley:        { name:"Parsley",          category:"Herb",          desc:"Fresh, mild green herb — mostly visual pop.", density:2,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:1,herb:9,earthy:0,bark:0,color:2} },
-  rosemary:       { name:"Rosemary",         category:"Herb",          desc:"Piney, resinous, assertive herb.", density:3,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:1,herb:9,earthy:2,bark:0,color:0} },
-  bayLeaves:      { name:"Ground Bay Leaves",category:"Herb / Savory", desc:"Woodsy, herbal bay note that anchors seafood and boil-style blends.", density:2,
-    flavor:{salt:0,sweet:0,heat:0,pepper:1,garlic:0,smoke:0,savory:4,herb:8,earthy:4,bark:0,color:1} },
-  celerySeed:     { name:"Celery Seed",      category:"Savory",        desc:"Bitter-savory, classic BBQ-rub backbone.", density:6,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:5,herb:2,earthy:3,bark:1,color:0} },
-  fennel: {name:"Fennel Seed",category:"Sweet Spice",desc:"Sweet anise-like seed with Italian sausage and Mediterranean seasoning character.",density:5,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:4,heat:0,pepper:1,garlic:0,smoke:0,savory:2,herb:2,earthy:3,bark:1,color:1}},
-  groundCoffee:   { name:"Ground Coffee",    category:"Roast / Earthy",desc:"Bitter, roasted depth that deepens bark.", density:6,
-    flavor:{salt:0,sweet:0,heat:0,pepper:1,garlic:0,smoke:2,savory:3,herb:0,earthy:9,bark:7,color:6} },
-  cocoaPowder:    { name:"Cocoa Powder",     category:"Roast / Earthy",desc:"Dark, bittersweet, mole-adjacent depth.", density:5,
-    flavor:{salt:0,sweet:2,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:0,earthy:6,bark:5,color:6} },
-  cinnamon:       { name:"Cinnamon",         category:"Warm Spice",    desc:"Sweet-warm baking spice; used sparingly.", density:8,
-    flavor:{salt:0,sweet:4,heat:0,pepper:0,garlic:0,smoke:0,savory:0,herb:0,earthy:3,bark:3,color:2} },
-  allspice:       { name:"Allspice",         category:"Warm Spice",    desc:"Clove-like warmth with peppery, sweet-earthy depth.", density:6,
-    flavor:{salt:0,sweet:2,heat:1,pepper:2,garlic:0,smoke:0,savory:2,herb:0,earthy:5,bark:2,color:2} },
-  nutmeg:         { name:"Nutmeg",           category:"Warm Spice",    desc:"Sweet, woody warmth used in small amounts to round seafood spice.", density:7,
-    flavor:{salt:0,sweet:3,heat:0,pepper:0,garlic:0,smoke:0,savory:1,herb:0,earthy:4,bark:2,color:1} },
-  cardamom: {name:"Cardamom",category:"Warm Spice",desc:"Citrusy, floral warm spice that can brighten savory blends in tiny amounts.",density:5,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:3,heat:1,pepper:1,garlic:0,smoke:0,savory:1,herb:1,earthy:4,bark:1,color:1}},
-  ginger:         { name:"Ginger",           category:"Warm Spice",    desc:"Bright, peppery warmth with a citrus edge.", density:5,
-    flavor:{salt:0,sweet:2,heat:3,pepper:0,garlic:0,smoke:0,savory:2,herb:1,earthy:3,bark:1,color:1} },
-  turmeric:       { name:"Turmeric",         category:"Color / Earthy",desc:"Earthy bitterness and a bold golden color.", density:7,
-    flavor:{salt:0,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:1,herb:0,earthy:5,bark:1,color:8} },
-  saffron: {name:"Saffron",category:"Floral Spice",desc:"Potent floral-earthy aroma with deep golden color; use sparingly.",density:1,affiliateLink:null,affiliateAddToCartLink:null,flavor:{salt:0,sweet:1,heat:0,pepper:0,garlic:0,smoke:0,savory:2,herb:2,earthy:2,bark:0,color:9}},
-  msg:            { name:"MSG",              category:"Umami",         desc:"Pure savoriness; amplifies everything around it.", density:6,
-    flavor:{salt:2,sweet:0,heat:0,pepper:0,garlic:0,smoke:0,savory:10,herb:0,earthy:0,bark:0,color:0} },
-  rpf:            { name:"Red Pepper Flakes",category:"Heat / Texture",desc:"Coarse dried chile flakes with visible red color and slow-building heat.", density:3,
-    affiliateLink:"https://amzn.to/4fam2vp", affiliateAddToCartLink:null,
-    flavor:{salt:0,sweet:1,heat:7,pepper:1,garlic:0,smoke:0,savory:1,herb:0,earthy:2,bark:1,color:4} }
+  "kosherSalt": {"name":"Kosher Salt","category":"Base / Salt","desc":"Pure salty backbone; sharpens every other flavor.","density":15,"affiliateLink":"https://amzn.to/4vVgfkB","affiliateAddToCartLink":null,"flavor":{"salt":10,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":3,"herb":0,"earthy":0,"bark":2,"color":0}},
+  "seaSalt": {"name":"Sea Salt","category":"Base / Salt","desc":"Clean mineral salinity with a slightly firmer bite than kosher salt.","density":18,"affiliateLink":"https://amzn.to/4yfDF5S","affiliateAddToCartLink":null,"flavor":{"salt":10,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":3,"herb":0,"earthy":0,"bark":2,"color":0}},
+  "celticSeaSalt": {"name":"Celtic Sea Salt","category":"Base / Salt","desc":"Coarse mineral sea salt with clean salinity and a subtle briny finish.","density":18,"affiliateLink":"https://amzn.to/4glgGPP","affiliateAddToCartLink":null,"flavor":{"salt":10,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":3,"herb":0,"earthy":1,"bark":2,"color":0}},
+  "celerySalt": {"name":"Celery Salt","category":"Base / Salt","desc":"Salty celery backbone with a classic seafood-boil aroma.","density":14,"affiliateLink":"https://amzn.to/4pkvBg8","affiliateAddToCartLink":null,"flavor":{"salt":9,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":6,"herb":2,"earthy":2,"bark":1,"color":0}},
+  "blackPepper": {"name":"Black Pepper","category":"Pepper","desc":"Sharp, woody bite with mild background heat.","density":6,"affiliateLink":"https://amzn.to/4vv1R1E","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":3,"pepper":10,"garlic":0,"smoke":0,"savory":2,"herb":0,"earthy":2,"bark":3,"color":2}},
+  "blackPeppercorns": {"name":"Whole Black Peppercorns","category":"Pepper / Whole Spice","desc":"Whole peppercorns for grinding fresh; sharp, woody bite with mild background heat.","density":6,"affiliateLink":"https://amzn.to/3ThzhDl","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":3,"pepper":10,"garlic":0,"smoke":0,"savory":2,"herb":0,"earthy":2,"bark":3,"color":2}},
+  "garlicPowder": {"name":"Garlic Powder","category":"Aromatic","desc":"Concentrated savory, roasted garlic depth.","density":9,"affiliateLink":"https://amzn.to/3RyP9AS","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":10,"smoke":0,"savory":6,"herb":1,"earthy":1,"bark":1,"color":1}},
+  "dehydratedGarlic": {"name":"Dehydrated Garlic","category":"Aromatic","desc":"Coarser garlic pieces with a punchy allium pop and visible texture.","density":4,"affiliateLink":null,"affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":10,"smoke":0,"savory":6,"herb":1,"earthy":1,"bark":1,"color":1}},
+  "onionPowder": {"name":"Onion Powder","category":"Aromatic","desc":"Sweet, savory allium base note.","density":8,"affiliateLink":"https://amzn.to/4h92z0M","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":3,"smoke":0,"savory":6,"herb":0,"earthy":1,"bark":1,"color":1}},
+  "paprika": {"name":"Paprika","category":"Color / Mild","desc":"Gentle sweetness with vivid red color.","density":7,"affiliateLink":"https://amzn.to/44YcOOh","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":2,"heat":1,"pepper":0,"garlic":0,"smoke":1,"savory":2,"herb":0,"earthy":2,"bark":3,"color":7}},
+  "smokedPaprika": {"name":"Smoked Paprika","category":"Smoke / Color","desc":"Deep wood-smoke aroma and dark red hue.","density":7,"affiliateLink":"https://amzn.to/450cwX8","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":1,"pepper":0,"garlic":0,"smoke":8,"savory":2,"herb":0,"earthy":3,"bark":4,"color":7}},
+  "cayennePepper": {"name":"Cayenne Pepper","category":"Heat","desc":"Sharp, straightforward capsaicin heat.","density":6,"affiliateLink":"https://amzn.to/4pjhVSv","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":10,"pepper":2,"garlic":0,"smoke":0,"savory":1,"herb":0,"earthy":1,"bark":2,"color":3}},
+  "carolinaReaperPowder": {"name":"Carolina Reaper Powder","category":"Extreme Heat","desc":"Extremely hot chile powder with fruity heat; measure carefully.","density":6,"affiliateLink":"https://amzn.to/4ppAR26","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":10,"pepper":2,"garlic":0,"smoke":0,"savory":1,"herb":0,"earthy":2,"bark":2,"color":4}},
+  "chiliPowder": {"name":"Chili Powder","category":"Heat / Color","desc":"Blended warmth with earthy, dusty color.","density":8,"affiliateLink":"https://amzn.to/4fw67ZR","affiliateAddToCartLink":null,"flavor":{"salt":1,"sweet":2,"heat":5,"pepper":1,"garlic":2,"smoke":2,"savory":3,"herb":1,"earthy":3,"bark":3,"color":5}},
+  "chipotlePowder": {"name":"Chipotle Powder","category":"Heat / Smoke","desc":"Smoky, dried-chile heat with lingering depth.","density":7,"affiliateLink":"https://amzn.to/3TuD2Fy","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":6,"pepper":0,"garlic":0,"smoke":8,"savory":2,"herb":0,"earthy":4,"bark":4,"color":5}},
+  "brownSugar": {"name":"Brown Sugar","category":"Sweetener","desc":"Molasses sweetness; drives caramelized bark.","density":12,"affiliateLink":"https://amzn.to/4vr0EZe","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":10,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":0,"herb":0,"earthy":1,"bark":6,"color":2}},
+  "whiteSugar": {"name":"White Sugar","category":"Sweetener","desc":"Clean, direct sweetness with fast caramelization.","density":12,"affiliateLink":"https://amzn.to/4h8VLAn","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":9,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":0,"herb":0,"earthy":0,"bark":4,"color":0}},
+  "mustardPowder": {"name":"Mustard Powder","category":"Tangy","desc":"Sharp, tangy warmth - a Carolina signature.","density":6,"affiliateLink":"https://amzn.to/4vKxfcJ","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":3,"pepper":1,"garlic":0,"smoke":0,"savory":3,"herb":0,"earthy":2,"bark":2,"color":1}},
+  "cumin": {"name":"Cumin","category":"Earthy Spice","desc":"Warm, earthy, slightly smoky - Southwest staple.","density":6,"affiliateLink":"https://amzn.to/3SMpHZb","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":1,"pepper":0,"garlic":0,"smoke":1,"savory":3,"herb":1,"earthy":7,"bark":2,"color":2}},
+  "coriander": {"name":"Coriander","category":"Citrusy Spice","desc":"Light citrus-floral note that lifts a blend.","density":5,"affiliateLink":"https://amzn.to/3SYxMKf","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":2,"earthy":4,"bark":1,"color":1}},
+  "lemonPeelPowder": {"name":"Lemon Peel Powder","category":"Citrus","desc":"Bright lemon aroma and tart citrus lift for poultry, seafood, and vegetables.","density":5,"affiliateLink":"https://amzn.to/4poV9c0","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":1,"herb":1,"earthy":1,"bark":0,"color":3}},
+  "oregano": {"name":"Oregano","category":"Herb","desc":"Peppery, slightly bitter dried herb.","density":3,"affiliateLink":"https://amzn.to/4faK09Q","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":1,"smoke":0,"savory":2,"herb":8,"earthy":2,"bark":0,"color":1}},
+  "basil": {"name":"Dried Basil","category":"Herb","desc":"Sweet, leafy herb note with gentle green aroma.","density":3,"affiliateLink":"https://amzn.to/4pe0LFS","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":8,"earthy":1,"bark":0,"color":1}},
+  "thyme": {"name":"Thyme","category":"Herb","desc":"Earthy, minty-woody herb note.","density":3,"affiliateLink":"https://amzn.to/4yiagrG","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":8,"earthy":2,"bark":0,"color":1}},
+  "marjoram": {"name":"Dried Marjoram","category":"Herb","desc":"Soft oregano-like herb with a sweeter floral edge.","density":3,"affiliateLink":"https://amzn.to/3SSRDdS","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":8,"earthy":2,"bark":0,"color":1}},
+  "driedSavory": {"name":"Dried Savory","category":"Herb / Savory","desc":"Peppery, thyme-like herb that adds a salt-free savory lift.","density":3,"affiliateLink":"https://amzn.to/3QQJI05","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":1,"garlic":0,"smoke":0,"savory":4,"herb":7,"earthy":2,"bark":0,"color":1}},
+  "dill": {"name":"Dried Dill","category":"Herb","desc":"Fresh grassy herb note with a classic Greek and seafood lean.","density":2,"affiliateLink":"https://amzn.to/4wKf47Q","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":9,"earthy":1,"bark":0,"color":1}},
+  "groundSage": {"name":"Ground Sage","category":"Herb","desc":"Earthy, piney, slightly peppery herb with classic poultry seasoning character.","density":2,"affiliateLink":null,"affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":1,"garlic":0,"smoke":0,"savory":3,"herb":9,"earthy":4,"bark":0,"color":1}},
+  "sesameSeeds": {"name":"Sesame Seeds","category":"Seed / Nutty","desc":"Nutty, toasty seed flavor with visible texture and classic za'atar character.","density":9,"affiliateLink":"https://amzn.to/3T6oyeW","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":4,"herb":0,"earthy":5,"bark":1,"color":2}},
+  "groundSumac": {"name":"Ground Sumac","category":"Tangy Spice","desc":"Tart, lemony Middle Eastern spice that adds tang without extra salt.","density":6,"affiliateLink":"https://amzn.to/4w1F66n","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":1,"earthy":3,"bark":0,"color":5}},
+  "bayLeaves": {"name":"Ground Bay Leaves","category":"Herb / Savory","desc":"Woodsy, herbal bay note that anchors seafood and boil-style blends.","density":2,"affiliateLink":"https://amzn.to/44quDpa","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":1,"garlic":0,"smoke":0,"savory":4,"herb":8,"earthy":4,"bark":0,"color":1}},
+  "parsley": {"name":"Parsley","category":"Herb","desc":"Fresh, mild green herb - mostly visual pop.","density":2,"affiliateLink":"https://amzn.to/4peWRwF","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":1,"herb":9,"earthy":0,"bark":0,"color":2}},
+  "rosemary": {"name":"Rosemary","category":"Herb","desc":"Piney, resinous, assertive herb.","density":3,"affiliateLink":"https://amzn.to/4fdMRPq","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":1,"herb":9,"earthy":2,"bark":0,"color":0}},
+  "celerySeed": {"name":"Celery Seed","category":"Savory","desc":"Bitter-savory, classic BBQ-rub backbone.","density":6,"affiliateLink":"https://amzn.to/4gtzLjs","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":5,"herb":2,"earthy":3,"bark":1,"color":0}},
+  "fennel": {"name":"Fennel Seed","category":"Sweet Spice","desc":"Sweet anise-like seed with Italian sausage and Mediterranean seasoning character.","density":5,"affiliateLink":"https://amzn.to/4ysv2oM","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":4,"heat":0,"pepper":1,"garlic":0,"smoke":0,"savory":2,"herb":2,"earthy":3,"bark":1,"color":1}},
+  "groundFennel": {"name":"Ground Fennel","category":"Sweet Spice","desc":"Sweet anise-like seed with Italian sausage and Mediterranean seasoning character.","density":5,"affiliateLink":"https://amzn.to/4heVAn2","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":4,"heat":0,"pepper":1,"garlic":0,"smoke":0,"savory":2,"herb":2,"earthy":3,"bark":1,"color":1}},
+  "groundCoffee": {"name":"Ground Coffee","category":"Roast / Earthy","desc":"Bitter, roasted depth that deepens bark.","density":6,"affiliateLink":"https://amzn.to/4gzIbWu","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":1,"garlic":0,"smoke":2,"savory":3,"herb":0,"earthy":9,"bark":7,"color":6}},
+  "cocoaPowder": {"name":"Cocoa Powder","category":"Roast / Earthy","desc":"Dark, bittersweet, mole-adjacent depth.","density":5,"affiliateLink":"https://amzn.to/4vv3tbI","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":2,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":0,"earthy":6,"bark":5,"color":6}},
+  "cinnamon": {"name":"Cinnamon","category":"Warm Spice","desc":"Sweet-warm baking spice; used sparingly.","density":8,"affiliateLink":"https://amzn.to/4fxjJnC","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":4,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":0,"herb":0,"earthy":3,"bark":3,"color":2}},
+  "allspice": {"name":"Allspice","category":"Warm Spice","desc":"Clove-like warmth with peppery, sweet-earthy depth.","density":6,"affiliateLink":"https://amzn.to/3RAaji2","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":2,"heat":1,"pepper":2,"garlic":0,"smoke":0,"savory":2,"herb":0,"earthy":5,"bark":2,"color":2}},
+  "nutmeg": {"name":"Nutmeg","category":"Warm Spice","desc":"Sweet, woody warmth used in small amounts to round seafood spice.","density":7,"affiliateLink":"https://amzn.to/44ZywkZ","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":3,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":1,"herb":0,"earthy":4,"bark":2,"color":1}},
+  "cardamom": {"name":"Cardamom","category":"Warm Spice","desc":"Citrusy, floral warm spice that can brighten savory blends in tiny amounts.","density":5,"affiliateLink":"https://amzn.to/3RciMrI","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":3,"heat":1,"pepper":1,"garlic":0,"smoke":0,"savory":1,"herb":1,"earthy":4,"bark":1,"color":1}},
+  "ginger": {"name":"Ginger","category":"Warm Spice","desc":"Bright, peppery warmth with a citrus edge.","density":5,"affiliateLink":"https://amzn.to/4wFk4KQ","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":2,"heat":3,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":1,"earthy":3,"bark":1,"color":1}},
+  "turmeric": {"name":"Turmeric","category":"Color / Earthy","desc":"Earthy bitterness and a bold golden color.","density":7,"affiliateLink":"https://amzn.to/4phEHKr","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":1,"herb":0,"earthy":5,"bark":1,"color":8}},
+  "saffron": {"name":"Saffron","category":"Floral Spice","desc":"Potent floral-earthy aroma with deep golden color; use sparingly.","density":1,"affiliateLink":null,"affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":2,"herb":2,"earthy":2,"bark":0,"color":9}},
+  "msg": {"name":"MSG","category":"Umami","desc":"Pure savoriness; amplifies everything around it.","density":6,"affiliateLink":"https://amzn.to/4w1Euhf","affiliateAddToCartLink":null,"flavor":{"salt":2,"sweet":0,"heat":0,"pepper":0,"garlic":0,"smoke":0,"savory":10,"herb":0,"earthy":0,"bark":0,"color":0}},
+  "rpf": {"name":"Red Pepper Flakes","category":"Heat / Texture","desc":"Coarse dried chile flakes with visible red color and slow-building heat.","density":3,"affiliateLink":"https://amzn.to/4fam2vp","affiliateAddToCartLink":null,"flavor":{"salt":0,"sweet":1,"heat":7,"pepper":1,"garlic":0,"smoke":0,"savory":1,"herb":0,"earthy":2,"bark":1,"color":4}}
 };
 
 const FLAVOR_DIMS = ["salt","sweet","heat","pepper","garlic","smoke","savory","herb","earthy","bark","color"];
 const DIM_LABELS = {salt:"Salt",sweet:"Sweet",heat:"Heat",pepper:"Pepper",garlic:"Garlic",smoke:"Smoke",savory:"Savory",herb:"Herb",earthy:"Earthy",bark:"Bark",color:"Color"};
-const RADAR_DIMS = ["salt","sweet","heat","pepper","garlic","smoke","savory","herb"];
+const RADAR_DIMS = FLAVOR_DIMS;
 const TESTIMONIALS = [
   {quote:"Finally, a rub calculator that thinks in percentages.", name:"Dana M."},
   {quote:"My brisket rub stopped being guesswork.", name:"Chris R."},
@@ -996,34 +1027,21 @@ async function loadIngredients(){
    what a user's submitted recipe looks like (see submitCommunityRecipe) —
    the only difference is base:true. */
 const SEED_BASE_RECIPES = [
-  { id:"base_starter",       name:"Starter Blend", base:true, author:"PitBlend", notes:"", createdAt:0,
-    items:{ kosherSalt:25, blackPepper:25, garlicPowder:25, cayennePepper:10, parsley:15 } },
-  { id:"base_texas_brisket", name:"Texas Brisket", base:true, author:"PitBlend", notes:"", createdAt:1,
-    items:{ kosherSalt:30, blackPepper:40, garlicPowder:15, onionPowder:10, cayennePepper:5 } },
-  { id:"base_sweet_rib",     name:"Sweet Rib Rub", base:true, author:"PitBlend", notes:"", createdAt:2,
-    items:{ brownSugar:30, paprika:25, smokedPaprika:10, kosherSalt:15, garlicPowder:10, chiliPowder:5, blackPepper:5 } },
-  { id:"base_spicy_chicken", name:"Spicy Chicken", base:true, author:"PitBlend", notes:"", createdAt:3,
-    items:{ kosherSalt:18, garlicPowder:20, onionPowder:10, paprika:18, cayennePepper:14, chiliPowder:12, blackPepper:5, oregano:3 } },
-  { id:"base_carolina_bbq",  name:"Carolina BBQ Rub", base:true, author:"PitBlend", notes:"Classic Carolina-style rub converted from volume measurements to estimated weight percentages.", createdAt:4,
-    items:{ paprika:18.4, kosherSalt:19.7, whiteSugar:15.8, brownSugar:15.8, cumin:7.9, chiliPowder:10.5, blackPepper:7.9, cayennePepper:4 } },
-  { id:"base_salt_free_all_purpose", name:"Salt-Free All-Purpose", base:true, author:"PitBlend", notes:"Salt-free garlic, pepper, and herb base converted from tablespoon measurements to estimated weight percentages.", createdAt:5,
-    items:{ garlicPowder:41.6, onionPowder:24.6, blackPepper:9.2, basil:4.6, parsley:3.1, thyme:4.6, marjoram:4.6, driedSavory:4.6, cayennePepper:3.1 } },
-  { id:"base_salt_pepper_garlic", name:"Salt Pepper Garlic", base:true, author:"PitBlend", notes:"Classic SPG all-purpose base built from sea salt, black pepper, and dehydrated garlic.", createdAt:6,
-    items:{ seaSalt:33.4, blackPepper:33.3, dehydratedGarlic:33.3 } },
-  { id:"base_seafood_spice", name:"Seafood Spice", base:true, author:"PitBlend", notes:"Old Bay-style seafood spice converted from volume measurements to estimated weight percentages.", createdAt:7,
-    items:{ celerySalt:52.9, bayLeaves:5, smokedPaprika:17.7, blackPepper:11.4, mustardPowder:7.6, allspice:1.9, cayennePepper:1.9, cinnamon:.6, nutmeg:.6, ginger:.4 } },
-  { id:"base_slap_ya_mama_salt_free", name:"Slap Ya Mama Salt-Free", base:true, author:"PitBlend", notes:"Salt-free Cajun-style seasoning converted from volume measurements to estimated weight percentages.", createdAt:8,
-    items:{ garlicPowder:31.7, onionPowder:28.3, paprika:24.7, blackPepper:5.3, oregano:1.8, thyme:1.8, rpf:1.8, cayennePepper:1.8, cumin:1.8, smokedPaprika:1 } },
-  { id:"base_lemon_pepper_seasoning", name:"Lemon Pepper Seasoning", base:true, author:"PitBlend", notes:"Lemon pepper seasoning converted from gram measurements.", createdAt:9,
-    items:{ lemonPeelPowder:40, blackPepper:30, kosherSalt:20, garlicPowder:6, onionPowder:4 } },
-  { id:"base_italian_seasoning", name:"Italian Seasoning", base:true, author:"PitBlend", notes:"Classic herb-forward Italian seasoning converted from gram measurements.", createdAt:10,
-    items:{ basil:30, oregano:30, parsley:15, thyme:12, rosemary:10, garlicPowder:3 } },
-  { id:"base_greek_seasoning", name:"Greek Seasoning", base:true, author:"PitBlend", notes:"Greek-style herb and allium seasoning converted from volume measurements to estimated weight percentages.", createdAt:11,
-    items:{ garlicPowder:27.9, onionPowder:24.8, oregano:14, kosherSalt:11.6, basil:9.3, blackPepper:9.3, dill:3.1 } },
-  { id:"base_zaatar_spice_blend", name:"Za'atar Spice Blend", base:true, author:"PitBlend", notes:"Fragrant Middle Eastern herb, sesame, and sumac blend converted from volume measurements to estimated whole-number weight percentages.", createdAt:13,
-    items:{ sesameSeeds:48, thyme:16, groundSumac:16, oregano:8, seaSalt:8, cumin:2, lemonPeelPowder:2 } },
-  { id:"base_poultry_seasoning", name:"Poultry Seasoning", base:true, author:"PitBlend", notes:"Classic sage-forward poultry seasoning converted from teaspoon measurements to estimated whole-number weight percentages.", createdAt:14,
-    items:{ thyme:22, groundSage:20, nutmeg:17, marjoram:15, blackPepper:15, rosemary:11 } }
+  {"id":"base_starter","name":"Starter Blend","base":true,"author":"PitBlend","notes":"","createdAt":0,"items":{"kosherSalt":25,"blackPepper":25,"garlicPowder":25,"cayennePepper":10,"parsley":15}},
+  {"id":"base_texas_brisket","name":"Texas Brisket","base":true,"author":"PitBlend","notes":"","createdAt":1,"items":{"kosherSalt":30,"blackPepper":40,"garlicPowder":15,"onionPowder":10,"cayennePepper":5}},
+  {"id":"base_sweet_rib","name":"Sweet Rib Rub","base":true,"author":"PitBlend","notes":"","createdAt":2,"items":{"brownSugar":30,"paprika":25,"smokedPaprika":10,"kosherSalt":15,"garlicPowder":10,"chiliPowder":5,"blackPepper":5}},
+  {"id":"base_spicy_chicken","name":"Spicy Chicken","base":true,"author":"PitBlend","notes":"","createdAt":3,"items":{"kosherSalt":18,"garlicPowder":20,"onionPowder":10,"paprika":18,"cayennePepper":14,"chiliPowder":12,"blackPepper":5,"oregano":3}},
+  {"id":"base_carolina_bbq","name":"Carolina BBQ Rub","base":true,"author":"PitBlend","notes":"Classic Carolina-style rub converted from volume measurements to estimated weight percentages.","createdAt":4,"items":{"paprika":18.4,"kosherSalt":19.7,"whiteSugar":15.8,"brownSugar":15.8,"cumin":7.9,"chiliPowder":10.5,"blackPepper":7.9,"cayennePepper":4}},
+  {"id":"base_salt_free_all_purpose","name":"Salt-Free All-Purpose","base":true,"author":"PitBlend","notes":"Salt-free garlic, pepper, and herb base converted from tablespoon measurements to estimated weight percentages.","createdAt":5,"items":{"garlicPowder":41.6,"onionPowder":24.6,"blackPepper":9.2,"basil":4.6,"parsley":3.1,"thyme":4.6,"marjoram":4.6,"driedSavory":4.6,"cayennePepper":3.1}},
+  {"id":"base_salt_pepper_garlic","name":"Salt Pepper Garlic","base":true,"author":"PitBlend","notes":"Classic SPG all-purpose base built from sea salt, black pepper, and dehydrated garlic.","createdAt":6,"items":{"seaSalt":33.4,"blackPepper":33.3,"dehydratedGarlic":33.3}},
+  {"id":"base_seafood_spice","name":"Seafood Spice","base":true,"author":"PitBlend","notes":"Old Bay-style seafood spice converted from volume measurements to estimated weight percentages.","createdAt":7,"items":{"celerySalt":52.9,"bayLeaves":5,"smokedPaprika":17.7,"blackPepper":11.4,"mustardPowder":7.6,"allspice":1.9,"cayennePepper":1.9,"cinnamon":0.6,"nutmeg":0.6,"ginger":0.4}},
+  {"id":"base_slap_ya_mama_salt_free","name":"Slap Ya Mama Salt-Free","base":true,"author":"PitBlend","notes":"Salt-free Cajun-style seasoning converted from volume measurements to estimated weight percentages.","createdAt":8,"items":{"garlicPowder":31.7,"onionPowder":28.3,"paprika":24.7,"blackPepper":5.3,"oregano":1.8,"thyme":1.8,"rpf":1.8,"cayennePepper":1.8,"cumin":1.8,"smokedPaprika":1}},
+  {"id":"base_lemon_pepper_seasoning","name":"Lemon Pepper Seasoning","base":true,"author":"PitBlend","notes":"Lemon pepper seasoning converted from gram measurements.","createdAt":9,"items":{"lemonPeelPowder":40,"blackPepper":30,"kosherSalt":20,"garlicPowder":6,"onionPowder":4}},
+  {"id":"base_italian_seasoning","name":"Italian Seasoning","base":true,"author":"PitBlend","notes":"Classic herb-forward Italian seasoning converted from gram measurements.","createdAt":10,"items":{"basil":30,"oregano":30,"parsley":15,"thyme":12,"rosemary":10,"garlicPowder":3}},
+  {"id":"base_greek_seasoning","name":"Greek Seasoning","base":true,"author":"PitBlend","notes":"Greek-style herb and allium seasoning converted from volume measurements to estimated weight percentages.","createdAt":11,"items":{"oregano":14,"basil":9.3,"dill":3.1,"onionPowder":24.8,"garlicPowder":27.9,"kosherSalt":11.6,"blackPepper":9.3}},
+  {"id":"base_pizza_seasoning","name":"Pizza Seasoning","base":true,"author":"PitBlend","notes":"Classic pizzeria-style herb and allium seasoning converted from volume measurements to estimated weight percentages.","createdAt":12,"items":{"oregano":16.7,"basil":8.3,"garlicPowder":25,"onionPowder":22.2,"thyme":2.8,"rosemary":2.8,"rpf":2.8,"seaSalt":16.7,"blackPepper":2.7}},
+  {"id":"base_zaatar_spice_blend","name":"Za'atar Spice Blend","base":true,"author":"PitBlend","notes":"Fragrant Middle Eastern herb, sesame, and sumac blend converted from volume measurements to estimated whole-number weight percentages.","createdAt":13,"items":{"sesameSeeds":48,"thyme":16,"groundSumac":16,"oregano":8,"seaSalt":8,"cumin":2,"lemonPeelPowder":2}},
+  {"id":"base_poultry_seasoning","name":"Poultry Seasoning","base":true,"author":"PitBlend","notes":"Classic sage-forward poultry seasoning converted from teaspoon measurements to estimated whole-number weight percentages.","createdAt":14,"items":{"thyme":22,"groundSage":20,"nutmeg":17,"marjoram":15,"blackPepper":15,"rosemary":11}}
 ];
 
 const MEAT_WEIGHTS = {
@@ -1039,17 +1057,6 @@ const MEAT_WEIGHTS = {
   vegetables:  {salt:.2, sweet:.3, heat:.2,  pepper:.3,  garlic:.8, smoke:.3, savory:.6, herb:.9,  earthy:.3, bark:.1, color:.3}
 };
 const MEAT_LABELS = {brisket:"Brisket",beefRibs:"Beef Ribs",porkRibs:"Pork Ribs",porkShoulder:"Pork Shoulder",chicken:"Chicken",turkey:"Turkey",burgers:"Burgers",steak:"Steak",seafood:"Seafood",vegetables:"Vegetables"};
-
-const STYLE_CENTROIDS = {
-  texas:      { vec:{salt:7,sweet:1,heat:4,pepper:9,garlic:4,smoke:2,savory:4,herb:1,earthy:3,bark:4,color:3}, explain:"Heavy black pepper, salt, and garlic with minimal sweetness — the Central Texas brisket standard." },
-  memphis:    { vec:{salt:5,sweet:7,heat:3,pepper:3,garlic:4,smoke:3,savory:4,herb:2,earthy:2,bark:6,color:6}, explain:"Sweet and paprika-forward with moderate heat, built for a sticky, dark bark on ribs." },
-  kansasCity: { vec:{salt:4,sweet:8,heat:3,pepper:2,garlic:4,smoke:3,savory:4,herb:1,earthy:2,bark:7,color:7}, explain:"High sweetness and deep color for a glossy, caramelized crust — pairs with a sweet sauce." },
-  carolina:   { vec:{salt:5,sweet:3,heat:4,pepper:3,garlic:3,smoke:1,savory:4,herb:2,earthy:2,bark:3,color:3}, explain:"Tangy mustard-powder backbone with moderate heat — built for a vinegar-and-mustard finish." },
-  cajun:      { vec:{salt:6,sweet:1,heat:7,pepper:6,garlic:6,smoke:3,savory:6,herb:2,earthy:4,bark:4,color:5}, explain:"Aggressive heat, pepper, and garlic with strong savory backbone — Louisiana blackening territory." },
-  southwest:  { vec:{salt:5,sweet:3,heat:5,pepper:3,garlic:4,smoke:3,savory:5,herb:2,earthy:7,color:7,bark:4}, explain:"Cumin- and chile-driven earthiness with bold color — leans into chili-powder territory." },
-  competition:{ vec:{salt:5,sweet:6,heat:3,pepper:3,garlic:4,smoke:4,savory:5,herb:2,earthy:3,bark:7,color:7}, explain:"Balanced sweet, savory, and deep color — tuned for a crowd-pleasing, photogenic bite." },
-  allPurpose: { vec:{salt:5,sweet:4,heat:3,pepper:4,garlic:4,smoke:3,savory:4,herb:3,earthy:3,bark:4,color:4}, explain:"No single flavor dominates — a flexible everyday rub for almost anything on the grill." }
-};
 
 const BATCH_SIZES = [
   {label:"4 oz", grams:113.4},
@@ -1130,8 +1137,7 @@ async function recipeStoreSet(key, value){
   const local = readLocalRecipeStore();
   const id = key.slice(RECIPE_PREFIX.length);
   local[id] = JSON.parse(value);
-  writeLocalRecipeStore(local);
-  return true;
+  return writeLocalRecipeStore(local);
 }
 
 async function recipeStoreDelete(key){
@@ -1142,8 +1148,7 @@ async function recipeStoreDelete(key){
   const local = readLocalRecipeStore();
   const id = key.slice(RECIPE_PREFIX.length);
   delete local[id];
-  writeLocalRecipeStore(local);
-  return true;
+  return writeLocalRecipeStore(local);
 }
 
 function readLocalRecipeStore(){
@@ -1153,7 +1158,7 @@ function readLocalRecipeStore(){
   }catch(e){ return {}; }
 }
 function writeLocalRecipeStore(obj){
-  try{ localStorage.setItem(STORAGE_KEY_LOCAL_RECIPES, JSON.stringify(obj)); }catch(e){ /* ignore */ }
+  try{ localStorage.setItem(STORAGE_KEY_LOCAL_RECIPES, JSON.stringify(obj)); return true; }catch(e){ return false; }
 }
 
 async function fetchRecipeFolder(){
@@ -1168,42 +1173,33 @@ async function fetchRecipeFolder(){
     if(!idxRes.ok) return null;
     const filenames = await idxRes.json();
     if(!Array.isArray(filenames) || filenames.length === 0) return null;
-    const recipes = [];
-    for(const filename of filenames){
+    const results = await Promise.all(filenames.map(async filename => {
       try{
         const res = await fetch("recipes/" + filename);
-        if(!res.ok) continue;
+        if(!res.ok) return null;
         const recipe = await res.json();
-        if(recipe && recipe.id && recipe.items) recipes.push(recipe);
+        if(recipe && recipe.id && recipe.items) return recipe;
       }catch(e){ /* skip unreadable file */ }
-    }
+    }));
+    const recipes = results.map((r, i) => r || SEED_BASE_RECIPES.find(seed => seed.id + ".json" === filenames[i])).filter(Boolean);
     return recipes.length ? recipes : null;
   }catch(e){
     return null; // fetch blocked (file://) or folder missing
   }
 }
 
-async function seedBaseRecipesIfNeeded(){
-  const folderRecipes = await fetchRecipeFolder();
-  const sourceRecipes = folderRecipes || SEED_BASE_RECIPES;
-  const keys = await recipeStoreList();
-  const existingIds = new Set(keys.map(k => k.slice(RECIPE_PREFIX.length)));
-  for(const recipe of sourceRecipes){
-    if(!existingIds.has(recipe.id)){
-      await recipeStoreSet(RECIPE_PREFIX + recipe.id, JSON.stringify(recipe));
-    }
-  }
-}
-
 async function loadAllRecipes(){
+  // Public presets must work even when browser storage is blocked.
+  const presets = await fetchRecipeFolder() || SEED_BASE_RECIPES;
+  const loaded = presets.slice();
   const keys = await recipeStoreList();
-  const loaded = [];
   for(const key of keys){
+    if(key.startsWith(RECIPE_PREFIX + "base_")) continue;
     const raw = await recipeStoreGet(key);
     if(!raw) continue;
     try{
       const parsed = JSON.parse(raw);
-      if(parsed && parsed.items) loaded.push(parsed);
+      if(parsed && parsed.items && !parsed.base) loaded.push(parsed);
     }catch(e){ /* skip malformed entries */ }
   }
   loaded.sort((a,b)=>{
@@ -1218,10 +1214,7 @@ async function loadAllRecipes(){
 ========================================================= */
 function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
 function round1(v){ return Math.round(v*10)/10; }
-function roundWhole(v){ return Math.round(Number(v) || 0); }
-function clampWholePct(value){
-  return clamp(roundWhole(value), 0, 100);
-}
+function clampPct(value){ return clamp(round1(Number(value) || 0), 0, 100); }
 function roundToQuarter(v){ return Math.round(v*4)/4; }
 function formatQuarterValue(v){ return Number.isInteger(v) ? String(v) : String(v).replace(/0$/,""); }
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
@@ -1253,7 +1246,8 @@ function safeAffiliateUrl(value){
 
 function showToast(message, type){
   const container = document.getElementById("toastContainer");
-  const t = el("div", "toast" + (type==="error" ? " error" : ""), message);
+  const t = el("div", "toast" + (type==="error" ? " error" : ""));
+  t.textContent = message;
   container.appendChild(t);
   setTimeout(()=>{
     t.classList.add("leaving");
@@ -1263,255 +1257,136 @@ function showToast(message, type){
 
 function activeKeys(){ return Object.keys(blend).filter(k => blend[k] !== undefined); }
 
+function totalPercent(items = blend){
+  return round1(Object.values(items).reduce((sum, pct) => sum + pct, 0));
+}
+
+// Work in tenths of a percent so 33.3% and small spice quantities survive
+// loading, editing and balancing. Assign leftover tenths by largest remainder.
 function normalizeBlendPercentages(source, balanceTo100){
-  const normalized = {};
-  Object.keys(source || {}).forEach(key=>{
-    if(!INGREDIENTS[key]) return;
-    normalized[key] = clampWholePct(source[key]);
-  });
-  const keys = Object.keys(normalized);
-  if(balanceTo100 && keys.length){
-    const total = keys.reduce((sum,key)=> sum + normalized[key], 0);
-    const drift = 100 - total;
-    if(drift !== 0){
-      const adjustKey = keys.reduce((best,key)=> normalized[key] > normalized[best] ? key : best, keys[0]);
-      normalized[adjustKey] = clamp(normalized[adjustKey] + drift, 0, 100);
-    }
+  const result = {};
+  for(const [key, pct] of Object.entries(source || {})){
+    if(Object.hasOwn(INGREDIENTS, key)) result[key] = clampPct(pct);
   }
-  return normalized;
-}
-
-function totalPercent(){
-  return activeKeys().reduce((sum,k)=> sum + (Number(blend[k])||0), 0);
-}
-
-function weightedIngredientPercent(dim){
-  return activeKeys().reduce((sum,k)=>{
-    const ing = INGREDIENTS[k];
-    const pct = Number(blend[k]) || 0;
-    return sum + pct * ((ing.flavor[dim] || 0) / 10);
-  }, 0);
-}
-
-/* =========================================================
-   CALCULATIONS
-========================================================= */
-function computeFlavorProfile(){
-  const total = totalPercent();
-  const profile = {};
-  FLAVOR_DIMS.forEach(d => profile[d] = 0);
-  if(total <= 0) return profile;
-  activeKeys().forEach(key=>{
-    const ing = INGREDIENTS[key];
-    const pct = Number(blend[key]) || 0;
-    const weight = pct / 100; // weighted average uses share of the whole 100% blend
-    FLAVOR_DIMS.forEach(d=>{
-      profile[d] += (ing.flavor[d]||0) * weight;
-    });
+  const keys = Object.keys(result);
+  const total = Math.round(totalPercent(result) * 10);
+  if(!balanceTo100 || !keys.length || total === 1000) return result;
+  let remaining = 1000;
+  const fractions = keys.map(key => {
+    const units = total ? Math.round(result[key] * 10) * 1000 / total : 1000 / keys.length;
+    const whole = Math.floor(units);
+    remaining -= whole;
+    result[key] = whole / 10;
+    return {key, fraction: units - whole};
   });
-  FLAVOR_DIMS.forEach(d=> profile[d] = clamp(round1(profile[d]),0,10));
+  fractions.sort((a,b) => b.fraction - a.fraction);
+  for(const {key} of fractions.slice(0, remaining)) result[key] = round1(result[key] + 0.1);
+  return result;
+}
+
+function share(key, items = blend){
+  const total = totalPercent(items);
+  return total ? (items[key] || 0) * 100 / total : 0;
+}
+
+function computeFlavorProfile(items = blend){
+  const total = Math.round(totalPercent(items) * 10);
+  const profile = {};
+  for(const d of FLAVOR_DIMS){
+    const sum = Object.entries(items).reduce((n, [key, pct]) =>
+      n + Math.round(pct * 10) * INGREDIENTS[key].flavor[d], 0);
+    profile[d] = total ? clamp(round1(sum / total), 0, 10) : 0;
+  }
   return profile;
 }
 
+// Compare the flavors that are actually present. Subtracting five from
+// every dimension rewarded negative weights even when the blend was empty.
 function computeMeatScores(profile){
   const scores = {};
-  Object.keys(MEAT_WEIGHTS).forEach(meat=>{
-    const w = MEAT_WEIGHTS[meat];
-    let raw = 0;
-    FLAVOR_DIMS.forEach(d=>{
-      const weight = w[d] || 0;
-      raw += weight * (profile[d]-5);
-    });
-    let score = 50 + raw*4.2;
-    scores[meat] = clamp(Math.round(score),0,100);
-  });
+  const strength = Object.values(profile).reduce((a,b) => a + b, 0);
+  const match = computeStyleMatch(profile);
+  for(const [meat, weights] of Object.entries(MEAT_WEIGHTS)){
+    const dot = FLAVOR_DIMS.reduce((n,d) => n + (weights[d] || 0) * profile[d], 0);
+    // Culinary uses account for traits outside the chart, such as citrus and bay.
+    const affinity = strength ? clamp(dot / strength, 0, 1) : 0;
+    scores[meat] = strength ? Math.round(match.uses?.includes(meat) ? 65 + 35 * affinity : 65 * affinity) : 0;
+  }
   return scores;
 }
 
-function computeStyleMatch(profile){
-  // Direct signature overrides keep simple, familiar rub styles from being
-  // mislabeled by the generic nearest-centroid match.
-  const mustardPct = Number(blend.mustardPowder)||0;
-  const saltPct = weightedIngredientPercent("salt");
-  const pepperPct = weightedIngredientPercent("pepper");
-  const garlicPct = weightedIngredientPercent("garlic");
-  const sugarPct = weightedIngredientPercent("sweet");
-  const heatPct = weightedIngredientPercent("heat");
-  const herbPct = weightedIngredientPercent("herb");
-  const colorPct = weightedIngredientPercent("color");
-  const smokePct = weightedIngredientPercent("smoke");
-  const paprikaPct = (Number(blend.paprika)||0) + (Number(blend.smokedPaprika)||0);
-  const celerySaltPct = Number(blend.celerySalt)||0;
-  const bayLeafPct = Number(blend.bayLeaves)||0;
-  const warmSpicePct = (Number(blend.allspice)||0) + (Number(blend.cinnamon)||0) + (Number(blend.nutmeg)||0) + (Number(blend.ginger)||0);
-  const cuminPct = Number(blend.cumin)||0;
-  const roastPct = (Number(blend.groundCoffee)||0) + (Number(blend.cocoaPowder)||0) + (Number(blend.turmeric)||0) + (Number(blend.cinnamon)||0) + (Number(blend.ginger)||0);
-
-  if(totalPercent() <= 0){
-    return {key:"allPurpose", label:"All-Purpose", explain:"Add ingredients to see a style match."};
-  }
-
-  if(saltPct < 5 && garlicPct >= 25 && herbPct >= 12 && pepperPct >= 5 && sugarPct < 5){
-    return {key:"allPurpose", label:"All-Purpose", explain:"Salt-free garlic, pepper, and herb backbone — an everyday seasoning base for chicken, vegetables, pork, or beef when you want to control salt separately."};
-  }
-
-  if(celerySaltPct >= 25 && bayLeafPct >= 2 && paprikaPct >= 10 && mustardPct >= 4 && warmSpicePct >= 1){
-    return {key:"seafood", label:"Seafood", explain:"Celery salt, bay, paprika, mustard, and warm spice backbone — an Old Bay-style seasoning for shrimp, fish, crab, fries, and vegetables."};
-  }
-
-  const carolinaSignature = mustardPct >= 8 || (paprikaPct >= 15 && cuminPct >= 5 && sugarPct >= 25 && heatPct >= 8);
-  if(carolinaSignature){
-    return {key:"carolina", label:"Carolina", explain: STYLE_CENTROIDS.carolina.explain};
-  }
-
-  if(sugarPct >= 28 && colorPct >= 24 && smokePct >= 8 && heatPct < 12){
-    return {key:"memphis", label:"Memphis", explain: STYLE_CENTROIDS.memphis.explain};
-  }
-
-  if(heatPct >= 18 && garlicPct >= 18 && saltPct >= 12 && sugarPct < 10){
-    return {key:"cajun", label:"Cajun", explain: STYLE_CENTROIDS.cajun.explain};
-  }
-
-  if(saltPct >= 12 && pepperPct >= 12 && garlicPct >= 10 && sugarPct < 10 && mustardPct < 5){
-    if(pepperPct >= 24 && pepperPct > saltPct * 1.15 && pepperPct > garlicPct * 1.5){
-      return {key:"texas", label:"Texas", explain: STYLE_CENTROIDS.texas.explain};
-    }
-    return {key:"allPurpose", label:"All-Purpose", explain:"Classic salt, pepper, and garlic backbone with minimal sweetness — a flexible everyday rub for beef, pork, chicken, or vegetables."};
-  }
-
-  let best = null, bestDist = Infinity;
-  Object.keys(STYLE_CENTROIDS).forEach(key=>{
-    if(key === "carolina" && !carolinaSignature) return;
-    const vec = STYLE_CENTROIDS[key].vec;
-    let dist = 0;
-    FLAVOR_DIMS.forEach(d=>{
-      const diff = (profile[d]||0) - (vec[d]||0);
-      dist += diff*diff;
-    });
-    dist = Math.sqrt(dist);
-    if(dist < bestDist){ bestDist = dist; best = key; }
-  });
-
-  if(roastPct >= 15 && bestDist > 4.5){
-    return {key:"experimental", label:"Experimental", explain:"Roasted, earthy ingredients like coffee, cocoa, or warm baking spices push this outside classic BBQ regions."};
-  }
-  if(best === "allPurpose" && sugarPct < 10 && colorPct < 18 && herbPct < 10){
-    return {key:"allPurpose", label:"All-Purpose", explain:"Simple savory backbone with low sweetness and low color — a flexible base rub that can lean beef, pork, poultry, or vegetables depending on the cook."};
-  }
-  if(bestDist > 7){
-    return {key:"experimental", label:"Experimental", explain:"This combination doesn't cleanly match a classic regional style — a genuinely original blend."};
-  }
-
-  const labelMap = {texas:"Texas",memphis:"Memphis",kansasCity:"Kansas City",carolina:"Carolina",cajun:"Cajun",southwest:"Southwest",competition:"Competition BBQ",allPurpose:"All-Purpose"};
-  return {key:best, label:labelMap[best]||best, explain:STYLE_CENTROIDS[best].explain};
+function computeStyleMatch(p){
+  const style = (label, explain, ...uses) => ({label, explain, uses});
+  if(!totalPercent()) return style("No blend", "Add an ingredient with a positive percentage.");
+  if(share("celerySalt") >= 20 && share("bayLeaves") >= 2 && share("mustardPowder") >= 3)
+    return style("Seafood spice", "Celery salt, bay and mustard give this blend a savory, aromatic edge.", "seafood");
+  if(share("groundSumac") >= 5 && share("sesameSeeds") >= 10 && p.herb >= 1)
+    return style("Za’atar", "Sumac brings tartness to the sesame and herbs.", "vegetables", "chicken");
+  if(share("lemonPeelPowder") >= 10 && p.pepper >= 1)
+    return style("Lemon pepper", "Lemon peel adds citrus aroma alongside the pepper.", "seafood", "chicken");
+  if(share("groundSage") >= 8 && p.herb >= 3)
+    return style("Poultry seasoning", "Sage and herbs suit roast chicken or turkey.", "chicken", "turkey");
+  if(share("dill") >= 2 && share("oregano") >= 5 && p.garlic >= 1)
+    return style("Greek seasoning", "Dill and oregano complement the garlic.", "chicken", "vegetables");
+  if(share("oregano") >= 5 && share("basil") >= 5 && share("rpf") >= 1)
+    return style("Pizza seasoning", "Oregano, basil and chile flakes work well on pizza or roasted vegetables.", "vegetables");
+  if(share("oregano") >= 10 && share("basil") >= 10)
+    return style("Italian herbs", "Basil and oregano suit tomato sauces and roasted vegetables.", "vegetables", "chicken");
+  if(p.sweet >= 2 && share("cumin") >= 4 && share("paprika") >= 10)
+    return style("Carolina BBQ", "Paprika and cumin bring earthy notes to a sweet rub.", "porkShoulder", "porkRibs");
+  if(p.sweet >= 1.8 && p.smoke >= 0.8 && p.color >= 2)
+    return style("Sweet BBQ", "Sweetness and smoke suit a slow cook on pork.", "porkRibs", "porkShoulder");
+  if(p.pepper >= 2.4 && p.salt >= 1.2 && p.pepper > p.garlic * 1.5 && p.sweet < 1)
+    return style("Texas", "Pepper leads the salt and spice mix. Try it on brisket or beef ribs.", "brisket", "beefRibs");
+  if(share("paprika") + share("smokedPaprika") >= 10 && p.garlic >= 1.5 && (share("cayennePepper") + share("chiliPowder") + share("rpf")) >= 1)
+    return style("Cajun-inspired", "Garlic, paprika and chile heat suit chicken or pork.", "chicken", "porkShoulder");
+  if(p.salt >= 1.5 && p.pepper >= 1.5 && p.garlic >= 1.5)
+    return style("Salt, pepper & garlic", "A savory base for beef, chicken or vegetables.", "steak", "burgers");
+  if(p.herb >= 1.5 && p.garlic >= 1.5)
+    return style("Garlic & herbs", "Try the garlic and herb combination on chicken or potatoes.", "chicken", "vegetables");
+  return style("Custom blend", "Mix a small batch and taste it on a cooked sample before scaling up.");
 }
 
-function generateSummary(profile){
-  if(totalPercent() <= 0) return "Add ingredients to generate a flavor summary.";
-  const total = totalPercent();
-  const saltPct = weightedIngredientPercent("salt");
-  const sugarPct = weightedIngredientPercent("sweet");
-  const heatPct = weightedIngredientPercent("heat");
-  const pepperPct = weightedIngredientPercent("pepper");
-  const garlicPct = weightedIngredientPercent("garlic");
-  const barkPct = weightedIngredientPercent("bark");
-  const savoryPct = weightedIngredientPercent("savory");
-  const herbPct = weightedIngredientPercent("herb");
-  const smokePct = weightedIngredientPercent("smoke");
-  const earthyPct = weightedIngredientPercent("earthy");
-  const redPepperFlakePct = Number(blend.rpf) || 0;
-  const notes = [];
-  if(saltPct >= 28) notes.push("salt-heavy");
-  else if(saltPct >= 16) notes.push("well-salted");
-  else if(saltPct <= 6) notes.push("low-salt");
-  if(garlicPct >= 18) notes.push("garlic-forward");
-  if(pepperPct >= 18) notes.push("peppery");
-  if(heatPct >= 18) notes.push("hot");
-  else if(heatPct >= 9) notes.push("with noticeable heat");
-  if(sugarPct >= 24) notes.push("richly sweet");
-  else if(sugarPct >= 10) notes.push("lightly sweet");
-  if(smokePct >= 12) notes.push("smoky");
-  if(redPepperFlakePct >= 8) notes.push("chile-flake texture");
-  if(herbPct >= 15) notes.push("herbaceous");
-  if(earthyPct >= 14) notes.push("earthy");
-
-  let opening = notes.length ? notes.slice(0,4).join(", ") : "mild and balanced";
-  opening = opening.charAt(0).toUpperCase() + opening.slice(1) + ".";
-
-  let barkText = "Expect a light crust";
-  if(barkPct >= 30) barkText = "Expect a strong bark";
-  else if(barkPct >= 18) barkText = "Expect a moderate bark";
-
-  let useText = "It should work as an all-purpose rub.";
-  if(sugarPct >= 18 && barkPct >= 20) useText = "Best for low-and-slow cooks where sugar can build color without scorching.";
-  else if(pepperPct >= 18 && saltPct >= 12) useText = "Best on beef, especially brisket, ribs, burgers, or steak.";
-  else if(herbPct >= 12 && heatPct <= 10) useText = "Best on chicken, turkey, seafood, or vegetables.";
-  else if(redPepperFlakePct >= 10) useText = "Best when you want visible chile flakes and a slow-building heat.";
-  else if(heatPct >= 14) useText = "Use a lighter hand on poultry and lean cuts so the heat does not dominate.";
-
-  const totalText = Math.abs(total - 100) < 0.05
-    ? ""
-    : " Balance to 100% before mixing so the scores match the final batch.";
-
-  return opening + " " + barkText + " with " + (savoryPct >= 24 ? "good savory depth" : "a lighter savory base") + ". " + useText + totalText;
+function generateSummary(profile, items = blend){
+  const total = totalPercent(items);
+  if(!total) return "Add ingredients to generate a flavor summary.";
+  const leaders = Object.keys(items).filter(k => items[k] > 0)
+    .sort((a,b) => items[b] - items[a]).slice(0,3);
+  const names = leaders.map(k => INGREDIENTS[k].name.toLowerCase());
+  const notes = {salt:"saltiness", sweet:"sweetness", heat:"heat", pepper:"pepper", garlic:"garlic",
+    smoke:"smoke", savory:"savory depth", herb:"herbs", earthy:"earthiness"};
+  const strongest = Object.keys(notes).filter(d => profile[d] > 0)
+    .sort((a,b) => profile[b] - profile[a]).slice(0,3);
+  const list = new Intl.ListFormat("en", {type:"conjunction"});
+  const text = ["By weight, " + list.format(names) + (names.length === 1 ? " leads the blend." : " lead the blend.")];
+  if(strongest.length) text.push("Expect " + list.format(strongest.map(d => notes[d])) + ".");
+  if(items.carolinaReaperPowder > 0) text.push("Carolina Reaper can dominate even at a low percentage.");
+  else if(profile.heat >= 2) text.push("Start with a light coating to test the heat.");
+  if(profile.heat >= 1 && profile.heat < 2 && !strongest.includes("heat") && !items.carolinaReaperPowder)
+    text.push("There’s some heat behind it.");
+  if(items.lemonPeelPowder > 0) text.push("Lemon peel adds a citrus note.");
+  if(items.groundSumac > 0) text.push("Sumac adds a tart finish.");
+  if(profile.smoke >= 0.8 && !strongest.includes("smoke")) text.push("There’s a smoky note underneath.");
+  if(total !== 100) text.push("Flavor uses the current proportions. Balance to 100% before weighing.");
+  return text.join(" ");
 }
 
 function generateFeedback(profile){
-  const warnings = [];
-  const suggestions = [];
+  const warnings = [], suggestions = [];
   const total = totalPercent();
-  if(total <= 0) return {warnings, suggestions};
-  const saltPct = weightedIngredientPercent("salt");
-  const sugarPct = weightedIngredientPercent("sweet");
-  const heatPct = weightedIngredientPercent("heat");
-  const barkPct = weightedIngredientPercent("bark");
-  const colorPct = weightedIngredientPercent("color");
-  const savoryPct = weightedIngredientPercent("savory");
-  const herbPct = weightedIngredientPercent("herb");
-  const smokePct = weightedIngredientPercent("smoke");
-  const redPepperFlakePct = Number(blend.rpf) || 0;
-
-  if(total < 95) warnings.push("The blend totals " + fmtPct(round1(total)) + "%. Scale it to 100% before mixing, or the batch weights will come out light.");
-  if(total > 105) warnings.push("The blend totals " + fmtPct(round1(total)) + "%. Auto Balance before mixing so each ingredient stays in proportion.");
-
-  if(saltPct >= 28) warnings.push("Salt is very high for an all-purpose rub. Use it more like a dry brine, or cut the salt before applying heavily.");
-  else if(saltPct >= 20) suggestions.push("Salt is assertive. Apply lightly on small cuts and avoid long dry brines unless that is intentional.");
-
-  if(heatPct >= 18) warnings.push("Heat is aggressive. It can work for wings or bold beef, but it may overpower poultry, pork loin, or vegetables.");
-  else if(heatPct >= 10) suggestions.push("Heat is noticeable. Pair with enough salt, sugar, or savory depth so it does not taste one-dimensional.");
-  if(redPepperFlakePct >= 12) suggestions.push("Red pepper flakes add visible texture and uneven bursts of heat. Grind them finer if you want smoother coverage.");
-
-  if(sugarPct >= 30) warnings.push("Sugar is high. Keep this away from direct high heat until late in the cook to avoid scorching.");
-  else if(sugarPct >= 18) suggestions.push("Sugar should help bark and browning, but watch flare-ups over direct heat.");
-
-  const needsBarkAndColor = barkPct < 18 && colorPct < 18 && sugarPct < 10;
-  if(needsBarkAndColor) suggestions.push("For stronger bark and color, add brown sugar plus paprika, smoked paprika, chipotle powder, coffee, or cocoa.");
-  else if(barkPct < 18 && sugarPct < 10 && smokePct < 8) suggestions.push("For stronger bark, add brown sugar, smoked paprika, chipotle powder, coffee, or cocoa.");
-  else if(colorPct < 18) suggestions.push("For a deeper red finish, add paprika, smoked paprika, chili powder, or a small amount of turmeric.");
-  if(savoryPct < 15) suggestions.push("For more backbone, add garlic powder, onion powder, chili powder, celery seed, or a little MSG.");
-  if(herbPct < 8 && profile.garlic >= 4) suggestions.push("A small herb note like oregano, thyme, or parsley can round out the garlic.");
-
-  // dominant ingredient / visual dominance check
-  let topKey = null, topPct = 0;
-  activeKeys().forEach(k=>{
-    const pct = Number(blend[k])||0;
-    if(pct > topPct){ topPct = pct; topKey = k; }
-  });
-  if(topKey && topPct >= 30){
-    const ing = INGREDIENTS[topKey];
-    if(ing.flavor.herb >= 6) warnings.push(ing.name + " is a large share of the blend and may dominate the look and aroma.");
-    else if(ing.flavor.heat >= 6) warnings.push(ing.name + " is a large share of the blend and may make the heat feel unbalanced.");
-    else if(ing.flavor.sweet >= 8) warnings.push(ing.name + " is a large share of the blend; use lower heat to prevent burning.");
-  }
-
-  if(!needsBarkAndColor && smokePct < 6 && profile.earthy < 4) suggestions.push("For more pit-smoke character without changing heat much, add smoked paprika.");
-  if(saltPct < 8 && sugarPct > 15) suggestions.push("Sweetness is leading the profile. Add a little salt or savory spice so it does not read flat.");
-
-  if(warnings.length === 0 && Math.abs(total - 100) < 0.05 && saltPct >= 8 && saltPct <= 20 && sugarPct <= 25){
-    suggestions.push("This is a usable balance. Fine-tune based on the cook: more sugar for ribs, more pepper for beef, more herbs for poultry.");
-  }
-
-  return {warnings: warnings.slice(0,4), suggestions: suggestions.slice(0,4)};
+  if(total !== 100) warnings.push("The mix totals " + fmtPct(total) + "%. Use Auto Balance before weighing your batch.");
+  if(!total) return {warnings, suggestions};
+  if(profile.salt >= 2.8) warnings.push("Try a light coating first, especially if the food is already salted.");
+  if(blend.carolinaReaperPowder > 0) warnings.push("The heat scale can understate the intensity of Carolina Reaper.");
+  else if(profile.heat >= 2) warnings.push("For less heat, replace some of the hottest ingredient with a milder spice.");
+  if(share("brownSugar") + share("whiteSugar") >= 15)
+    warnings.push("The sugar can scorch over direct heat. Try a lower cooking temperature.");
+  if(share("rpf") >= 8) suggestions.push("Grind the pepper flakes finer for more even coverage.");
+  if(profile.herb >= 2) suggestions.push("Crush the dried herbs just before mixing to release more aroma.");
+  if(profile.smoke < 1 && share("paprika") >= 5) suggestions.push("For more smoke, swap part of the paprika for smoked paprika.");
+  if(profile.garlic >= 3 && profile.herb < 1) suggestions.push("A little thyme can balance the garlic.");
+  if(profile.pepper >= 2 && share("blackPepper") > 0) suggestions.push("A coarser pepper grind adds texture to the crust.");
+  return {warnings, suggestions};
 }
 
 /* =========================================================
@@ -1585,7 +1460,7 @@ function renderTotal(){
   const num = document.getElementById("totalNum");
   const fill = document.getElementById("totalFill");
   num.textContent = fmtPct(total) + "%";
-  fill.style.width = clamp(total,0,150) / 1.5 + "%";
+  fill.style.width = clamp(total,0,100) + "%";
   wrap.classList.remove("total-ok","total-low","total-high");
   if(Math.abs(total-100) < 0.05) wrap.classList.add("total-ok");
   else if(total < 100) wrap.classList.add("total-low");
@@ -1618,8 +1493,8 @@ function renderActiveList(){
       '</div>'+
       '<div class="ing-controls">'+
         '<label class="skip-link" for="range_'+key+'">'+ing.name+' percentage</label>'+
-        '<input type="range" id="range_'+key+'" min="0" max="100" step="1" value="'+pct+'" data-slider="'+key+'">'+
-        '<input type="number" class="ing-num" id="num_'+key+'" min="0" max="100" step="1" value="'+pct+'" data-numinput="'+key+'" aria-label="'+ing.name+' percentage value">'+
+        '<input type="range" id="range_'+key+'" min="0" max="100" step="0.1" value="'+pct+'" data-slider="'+key+'">'+
+        '<input type="number" class="ing-num" id="num_'+key+'" min="0" max="100" step="0.1" value="'+pct+'" data-numinput="'+key+'" aria-label="'+ing.name+' percentage value">'+
         '<span class="ing-pct-sign">%</span>'+
       '</div>';
     container.appendChild(row);
@@ -1716,14 +1591,14 @@ function renderFeedback(profile){
   const {warnings, suggestions} = generateFeedback(profile);
   const wList = document.getElementById("warningsList");
   const sList = document.getElementById("suggestionsList");
-  wList.innerHTML = warnings.length ? warnings.map(w=>'<li><strong>Watch:</strong> '+escapeHtml(w)+'</li>').join("") : '<li class="feedback-empty">No warnings - this blend looks solid.</li>';
+  wList.innerHTML = warnings.length ? warnings.map(w=>'<li><strong>Watch:</strong> '+escapeHtml(w)+'</li>').join("") : '<li class="feedback-empty">No warnings for this mix.</li>';
   sList.innerHTML = suggestions.length ? suggestions.map(s=>'<li><strong>Try:</strong> '+escapeHtml(s)+'</li>').join("") : '<li class="feedback-empty">No additional suggestions.</li>';
 }
 
 function renderMeats(profile){
   const scores = computeMeatScores(profile);
   const sorted = Object.keys(scores).sort((a,b)=> scores[b]-scores[a]);
-  const top3 = sorted.slice(0,3);
+  const top3 = sorted.filter(key => scores[key] > 0).slice(0,3);
   const grid = document.getElementById("meatGrid");
   grid.innerHTML = "";
   Object.keys(MEAT_LABELS).forEach(meat=>{
@@ -1738,8 +1613,14 @@ function renderMeats(profile){
   return {scores, top3};
 }
 
+function formatGrams(grams){
+  if(grams > 0 && grams < 0.01) return "< 0.01";
+  return Math.round(grams * 100) / 100;
+}
+
 function formatApproxVolume(grams, density){
   const tbsp = grams / density;
+  if(grams > 0 && tbsp * 3 < 0.25) return "< ¼ tsp";
   if(tbsp >= 1){
     return "~ " + formatQuarterValue(roundToQuarter(tbsp)) + " tbsp";
   }
@@ -1748,6 +1629,8 @@ function formatApproxVolume(grams, density){
 
 function renderBatch(profile){
   const controlsWrap = document.getElementById("batchControls");
+  const customInput = document.getElementById("customGrams");
+  if(document.activeElement !== customInput) customInput.value = customGrams;
   controlsWrap.innerHTML = "";
   BATCH_SIZES.forEach((size, idx)=>{
     const btn = el("button","batch-opt", size.label);
@@ -1775,7 +1658,7 @@ function renderBatch(profile){
     const grams = totalGrams * (pct/100);
     const volText = formatApproxVolume(grams, ing.density);
     const tr = document.createElement("tr");
-    tr.innerHTML = "<td>"+ing.name+"</td><td>"+round1(grams)+" g</td><td>"+volText+"</td>";
+    tr.innerHTML = "<td>"+ing.name+"</td><td>"+formatGrams(grams)+" g</td><td>"+volText+"</td>";
     body.appendChild(tr);
   });
 }
@@ -1808,7 +1691,7 @@ function computeNutritionFacts(){
 
   return {
     servingGrams,
-    servingsPerBatch: batchGrams / servingGrams,
+    servingsPerBatch: batchGrams * totalPct / 100 / servingGrams,
     calories: Math.round(nutrition.calories),
     sodiumMg: Math.round(nutrition.sodiumMg),
     carbsG: round1(nutrition.carbsG),
@@ -1842,7 +1725,10 @@ function renderRecipeUnitControls(){
 
 function renderRecipeCard(profile, meatData){
   const style = computeStyleMatch(profile);
-  document.getElementById("rcSub").textContent = new Date().toLocaleDateString() + " · " + fmtPct(round1(totalPercent())) + "% total";
+  const totalGrams = BATCH_SIZES[currentBatchIndex].grams ?? customGrams;
+  document.getElementById("blendTitle").textContent = document.getElementById("blendNameInput").value.trim() || "Blend Builder";
+  document.getElementById("batchLink").textContent = "Batch · " + totalGrams + " g";
+  document.getElementById("rcSub").textContent = new Date().toLocaleDateString() + " · " + round1(totalGrams * totalPercent() / 100) + " g mixed · " + fmtPct(round1(totalPercent())) + "% total";
 
   const table = document.getElementById("rcTable");
   renderRecipeUnitControls();
@@ -1853,22 +1739,22 @@ function renderRecipeCard(profile, meatData){
   activeKeys().forEach(key=>{
     const ing = INGREDIENTS[key];
     const pct = Number(blend[key])||0;
-    const totalGrams = BATCH_SIZES[currentBatchIndex].grams !== null ? BATCH_SIZES[currentBatchIndex].grams : customGrams;
     const grams = totalGrams*(pct/100);
-    const amountText = recipeCardUnit === "grams" ? round1(grams)+" g" : formatApproxVolume(grams, ing.density);
+    const amountText = recipeCardUnit === "grams" ? formatGrams(grams)+" g" : formatApproxVolume(grams, ing.density);
     const addToCartUrl = safeAffiliateUrl(ing.affiliateAddToCartLink);
     const affiliateUrl = safeAffiliateUrl(ing.affiliateLink);
-    const linkUrl = addToCartUrl || affiliateUrl;
-    const linkLabel = addToCartUrl ? "Add to Cart" : "Buy";
+    const linkUrl = pct > 0 && (addToCartUrl || affiliateUrl);
+    const linkLabel = addToCartUrl ? "Add to Cart" : "Amazon ↗";
     const tr = document.createElement("tr");
     tr.innerHTML =
       "<td>"+escapeHtml(ing.name)+"</td>"+
       "<td>"+fmtPct(pct)+"%</td>"+
       "<td>"+amountText+"</td>"+
-      "<td>"+(linkUrl ? '<a class="btn btn-sm btn-ember recipe-affiliate-btn" href="'+escapeHtml(linkUrl)+'" target="_blank" rel="noopener sponsored nofollow">'+linkLabel+"</a>" : "")+"</td>";
+      "<td>"+(linkUrl ? '<a class="btn btn-sm btn-ember recipe-affiliate-btn" data-placement="recipe_card" data-item="'+escapeHtml(key)+'" aria-label="'+linkLabel+' — '+escapeHtml(ing.name)+'" href="'+escapeHtml(linkUrl)+'" target="_blank" rel="noopener sponsored nofollow">'+linkLabel+"</a>" : "")+"</td>";
     body.appendChild(tr);
   });
 
+  document.getElementById("shopDisclosure").hidden = !table.querySelector("a");
   document.getElementById("rcSummary").textContent = generateSummary(profile);
   const topNames = meatData.top3.map(m=>MEAT_LABELS[m]).join(", ");
   document.getElementById("rcMeats").textContent = "Best paired with: " + (topNames || "—");
@@ -1898,7 +1784,16 @@ function renderAll(){
 /* =========================================================
    PERSISTENCE
 ========================================================= */
+let previewing = false;
 function persistCurrent(){
+  if(previewing) return;
+  if(location.protocol !== "file:" && location.search && new URLSearchParams(location.search).has("recipe")){
+    const url = new URL(location.href);
+    url.searchParams.delete("recipe");
+    url.searchParams.delete("grams");
+    history.replaceState(history.state, "", url);
+    document.getElementById("previousBlend").hidden = true;
+  }
   try{
     localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify({
       blend, batchIndex: currentBatchIndex, customGrams,
@@ -1916,8 +1811,8 @@ function loadCurrent(){
     const data = JSON.parse(raw);
     if(data && data.blend && Object.keys(data.blend).length){
       blend = normalizeBlendPercentages(data.blend, false);
-      currentBatchIndex = data.batchIndex || 0;
-      customGrams = data.customGrams || 200;
+      currentBatchIndex = BATCH_SIZES[data.batchIndex] ? data.batchIndex : 0;
+      customGrams = Math.max(1, Number(data.customGrams) || 200);
       recipeCardUnit = data.recipeCardUnit === "volume" ? "volume" : "grams";
       if(data.name) document.getElementById("blendNameInput").value = data.name;
       if(data.notes) document.getElementById("rcNotes").value = data.notes;
@@ -1946,34 +1841,18 @@ function setIngredientPct(key, value){
   let v = Number(value);
   if(isNaN(v) || v < 0) v = 0;
   if(v > 100) v = 100;
-  blend[key] = clampWholePct(v);
+  blend[key] = clampPct(v);
   const slider = document.getElementById("range_"+key);
   const num = document.getElementById("num_"+key);
   if(slider) slider.value = blend[key];
-  if(num) num.value = blend[key];
+  if(num && document.activeElement !== num) num.value = blend[key];
   renderBlendOutputs();
 }
 
 function autoBalance(){
   const keys = activeKeys();
   if(keys.length===0){ showToast("Add ingredients before auto-balancing.","error"); return; }
-  const total = totalPercent();
-  if(total <= 0){
-    const base = Math.floor(100/keys.length);
-    const remainder = 100 - base*keys.length;
-    keys.forEach((k,i)=> blend[k] = base + (i < remainder ? 1 : 0));
-  } else {
-    keys.forEach(k=>{
-      blend[k] = clampWholePct((Number(blend[k])||0) / total * 100);
-    });
-    // correct rounding drift on the last item
-    const newTotal = keys.reduce((s,k)=> s+blend[k],0);
-    const drift = 100-newTotal;
-    if(drift !== 0){
-      const adjustKey = keys.reduce((best,key)=> blend[key] > blend[best] ? key : best, keys[0]);
-      blend[adjustKey] = clamp(blend[adjustKey] + drift, 0, 100);
-    }
-  }
+  blend = normalizeBlendPercentages(blend, true);
   renderAll();
   showToast("Blend auto-balanced to 100%.");
 }
@@ -1989,13 +1868,15 @@ function resetBlend(){
 function loadRecipeById(id){
   const recipe = allRecipes.find(r => r.id === id);
   if(!recipe) return;
-  blend = normalizeBlendPercentages(recipe.items, true);
+  blend = normalizeBlendPercentages(recipe.items, !!recipe.base);
   document.getElementById("blendNameInput").value = recipe.name;
   document.getElementById("rcNotes").value = recipe.notes || "";
   renderAll();
+  if(previewing) return;
+  if(recipe.base) window.gtag?.("event", "recipe_click", {recipe_id: id, placement:"preset"});
   const msg = recipe.base
     ? "Loaded \u201c"+recipe.name+"\u201d — tweak any slider to make it yours."
-    : "Loaded \u201c"+recipe.name+"\u201d by "+(recipe.author||"a PitBlend user")+" — doctor it, then share your version.";
+    : "Loaded \u201c"+recipe.name+"\u201d by "+(recipe.author||"a PitBlend user")+".";
   showToast(msg);
 }
 
@@ -2003,8 +1884,8 @@ async function submitCommunityRecipe(){
   const nameInput = document.getElementById("communityNameInput");
   const authorInput = document.getElementById("communityAuthorInput");
   const name = nameInput.value.trim();
-  if(activeKeys().length===0){ showToast("Add at least one ingredient before sharing.","error"); return; }
-  if(!name){ showToast("Give your recipe a name before sharing.","error"); return; }
+  if(totalPercent() <= 0){ showToast("Add an ingredient before saving.","error"); return; }
+  if(!name){ showToast("Give your recipe a name before saving.","error"); return; }
   const record = {
     id: "r_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
     name,
@@ -2015,18 +1896,18 @@ async function submitCommunityRecipe(){
     items: JSON.parse(JSON.stringify(blend))
   };
   const ok = await recipeStoreSet(RECIPE_PREFIX + record.id, JSON.stringify(record));
-  if(!ok){ showToast("Could not share recipe — storage unavailable.","error"); return; }
+  if(!ok){ showToast("Could not save recipe. Browser storage is unavailable.","error"); return; }
   allRecipes.unshift(record);
   renderCommunityRecipes();
   nameInput.value = "";
   authorInput.value = "";
-  showToast(hasCloudStorage ? "Shared \u201c"+name+"\u201d with everyone using this app." : "Saved \u201c"+name+"\u201d to this device's community list.");
+  showToast(hasCloudStorage ? "Shared \u201c"+name+"\u201d with everyone using this app." : "Saved \u201c"+name+"\u201d on this device.");
 }
 
 async function deleteCommunityRecipeById(id){
   const recipe = allRecipes.find(r => r.id === id);
   if(!recipe || recipe.base) return;
-  await recipeStoreDelete(RECIPE_PREFIX + id);
+  if(!await recipeStoreDelete(RECIPE_PREFIX + id)){ showToast("Could not remove recipe.","error"); return; }
   allRecipes = allRecipes.filter(r => r.id !== id);
   renderCommunityRecipes();
   showToast("Removed \u201c"+recipe.name+"\u201d.");
@@ -2035,11 +1916,15 @@ async function deleteCommunityRecipeById(id){
 function renderBaseRecipeBar(){
   const bar = document.getElementById("baseRecipeBar");
   if(!bar) return;
-  const bases = allRecipes.filter(r => r.base);
+  const bases = allRecipes.filter(r => r.base).sort((a,b) => a.createdAt - b.createdAt);
   bar.innerHTML = "";
   bases.forEach(recipe=>{
     const btn = el("button","preset-btn", '<span class="preset-dot"></span>'+recipe.name);
-    btn.addEventListener("click", ()=> loadRecipeById(recipe.id));
+    btn.addEventListener("click", ()=>{
+      loadRecipeById(recipe.id);
+      closeLibrary();
+      library.querySelector("summary").focus({preventScroll:true});
+    });
     bar.appendChild(btn);
   });
 }
@@ -2047,21 +1932,26 @@ function renderBaseRecipeBar(){
 function renderCommunityRecipes(){
   const list = document.getElementById("communityList");
   const hint = document.getElementById("communityModeHint");
-  if(hint) hint.textContent = hasCloudStorage ? "Visible to everyone using this app" : "Local-only — no shared storage detected in this environment";
+  if(hint) hint.textContent = hasCloudStorage ? "Visible to everyone using this app" : "Stored in this browser";
   if(!list) return;
+  if(!hasCloudStorage){
+    document.getElementById("communityHeading").textContent = "Saved recipes";
+    document.getElementById("shareBlendBtn").textContent = "Save blend";
+    document.getElementById("saveHelp").textContent = "Save a copy before experimenting. Export a JSON file to take your recipe to another device.";
+  }
   const community = allRecipes.filter(r => !r.base);
   list.innerHTML = "";
   if(community.length===0){
-    list.appendChild(el("div","picker-empty","No community recipes yet. Be the first to share one above."));
+    list.appendChild(el("div","picker-empty","Your recipes will appear here."));
     return;
   }
   community.forEach(recipe=>{
     const item = el("div","saved-item");
     item.innerHTML =
-      '<div><div class="saved-name">'+recipe.name+'</div><div class="saved-meta">by '+(recipe.author||"Anonymous")+' · '+Object.keys(recipe.items).length+' ingredients · '+new Date(recipe.createdAt).toLocaleDateString()+'</div></div>'+
+      '<div><div class="saved-name">'+escapeHtml(recipe.name)+'</div><div class="saved-meta">by '+escapeHtml(recipe.author||"Anonymous")+' · '+Object.keys(recipe.items).length+' ingredients · '+new Date(recipe.createdAt).toLocaleDateString()+'</div></div>'+
       '<div class="saved-actions">'+
-        '<button class="btn btn-sm" data-load-recipe="'+recipe.id+'">Load &amp; Doctor</button>'+
-        '<button class="btn btn-sm btn-danger" data-del-recipe="'+recipe.id+'">Remove</button>'+
+        '<button class="btn btn-sm" data-load-recipe="'+escapeHtml(recipe.id)+'">Load recipe</button>'+
+        '<button class="btn btn-sm btn-danger" data-del-recipe="'+escapeHtml(recipe.id)+'">Remove</button>'+
       '</div>';
     list.appendChild(item);
   });
@@ -2088,6 +1978,7 @@ function exportBlend(){
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+  window.gtag?.("event", "recipe_export");
   showToast("Exported blend as JSON.");
 }
 
@@ -2104,7 +1995,7 @@ function importBlendFromFile(file){
         }
       });
       if(Object.keys(cleaned).length===0) throw new Error("no valid ingredients");
-      blend = normalizeBlendPercentages(cleaned, true);
+      blend = normalizeBlendPercentages(cleaned, false);
       recipeCardUnit = data.recipeCardUnit === "volume" ? "volume" : "grams";
       document.getElementById("blendNameInput").value = data.name || "Imported Blend";
       document.getElementById("rcNotes").value = data.notes || "";
@@ -2127,6 +2018,11 @@ document.getElementById("activeList").addEventListener("input", function(e){
   } else if(t.dataset.numinput){
     setIngredientPct(t.dataset.numinput, t.value);
   }
+});
+
+document.getElementById("activeList").addEventListener("change", function(e){
+  const key = e.target.dataset.numinput;
+  if(key) e.target.value = blend[key];
 });
 
 document.getElementById("activeList").addEventListener("click", function(e){
@@ -2162,8 +2058,11 @@ document.getElementById("importFile").addEventListener("change", function(e){
   e.target.value = "";
 });
 
+document.getElementById("customGrams").addEventListener("change", function(e){
+  e.target.value = customGrams;
+});
 document.getElementById("customGrams").addEventListener("input", function(e){
-  customGrams = Number(e.target.value) || 1;
+  customGrams = Math.max(1, Number(e.target.value) || 1);
   renderBatch(computeFlavorProfile());
   renderRecipeCard(computeFlavorProfile(), renderMeats(computeFlavorProfile()));
   persistCurrent();
@@ -2177,7 +2076,12 @@ document.getElementById("recipeUnitToggle").addEventListener("click", function(e
   persistCurrent();
 });
 
+document.querySelector('a[href="#recipe"]').addEventListener("click", function(){
+  window.gtag?.("event", "shopping_list_click");
+});
+
 document.getElementById("printBtn").addEventListener("click", function(){
+  if(totalPercent() > 0) window.gtag?.("event", "recipe_print");
   window.print();
 });
 
@@ -2190,16 +2094,186 @@ document.getElementById("rcNotes").addEventListener("input", persistCurrent);
 /* =========================================================
    INIT
 ========================================================= */
-async function init(){
-  await loadIngredients();
-  initTestimonials();
+/* Guided blends use a working copy. Nothing is written until the last step. */
+const walkthroughs = [
+  {id:"base_texas_brisket", food:"Brisket", option:"More smoke", from:"blackPepper", to:"smokedPaprika", points:10,
+    dims:["smoke","pepper","salt"], tip:"Swap some black pepper for smoked paprika. You’ll get more smoke and less pepper bite without changing the salt."},
+  {id:"base_sweet_rib", food:"Pork ribs", option:"Less sweet", from:"brownSugar", to:"paprika", points:10,
+    dims:["sweet","color","bark"], tip:"Replace some brown sugar with paprika for a less sweet rub with more color and less sugar to caramelize."},
+  {id:"base_spicy_chicken", food:"Chicken", option:"Less heat", from:"cayennePepper", to:"paprika", points:10,
+    dims:["heat","color","garlic"], tip:"Trade most of the cayenne for paprika to dial back the heat while keeping the garlic."}
+];
 
-  await seedBaseRecipesIfNeeded();
-  await loadAllRecipes();
+function initWalkthrough(){
+  const dialog = document.getElementById("walkthrough");
+  const title = document.getElementById("walkTitle");
+  const body = document.getElementById("walkBody");
+  const start = document.getElementById("wizardBtn");
+  const back = document.getElementById("walkBack");
+  const next = document.getElementById("walkNext");
+  let step, guide, source, changed, grams;
+  const options = walkthroughs.filter(g => allRecipes.some(r => r.base && r.id === g.id && r.items[g.from] >= g.points)
+    && INGREDIENTS[g.to] && INGREDIENTS[g.from]);
+
+  function mix(){
+    const items = {...source.items};
+    if(changed){
+      items[guide.from] = round1(items[guide.from] - guide.points);
+      items[guide.to] = round1((items[guide.to] || 0) + guide.points);
+    }
+    return items;
+  }
+
+  function heading(number, label){
+    step = number;
+    document.getElementById("walkStep").textContent = "Guided recipe  /  " + number + " of 3";
+    title.textContent = label;
+    back.hidden = next.hidden = number === 1;
+    next.textContent = number === 3 ? "Use this blend" : "Choose batch →";
+    body.replaceChildren();
+    dialog.scrollTop = 0;
+    title.focus({preventScroll:true});
+  }
+
+  function chooseFood(){
+    heading(1, "What are you cooking?");
+    body.append(el("p", "", "Start with a recipe, try one change and see the amounts for your batch."));
+    for(const g of options){
+      const recipe = allRecipes.find(r => r.base && r.id === g.id);
+      const button = el("button","walk-choice", '<div><b>'+g.food+'</b><span>'+escapeHtml(recipe.name)+' · '+g.option+'</span></div>');
+      button.onclick = () => {
+        guide = g;
+        source = recipe;
+        changed = true;
+        chooseFlavor();
+      };
+      body.append(button);
+    }
+    body.append(el("p","walk-note","You can preview every step before replacing your blend."));
+  }
+
+  function selectors(labels, selected, update){
+    const group = el("div","walk-sizes");
+    labels.forEach((label, i) => {
+      const button = el("button","",label);
+      button.setAttribute("aria-pressed", String(i === selected));
+      button.onclick = () => {
+        for(const btn of group.children) btn.setAttribute("aria-pressed",String(btn === button));
+        update(i);
+      };
+      group.append(button);
+    });
+    body.append(group);
+  }
+
+  function chooseFlavor(){
+    heading(2, guide.food + " · " + guide.option + "?");
+    body.append(el("p","",guide.tip));
+    const preview = el("div");
+    preview.setAttribute("aria-live","polite");
+    function compare(){
+      const items = mix();
+      const before = computeFlavorProfile(source.items);
+      const after = computeFlavorProfile(items);
+      preview.replaceChildren();
+      for(const key of [guide.from,guide.to]){
+        preview.append(el("div","walk-row","<span>"+escapeHtml(INGREDIENTS[key].name)+"</span><strong>"+(source.items[key]||0)+"% → "+items[key]+"%</strong>"));
+      }
+      preview.append(el("p","walk-caption","Estimated change · out of 10"));
+      for(const d of guide.dims){
+        preview.append(el("div","walk-row","<span>"+DIM_LABELS[d]+"</span><strong>"+before[d].toFixed(1)+" → "+after[d].toFixed(1)+"</strong>"));
+      }
+      const summary = el("p","walk-note");
+      summary.textContent = generateSummary(after, items);
+      preview.append(summary);
+    }
+    selectors(["Original", guide.option], Number(changed), i => {changed = !!i; compare();});
+    body.append(preview);
+    compare();
+  }
+
+  function chooseBatch(){
+    heading(3,"How much rub?");
+    const sizes = [25,50,100];
+    const preview = el("div");
+    preview.setAttribute("aria-live","polite");
+    function weigh(){
+      preview.replaceChildren();
+      for(const [key,pct] of Object.entries(mix())){
+        if(pct > 0) preview.append(el("div","walk-row","<span>"+escapeHtml(INGREDIENTS[key].name)+"</span><strong>"+formatGrams(grams*pct/100)+" g</strong>"));
+      }
+    }
+    body.append(el("p","", "Choose 25 g to try a small batch. You can fine-tune the mix and print it in the builder."));
+    selectors(sizes.map(size=>size+" g"),sizes.indexOf(grams), i=>{grams=sizes[i]; weigh();});
+    body.append(preview, el("p","walk-note","Using this blend replaces your current mix. Saved recipes stay in your library."));
+    weigh();
+  }
+
+  start.disabled = !options.length;
+  start.onclick = () => {
+    grams = 50;
+    dialog.showModal();
+    chooseFood();
+  };
+  document.getElementById("walkClose").onclick = () => dialog.close();
+  back.onclick = () => step === 3 ? chooseFlavor() : chooseFood();
+  next.onclick = () => {
+    if(step === 2) return chooseBatch();
+    blend = mix();
+    customGrams = grams;
+    currentBatchIndex = BATCH_SIZES.findIndex(size => size.grams === null);
+    recipeCardUnit = "grams";
+    document.getElementById("blendNameInput").value = changed ? guide.food + " · " + guide.option : source.name;
+    document.getElementById("rcNotes").value = "";
+    dialog.close();
+    renderAll();
+    document.getElementById("builder").scrollIntoView();
+    window.gtag?.("event","guided_recipe_complete",{recipe_id:guide.id,batch_grams:grams,variant:changed?"adjusted":"original"});
+  };
+}
+
+const library = document.querySelector(".nav-drawers");
+function closeLibrary(){
+  library.querySelectorAll("details[open]").forEach(panel => panel.open = false);
+}
+document.addEventListener("click", event => {
+  if(!library.contains(event.target)) closeLibrary();
+});
+library.addEventListener("keydown", event => {
+  if(event.key === "Escape"){
+    library.querySelector("details[open] summary")?.focus();
+    closeLibrary();
+  }
+});
+library.addEventListener("focusout", event => {
+  if(event.relatedTarget && !library.contains(event.relatedTarget)) closeLibrary();
+});
+
+async function init(){
+  initTestimonials();
+  await Promise.all([loadIngredients(), loadAllRecipes()]);
   renderBaseRecipeBar();
+  initWalkthrough();
   renderCommunityRecipes();
 
+  const params = new URLSearchParams(location.search);
+  const requested = allRecipes.find(r => r.base && r.id === params.get("recipe"));
   const restored = loadCurrent();
+  if(requested){
+    const grams = Number(params.get("grams"));
+    if([25, 50, 100].includes(grams)){
+      currentBatchIndex = BATCH_SIZES.findIndex(size => size.grams === null);
+      customGrams = grams;
+    }
+    // A link previews a preset. Only replace an existing draft on an edit.
+    document.getElementById("previousBlend").hidden = !restored;
+    recipeCardUnit = "grams";
+    previewing = true;
+    loadRecipeById(requested.id);
+    previewing = false;
+    document.getElementById("builder").scrollIntoView({behavior:"instant"});
+    return;
+  }
   if(!restored){
     const starter = allRecipes.find(r => r.id === "base_starter") || SEED_BASE_RECIPES[0];
     blend = JSON.parse(JSON.stringify(starter.items));

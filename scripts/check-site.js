@@ -1,0 +1,89 @@
+// Run from the repository root with Node 22+. No browser or external requests.
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const ingredients = require("../ingredients.json");
+const presets = require("../recipes/index.json").map(file => require("../recipes/" + file));
+const read = file => fs.readFileSync(file, "utf8");
+
+const site = "https://pitblend.com";
+const pages = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+const titles = new Set();
+for (const url of pages) {
+  const file = "." + new URL(url).pathname + "index.html";
+  const html = read(file);
+  assert.ok(html.includes(`rel="canonical" href="${url}"`), file);
+  assert.equal(html.match(/src="\/?assets\/analytics.js"/g)?.length, 1, file);
+  const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+  assert.ok(title && !titles.has(title), file);
+  titles.add(title);
+  assert.match(html, /<meta name="description" content="[^"]+"/, file);
+  for (const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    JSON.parse(data);
+  }
+  for (const [tag, href] of html.split("<script>")[0].matchAll(/<a\b[^>]*?href="([^"]+)"[^>]*>/g)) {
+    const target = new URL(href.replaceAll("&amp;", "&"), url);
+    if (target.origin === site) {
+      const local = "." + target.pathname + (target.pathname.endsWith("/") ? "index.html" : "");
+      assert.ok(fs.existsSync(local), file + " → " + href);
+      const id = target.searchParams.get("recipe");
+      if (id) {
+        assert.ok(presets.some(recipe => recipe.id === id), href);
+        assert.ok(tag.includes(`data-recipe="${id}"`), href);
+      }
+    } else if (target.hostname === "amzn.to") {
+      assert.ok(tag.includes("sponsored") && tag.includes("data-item=") && tag.includes("data-placement="), tag);
+    }
+  }
+}
+
+// Execute the actual inline app in isolation. Skip DOM initialization and
+// provide only the registration methods used by its top-level listeners.
+const app = read("index.html").split("<script>").at(-1).split("</script>")[0];
+const stub = { addEventListener() {} };
+const context = vm.createContext({
+  document: { ...stub, getElementById: () => stub, querySelector: () => stub },
+  ingredients
+});
+vm.runInContext(app.replace(/\ninit\(\);/, `
+  INGREDIENTS = normalizeIngredientLibrary(ingredients);
+  globalThis.inspectMix = (items, balance) => {
+    blend = normalizeBlendPercentages(items, balance);
+    const profile = computeFlavorProfile();
+    const scores = computeMeatScores(profile);
+    return JSON.stringify({blend, total: totalPercent(), profile, summary: generateSummary(profile),
+      style: computeStyleMatch(profile).label,
+      pairs: Object.keys(scores).sort((a,b) => scores[b] - scores[a]).slice(0,3)});
+  };
+  globalThis.fallback = JSON.stringify(SEED_BASE_RECIPES);
+  globalThis.library = JSON.stringify(SEED_INGREDIENTS);
+`), context);
+const inspect = (items, balance = false) => JSON.parse(context.inspectMix(items, balance));
+const fallback = JSON.parse(context.fallback);
+assert.deepEqual(JSON.parse(context.library), ingredients);
+const expected = {
+  base_texas_brisket: "brisket", base_sweet_rib: "porkRibs", base_spicy_chicken: "chicken",
+  base_seafood_spice: "seafood", base_poultry_seasoning: "turkey", base_lemon_pepper_seasoning: "seafood"
+};
+for (const recipe of presets) {
+  const {id, items} = recipe;
+  const result = inspect(items, true);
+  assert.deepEqual(fallback.find(r => r.id === id)?.items, items, id);
+  assert.deepEqual(result.blend, items, id);
+  assert.equal(result.total, 100, id);
+  for (const [dim, score] of Object.entries(result.profile)) {
+    const sum = Object.entries(items).reduce((n,[key,pct]) => n + pct * ingredients[key].flavor[dim], 0);
+    assert.equal(score, Math.round(sum / 10 + 1e-9) / 10, id + " " + dim);
+  }
+  if (expected[id]) assert.ok(result.pairs.includes(expected[id]), id + " " + result.pairs);
+  assert.doesNotMatch(result.summary, /undefined|NaN|Balance to/);
+  console.log(id, result.style, result.pairs.join(", "));
+}
+for (const [key, ingredient] of Object.entries(ingredients)) {
+  assert.deepEqual(inspect({[key]:100}).profile, ingredient.flavor, key);
+}
+assert.deepEqual(inspect({kosherSalt:25, blackPepper:25}).profile, inspect({kosherSalt:50, blackPepper:50}).profile);
+assert.equal(inspect({blackPepper:49.9, paprika:40.6, thyme:5.3}, true).total, 100);
+assert.equal(inspect({}).total, 0);
+assert.match(inspect({carolinaReaperPowder:0.1, paprika:99.9}).summary, /Reaper/);
+console.log(`Checked ${pages.length} pages, ${presets.length} recipes and ${Object.keys(ingredients).length} ingredients.`);
