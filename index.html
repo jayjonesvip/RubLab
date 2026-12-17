@@ -628,6 +628,11 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 #walkBody .walk-caption{margin-bottom:4px;}
 #walkBody .walk-note{font-size:.81rem;margin-bottom:0;}
 #wizardBtn:disabled{cursor:progress;}
+.smoke-banner{display:flex;gap:12px;align-items:center;max-width:1320px;margin:12px auto 0;padding:0 clamp(12px,2vw,24px);line-height:1.35}
+.smoke-banner img{width:44px;height:44px;border-radius:50%}
+.smoke-banner a{color:#fff1d5;font-weight:700;text-decoration:none;font-size:15px}
+.smoke-banner a:first-child{color:#ffae73;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.smoke-banner a:hover{text-decoration:underline}
 .nav-drawers{max-width:1320px;margin:0 auto;padding:14px 24px 0;display:flex;position:relative;gap:10px;}
 .nav-drawers summary{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
 .nav-drawers details[open] summary,.nav-drawers summary:hover{border-color:var(--accent);color:var(--accent-light);}
@@ -710,6 +715,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   </details>
 </nav>
 
+<!-- smoke --><!-- end smoke -->
 <dialog id="walkthrough" aria-labelledby="walkTitle">
   <div class="walk-top">
     <span id="walkStep"></span>

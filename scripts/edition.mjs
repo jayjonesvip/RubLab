@@ -1,0 +1,119 @@
+import {readFileSync,writeFileSync,appendFileSync,existsSync,mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {writeCopy,plain} from './column-cli.mjs';
+
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n');
+const ingredients=read('ingredients.json');
+const presets=read('recipes/index.json').map(p=>read('recipes/'+p));
+const issues=existsSync('weekly-smoke/issues.json')?read('weekly-smoke/issues.json'):[];
+const name=k=>ingredients[k].name;
+const slug=s=>s.toLowerCase().replaceAll("'","").replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const date=s=>new Date(s+'T12:00Z').toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'});
+const htmlPath=path=>'.'+path+'index.html';
+const base='/weekly-smoke/';
+const site='https://pitblend.com';
+const sum=r=>Object.values(r.items).reduce((a,b)=>a+b,0);
+export function experiment(number){
+  const list=presets.filter(r=>r.id!=='base_starter'&&!r.id.includes('slap_ya'));
+  const original=list[number%list.length];
+  const round=Math.floor(number/list.length);
+  const ranked=r=>Object.keys(r.items).filter(k=>!/salt|sugar|reaper|cayenne/i.test(k)).sort((a,b)=>r.items[b]-r.items[a]);
+  const from=ranked(original).filter(k=>original.items[k]>=5)[0];
+  const candidates=list.flatMap((r,i)=>ranked(r).filter(k=>!original.items[k]&&r.items[k]>=5).map(k=>({inspiration:r,to:k,i})));
+  const choices=candidates.sort((a,b)=>(a.i-number%list.length+list.length)%list.length-(b.i-number%list.length+list.length)%list.length);
+  const {inspiration,to}=number===0?choices.find(x=>x.to==='smokedPaprika'):choices[round%choices.length];
+  const grams=Math.floor(Math.min(5,original.items[from]/2,inspiration.items[to]/2));
+  const variant={items:{...original.items,[from]:+(original.items[from]-grams).toFixed(3),[to]:grams}};
+  for(const r of [original,inspiration,variant])assert.ok(Math.abs(sum(r)-100)<0.001,r.name);
+  return {original,inspiration,variant,from,to,grams};
+}
+function source(index){
+  const {original,inspiration,from,to}=experiment(index);
+  const summary=r=>({name:r.name,ingredients:Object.keys(r.items).map(name)});
+  return {original:summary(original),inspiration:summary(inspiration),swap:'Trade some '+name(from)+' for '+name(to)+'.',featured:name(to),
+    previousHeadlines:issues.slice(0,12).map(i=>i.headline)};
+}
+export function validate(copy,number){
+  const prose=(s,min,max)=>{
+    const text=plain(s,min,max);
+    assert.doesNotMatch(text,/\d|degrees?|fahrenheit|celsius|teaspoons?|tablespoons?|grams?\b|raw meat|cure[sd]?\b|blood pressure|bacteria|guaranteed|safe to eat/i);
+    return text;
+  };
+  const headline=prose(copy.headline,12,108),description=prose(copy.description,30,195);
+  const lead=prose(copy.lead,40,1200),signoff=prose(copy.signoff,12,700);
+  assert.ok(Array.isArray(copy.sections)&&copy.sections.length===3);
+  const sections=copy.sections.map(s=>{
+    assert.ok(Array.isArray(s.paragraphs)&&s.paragraphs.length>=2&&s.paragraphs.length<=4);
+    return {title:prose(s.title,3,100),paragraphs:s.paragraphs.map(p=>prose(p,30,1250))};
+  });
+  const body=[lead,...sections.flatMap(s=>s.paragraphs),signoff].join(' ').toLowerCase();
+  const {from,to}=experiment(number);
+  for(const k of [from,to])assert.ok(body.includes(name(k).toLowerCase().split(' ').at(-1)),'Missing featured ingredient');
+  assert.ok(body.split(/\s+/).length>=300&&body.length<8500,'Unexpected article length');
+  assert.ok(!issues.some(i=>i.headline.toLowerCase()===headline.toLowerCase()));
+  return {headline,description,lead,sections,signoff};
+}
+function page(path,title,description,body,schema){
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>'+esc(title)+' | PitBlend</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+site+path+'">'+
+    '<meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+'/assets/hank-pepper.webp">'+
+    '<link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/smoke.css"><script defer src="/assets/analytics.js"></script>'+
+    (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
+    '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
+    '</main><footer>Hank Pepper is PitBlend’s fictional backyard pitmaster. Columns are AI-assisted using the PitBlend recipe library.</footer></body></html>\n';
+}
+function card(r){
+  return '<a class="recipe" data-recipe="'+r.id+'" href="/?recipe='+r.id+'&amp;grams=100#builder">Open '+esc(r.name)+' →</a>';
+}
+function testTable({original,variant,from,to,grams,inspiration}){
+  const rows=Object.keys(variant.items).map(k=>{
+    const href='/ingredients/'+slug(name(k))+'/';
+    const label=existsSync(htmlPath(href))?'<a href="'+href+'">'+esc(name(k))+'</a>':esc(name(k));
+    return '<tr'+([from,to].includes(k)?' class="change"':'')+'><th scope="row">'+label+'</th><td>'+(original.items[k]||0)+' g</td><td>'+variant.items[k]+' g</td></tr>';
+  });
+  return '<aside><small>HANK’S TEST KITCHEN · 100 G EACH</small><h2>Try the swap</h2><p>Start with '+esc(original.name)+'. For batch B, replace '+grams+' g of '+esc(name(from).toLowerCase())+' with '+esc(name(to).toLowerCase())+'. Keep everything else the same.</p>'+
+    '<table><thead><tr><th>Ingredient</th><th>A · Base</th><th>B · Test</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+card(original)+'<p>Borrowed from '+card(inspiration)+'</p></aside>';
+}
+function publish({slot,number,copy}){
+  assert.equal(number,issues.length);
+  assert.ok(slot===thursday()&&(!issues.length||slot>issues[0].slot));
+  const {headline,description,lead,sections,signoff}=validate(copy,number);
+  const path=base+slot+'-'+slug(headline)+'/';
+  const issue={path,headline,slot,description};
+  const photo='<img class="portrait" width="84" height="84" src="/assets/hank-pepper.webp" alt="Hank Pepper">';
+  const body='<article><a class="kicker" href="'+base+'">The Weekly Smoke · No. '+(number+1)+'</a><h1>'+esc(headline)+'</h1>'+
+    '<header>'+photo+'<div><b>Hank Pepper</b><br>Backyard pitmaster · '+date(slot)+'</div></header><p class="lead">'+esc(lead)+'</p>'+
+    sections.map((s,i)=>'<h2>'+esc(s.title)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+(i===0?testTable(experiment(number)):'')).join('')+
+    '<blockquote>'+esc(signoff)+'</blockquote><a href="'+base+'">All experiments →</a></article>';
+  mkdirSync('.'+path,{recursive:true});
+  writeFileSync(htmlPath(path),page(path,headline,description,body,{'@context':'https://schema.org','@type':'Article',headline,description,datePublished:slot,url:site+path,author:{'@type':'Person',name:'Hank Pepper'},image:site+'/assets/hank-pepper.webp'}));
+  issues.unshift(issue);
+  save('weekly-smoke/issues.json',issues);
+  const intro='Backyard seasoning experiments, side-by-side recipes and a fresh idea for your grill every Thursday.';
+  writeFileSync(htmlPath(base),page(base,'The Weekly Smoke with Hank Pepper',intro,
+    '<header>'+photo+'<div><small>PITBLEND · THURSDAYS</small><h1>The Weekly Smoke</h1></div></header><p class="lead">'+intro+'</p>'+
+    issues.map(i=>'<section><small>'+date(i.slot)+'</small><h2><a href="'+i.path+'">'+esc(i.headline)+'</a></h2><p>'+esc(i.description)+'</p></section>').join('')));
+  const articles=read('articles/index.json').filter(a=>a.path!==base);
+  save('articles/index.json',[{path:base,title:'The Weekly Smoke',changefreq:'weekly'},{path,title:headline},...articles]);
+  const home=readFileSync('index.html','utf8');
+  const newHome=home.replace(/<!-- smoke -->[\s\S]*?<!-- end smoke -->/,'<!-- smoke -->\n<div class="smoke-banner">'+photo+'<div><a href="'+base+'">The Weekly Smoke · Hank Pepper</a><br><a href="'+path+'">'+esc(headline)+'</a></div></div>\n<!-- end smoke -->');
+  assert.notEqual(newHome,home);
+  writeFileSync('index.html',newHome);
+}
+function thursday(){
+  const now=new Date();
+  now.setUTCDate(now.getUTCDate()-(now.getUTCDay()+3)%7);
+  return now.toISOString().slice(0,10);
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const mode=process.argv[2],slot=thursday(),number=issues.length;
+  if(mode==='plan'){
+    if(!issues.length||issues[0].slot<slot)appendFileSync(process.env.GITHUB_OUTPUT,'ready=true\n');
+  }else if(mode==='draft'){
+    save('column.json',{slot,number,copy:writeCopy('prompts/hank-pepper.md',source(number))});
+  }else if(mode==='apply')publish(read('column.json'));
+  else throw Error('Unknown mode');
+}

@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{--cream:#fff4da;--orange:#ffac62;--muted:#ccbca7;--line:#493c30}
+body{margin:0;background:#191816;color:var(--cream);font:18px/1.66 Georgia,serif}
+nav,header{display:flex;align-items:center;gap:16px}
+nav{border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 900px)/2));justify-content:space-between}
+nav a{display:flex;align-items:center;gap:9px;text-decoration:none;font:750 16px system-ui;color:var(--cream)}
+nav a:first-child{font-size:23px;letter-spacing:-1px}
+main,footer{width:min(710px,calc(100% - 36px));margin:clamp(28px,6vw,64px) auto}
+a{color:var(--orange);text-underline-offset:.2em}
+a:hover{color:white}
+small,.kicker{font:800 12px/1.5 system-ui;letter-spacing:.13em;color:var(--orange);text-transform:uppercase}
+h1,h2{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.044em;margin:.25em 0 .5em}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.025em;margin:1.4em 0 .4em}
+header,footer{color:var(--muted);font:500 14px/1.5 system-ui}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+header b{color:var(--cream);font-size:18px}
+header h1{color:var(--cream);font-family:Georgia;margin:6px 0}
+.portrait{border-radius:50%;background:#f6ca70}
+.lead{font-size:1.18em}
+article p{text-wrap:pretty}
+aside{margin:36px 0;background:#28221b;border:1px solid #674827;border-radius:16px;padding:clamp(14px,4vw,32px)}
+aside h2,section h2{margin-top:.3em}
+aside p{margin:12px 0}
+aside p:last-child{margin-bottom:0}
+table{font:15px/1.4 system-ui;border-collapse:collapse;width:100%;margin:24px 0}
+th,td{text-align:right;padding:11px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.change{background:#49321d}
+.change td{font-weight:bold}
+th a{color:var(--cream)}
+.recipe{font:bold 16px/1.4 system-ui}
+aside>.recipe{display:inline-block;background:var(--orange);color:#281b12;padding:13px 20px;border-radius:9px;text-decoration:none}
+aside>.recipe:hover{background:var(--cream)}
+blockquote{border-left:4px solid var(--orange);margin:32px 0;padding:0 18px;font-style:italic;font-size:1.15em}
+section,footer{border-top:1px solid var(--line);padding-top:24px}
+@media(max-width:460px){table{font-size:13px}body{font-size:17px}.portrait{width:65px;height:65px}nav a{font-size:14px}}

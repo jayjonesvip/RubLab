@@ -1,0 +1,77 @@
+name: The Weekly Smoke
+on:
+  schedule:
+    - cron: "23 8 * * 4"
+      timezone: America/New_York
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: weekly-smoke
+  cancel-in-progress: false
+jobs:
+  write:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: read
+      copilot-requests: write
+    outputs:
+      ready: ${{ steps.plan.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: plan
+        run: node scripts/edition.mjs plan
+      - if: steps.plan.outputs.ready
+        run: npm install --prefix "$RUNNER_TEMP/cli" @github/copilot@1.0.128 --no-audit --no-fund
+      - if: steps.plan.outputs.ready
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          node scripts/edition.mjs draft
+      - if: steps.plan.outputs.ready
+        uses: actions/upload-artifact@v4
+        with:
+          name: column
+          path: column.json
+          retention-days: 7
+      - if: steps.plan.outputs.ready
+        run: node scripts/edition.mjs apply
+  publish:
+    needs: write
+    if: github.event_name == 'schedule' && needs.write.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: column
+      - name: Verify and publish the edition
+        run: |
+          node scripts/edition.mjs apply
+          node scripts/generate-ingredient-pages.js
+          node scripts/check-site.js
+          git add articles/index.json weekly-smoke sitemap.xml index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish The Weekly Smoke"
+          git push origin HEAD:main
+      - name: Request the branch-based Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
