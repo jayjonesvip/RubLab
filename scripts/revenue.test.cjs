@@ -1,0 +1,67 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const read=file=>fs.readFileSync(file,'utf8');
+const catalog = [
+  ...Object.entries(require('../ingredients.json')).map(([id,x])=>[id,x.affiliateLink,false]),
+  ...require('../products.json').map(x=>[x.slug,x.affiliateUrl,x.pendingReview])
+];
+test('affiliate inventory, disclosures and quarantine',()=>{
+  const published=new Map();
+  for(const [id,url,pending] of catalog){
+    if(!url) continue;
+    assert.match(url,/^https:\/\/amzn\.to\/[a-zA-Z0-9]+$/);
+    if(!pending) published.set(id,url);
+  }
+  const seen=new Set();
+  for(const [,path] of read('sitemap.xml').matchAll(/<loc>https:\/\/pitblend.com(.*?)<\/loc>/g)){
+    const html=read('.'+path+'index.html');
+    for(const [tag] of html.matchAll(/<a [^>]*href="https:\/\/amzn.to[^>]+>/g)){
+      const key=tag.match(/data-item="([^"]+)"/)[1];
+      assert.equal(tag.match(/href="([^"]+)"/)[1],published.get(key),path);
+      assert.match(tag,/sponsored/);
+      assert.match(html,/As an Amazon Associate I earn from qualifying purchases/);
+      seen.add(key);
+    }
+  }
+  assert.deepEqual(seen,new Set(published.keys()));
+});
+test('unique guide destinations, calculator totals and visible breadcrumbs',()=>{
+  const dirs=fs.readdirSync('guides',{withFileTypes:true}).filter(x=>x.isDirectory());
+  assert.ok(dirs.length>=15);
+  for(const dir of dirs){
+    const path='/guides/'+dir.name+'/';
+    const html=read('.'+path+'index.html');
+    assert.ok(read('guides/index.html').includes(path));
+    assert.ok(read('sitemap.xml').includes(path));
+    const schema=JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.itemListElement.at(-1).item,'https://pitblend.com'+path);
+    const rows=[...html.matchAll(/data-pct="([.\d]+)">([.\d]+)/g)];
+    const grams=Number(html.match(/role="status">([\d.]+) g/)[1]);
+    assert.ok(Math.abs(rows.reduce((sum,[,,v])=>sum+Number(v),0)-grams)<.001,path);
+  }
+});
+test('one outbound event plus one category event, no accidental sale or signup',()=>{
+  const listeners={},window={addEventListener:(name,fn)=>listeners[name]=fn};
+  const document={...window,querySelector:()=>null,createElement:()=>({}),head:{appendChild(){}}};
+  vm.runInNewContext(read('assets/analytics.js'),{window,document,location:{hostname:'pitblend.com',pathname:'/'}});
+  for(const placement of ['product','ingredient']){
+    const target={closest:()=>({relList:{contains:()=>true},dataset:{item:'test',placement}})};
+    listeners.click({target,type:'click'});
+    listeners.auxclick({target,type:'auxclick',button:2});
+  }
+  assert.deepEqual(Array.from(window.dataLayer.slice(2),x=>x[1]),['affiliate_click','equipment_purchase_click','affiliate_click','ingredient_purchase_click']);
+});
+test('calculated batch is preserved on handoff, invalid input clears output',()=>{
+  const fields=[{valueAsNumber:10},{valueAsNumber:4}],cell={dataset:{pct:'25'}},link={dataset:{recipe:'base_sweet_rib'}};
+  const document={querySelectorAll:q=>q==='[data-pct]'?[cell]:fields,querySelector:q=>q==='.cta'?link:{}};
+  for(const input of fields) input.addEventListener=(_,fn)=>input.change=fn;
+  vm.runInNewContext(read('assets/field.js'),{document});
+  fields[0].change();
+  assert.equal(cell.textContent,10);
+  assert.equal(link.href,'/?recipe=base_sweet_rib&grams=40#builder');
+  fields[1].valueAsNumber=NaN;
+  fields[1].change();
+  assert.equal(cell.textContent,'—');
+});

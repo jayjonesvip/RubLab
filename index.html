@@ -670,6 +670,13 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   html{scroll-behavior:auto;}
   *{animation-duration:.001s !important;transition-duration:.001s !important;}
 }
+.shop-tools{line-height:1.6;margin:1rem auto;max-width:1100px}
+.shop-tools a{color:var(--accent);text-decoration:underline}
+.shop-tools button,.shop-tools label{min-height:44px;margin:3px 0}
+#pantry label{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+#pantry input{width:20px;height:20px;accent-color:var(--accent)}
+#shopPanel{border-block:1px solid var(--border);padding:.8rem 0;margin-top:.6rem}
+@media print{.shop-tools{display:none!important}}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8821854151323022"
      crossorigin="anonymous"></script>
@@ -704,6 +711,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
     <summary><span class="nav-label">Seasoning </span>Guides</summary>
     <div class="drawer">
       <a class="article-guide" href="/articles/what-are-the-5-basic-spices-every-home-cook-needs/">5 Basic Spices</a>
+      <a class="article-guide" href="/guides/">BBQ calculators &amp; rub guides</a>
       <a class="article-guide" href="/articles/how-do-you-know-which-seasonings-go-together/">Seasoning Pairings</a>
       <a class="article-guide" href="/articles/how-long-should-dry-rub-sit-on-brisket-before-smoking/">Brisket Rub Timing</a>
       <a class="article-guide" href="/articles/should-you-use-a-binder-for-dry-rub/">Rub Binders</a>
@@ -744,8 +752,9 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
         </div>
 
         <div class="blend-actions">
-          <a class="btn btn-primary" href="#recipe">Recipe &amp; shopping list ↓</a>
+          <a class="btn btn-primary" href="#recipe">Shop this recipe ↓</a>
           <a class="btn" href="#batch" id="batchLink">Batch size</a>
+          <a class="btn" href="/guides/">Rub calculators</a>
           <a class="btn" href="#flavor">Flavor ↓</a>
           <a href="/#builder" id="previousBlend" hidden>Return to previous blend</a>
         </div>
@@ -787,7 +796,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
         <div class="batch-controls" id="batchControls" role="group" aria-label="Batch size"></div>
         <div class="batch-custom" id="customGramsWrap" style="display:none;">
           <label for="customGrams" style="font-size:.82rem;color:var(--text-dim);">Custom grams:</label>
-          <input type="number" id="customGrams" min="1" value="200">
+          <input type="number" id="customGrams" min="1" step="any" value="200">
         </div>
         <table class="batch-table" id="batchTable">
           <thead><tr><th>Ingredient</th><th>Grams</th><th>Approx. Volume</th></tr></thead>
@@ -865,6 +874,17 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
                 <button type="button" data-recipe-unit="volume" aria-pressed="false">Tbsp</button>
               </div>
             </div>
+            <div class="shop-tools">
+              <button class="btn btn-ember" id="shopRecipe" aria-expanded="false" aria-controls="shopPanel">Shop this recipe</button>
+              <button class="btn" id="shareMix">Share ingredients</button>
+              <div id="shopPanel" hidden>
+                <p>Check what you have. Your pantry stays on this device.</p>
+                <div id="pantry"></div>
+                <button class="btn" id="copyList">Copy missing items</button>
+                <span id="missing" aria-live="polite"></span>
+              </div>
+              <p id="equipment"></p>
+            </div>
             <p id="shopDisclosure" hidden>Need a spice? As an Amazon Associate I earn from qualifying purchases.</p>
             <table class="recipe-table" id="rcTable"></table>
             <p class="summary-text" id="rcSummary"></p>
@@ -901,13 +921,21 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   </div>
 </main>
 
-<section class="testimonials" aria-label="Customer testimonials">
+<section hidden style="display:none" class="testimonials" aria-label="Customer testimonials">
   <div class="testimonial-carousel">
     <div class="testimonial-track" id="testimonialTrack" aria-live="polite"></div>
     <div class="testimonial-dots" id="testimonialDots" aria-label="Choose testimonial"></div>
   </div>
 </section>
 
+<section class="card shop-tools" aria-label="From PitBlend">
+  <p id="seasonal"></p>
+  <h2>Have your custom rub made</h2>
+  <p>Would you try a 100 g jar of your blend for $14.99 before shipping? This is an idea we're exploring. No orders, payment or contact details.</p>
+  <button class="btn btn-ember" id="jarVote">I’d try it at $14.99</button>
+  <span id="voteStatus" role="status"></span>
+  <p><a href="/guides/">BBQ field guides</a> · <a href="/assets/pitblend-reference.txt" download>Download the free seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a></p>
+</section>
 <footer class="site-footer">PitBlend — experiment with confidence before you mix. Calculations run in your browser. We use Google Analytics to measure site activity and affiliate clicks.</footer>
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
@@ -1246,7 +1274,7 @@ function safeAffiliateUrl(value){
   if(!value) return null;
   try{
     const url = new URL(value, window.location.href);
-    return /^https?:$/.test(url.protocol) ? url.href : null;
+    return url.origin === "https://amzn.to" && !url.username && !url.password ? url.href : null;
   }catch(e){
     return null;
   }
@@ -1731,6 +1759,100 @@ function renderRecipeUnitControls(){
   });
 }
 
+// Keep personal notes, names and pantry contents out of analytics and shared text.
+const shopNode = id => document.getElementById(id);
+const pantryKey = "pitblend-pantry-v1";
+const owned = new Set();
+let shoppingRows = [], lastCompleted = "";
+function readLocal(key){
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writeLocal(key,value){
+  try { localStorage.setItem(key,value); } catch { /* session only */ }
+}
+function markMissing(){
+  const missing = shoppingRows.filter(row=>!owned.has(row.key));
+  shopNode("missing").textContent = missing.length+" to buy";
+  shopNode("copyList").disabled = !missing.length;
+  for(const link of shopNode("rcTable").querySelectorAll("a[data-item]")){
+    link.hidden = owned.has(link.dataset.item);
+    link.style.display = link.hidden ? "none" : "";
+  }
+  shopNode("shopDisclosure").hidden = !shopNode("rcTable").querySelector("a:not([hidden])");
+}
+function refreshShopping(grams){
+  shoppingRows = activeKeys().filter(key=>blend[key]>0).map(key=>({
+    key, text: INGREDIENTS[key].name+" · "+formatGrams(grams*blend[key]/100)+" g"
+  }));
+  shopNode("pantry").replaceChildren(...shoppingRows.map(({key,text})=>{
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type="checkbox";
+    box.checked=owned.has(key);
+    box.addEventListener("change",()=>{
+      if(box.checked) owned.add(key); else owned.delete(key);
+      writeLocal(pantryKey,JSON.stringify([...owned]));
+      markMissing();
+    });
+    label.append(box,text);
+    return label;
+  }));
+  for(const id of ["shopRecipe","shareMix"]) shopNode(id).disabled = !shoppingRows.length;
+  const large = grams*totalPercent()/100 >= 100;
+  shopNode("equipment").innerHTML = (large ?
+    'Splitting a large batch? <a href="/products/spice-jars-for-seasoning-blends/">View spice jars</a>' :
+    'Weighing small amounts? <a href="/guides/spice-scales/">Choose a scale</a>') +
+    (blend.blackPeppercorns ? ' · <a href="/products/#grinding">Grinding whole pepper</a>' : '') +
+    ' · <a href="/products/">BBQ gear guide</a>';
+  markMissing();
+}
+function completeMix(){
+  const signature = JSON.stringify(shoppingRows);
+  if(totalPercent()===100 && signature !== lastCompleted){
+    window.gtag?.("event","builder_completed",{ingredient_count:shoppingRows.length});
+    lastCompleted = signature;
+  }
+}
+async function sendList(rows,share){
+  const text = ["PitBlend",...rows.map(row=>row.text)].join("\n");
+  try {
+    if(share && navigator.share) await navigator.share({text});
+    else { await navigator.clipboard.writeText(text); showToast("Copied to clipboard."); }
+  } catch(error){
+    if(error.name!=="AbortError") window.prompt("Copy your list",text);
+  }
+}
+function initShop(){
+  try { for(const k of JSON.parse(readLocal(pantryKey)||"[]")) owned.add(k); } catch {}
+  shopNode("shopRecipe").addEventListener("click",event=>{
+    const panel = shopNode("shopPanel");
+    panel.hidden = !panel.hidden;
+    event.currentTarget.setAttribute("aria-expanded",String(!panel.hidden));
+    if(panel.hidden) return;
+    window.gtag?.("event","shop_recipe_click",{placement:"recipe_card"});
+    if(!panel.dataset.created){
+      panel.dataset.created="yes";
+      window.gtag?.("event","shopping_list_created",{ingredient_count:shoppingRows.length});
+    }
+    completeMix();
+  });
+  shopNode("copyList").onclick=()=>{completeMix();sendList(shoppingRows.filter(row=>!owned.has(row.key)),false);};
+  shopNode("shareMix").onclick=()=>{completeMix();sendList(shoppingRows,true);};
+  const [season,slug]=[["Winter brisket","brisket-rub"],["Spring chicken","smoked-chicken"],["Summer ribs","rib-rub"],["Fall pulled pork","pulled-pork"]][Math.floor(((new Date().getMonth()+1)%12)/3)];
+  shopNode("seasonal").innerHTML='Featured guide · <a href="/guides/'+slug+'/">'+season+'</a>';
+  const vote=shopNode("jarVote"), voteKey="pitblend-jar-1499-v1";
+  function voted(){
+    vote.disabled=true;
+    shopNode("voteStatus").textContent="Thanks for the feedback. No order was placed.";
+  }
+  if(readLocal(voteKey)) voted();
+  vote.onclick=()=>{
+    voted();
+    writeLocal(voteKey,"1");
+    window.gtag?.("event","custom_blend_interest",{concept:"100g_1499_usd"});
+  };
+}
+
 function renderRecipeCard(profile, meatData){
   const style = computeStyleMatch(profile);
   const totalGrams = BATCH_SIZES[currentBatchIndex].grams ?? customGrams;
@@ -1749,10 +1871,10 @@ function renderRecipeCard(profile, meatData){
     const pct = Number(blend[key])||0;
     const grams = totalGrams*(pct/100);
     const amountText = recipeCardUnit === "grams" ? formatGrams(grams)+" g" : formatApproxVolume(grams, ing.density);
-    const addToCartUrl = safeAffiliateUrl(ing.affiliateAddToCartLink);
+
     const affiliateUrl = safeAffiliateUrl(ing.affiliateLink);
-    const linkUrl = pct > 0 && (addToCartUrl || affiliateUrl);
-    const linkLabel = addToCartUrl ? "Add to Cart" : "Amazon ↗";
+    const linkUrl = pct > 0 && affiliateUrl;
+    const linkLabel = "Amazon ↗";
     const tr = document.createElement("tr");
     tr.innerHTML =
       "<td>"+escapeHtml(ing.name)+"</td>"+
@@ -1767,6 +1889,7 @@ function renderRecipeCard(profile, meatData){
   const topNames = meatData.top3.map(m=>MEAT_LABELS[m]).join(", ");
   document.getElementById("rcMeats").textContent = "Best paired with: " + (topNames || "—");
   document.getElementById("rcStyle").textContent = "Style: " + style.label + " — " + style.explain;
+  refreshShopping(totalGrams);
   renderNutritionFacts();
 }
 
@@ -1905,6 +2028,8 @@ async function submitCommunityRecipe(){
   };
   const ok = await recipeStoreSet(RECIPE_PREFIX + record.id, JSON.stringify(record));
   if(!ok){ showToast("Could not save recipe. Browser storage is unavailable.","error"); return; }
+  completeMix();
+  window.gtag?.("event","recipe_saved");
   allRecipes.unshift(record);
   renderCommunityRecipes();
   nameInput.value = "";
@@ -2089,7 +2214,7 @@ document.querySelector('a[href="#recipe"]').addEventListener("click", function()
 });
 
 document.getElementById("printBtn").addEventListener("click", function(){
-  if(totalPercent() > 0) window.gtag?.("event", "recipe_print");
+  if(totalPercent() > 0) { completeMix(); window.gtag?.("event", "recipe_print"); window.gtag?.("event","recipe_printed",{stage:"dialog_requested"}); }
   window.print();
 });
 
@@ -2236,6 +2361,7 @@ function initWalkthrough(){
     dialog.close();
     renderAll();
     document.getElementById("builder").scrollIntoView();
+    completeMix();
     window.gtag?.("event","guided_recipe_complete",{recipe_id:guide.id,batch_grams:grams,variant:changed?"adjusted":"original"});
   };
 }
@@ -2258,7 +2384,8 @@ library.addEventListener("focusout", event => {
 });
 
 async function init(){
-  initTestimonials();
+  initShop();
+  // Restore the testimonial carousel only after confirming attribution and permission.
   await Promise.all([loadIngredients(), loadAllRecipes()]);
   renderBaseRecipeBar();
   initWalkthrough();
@@ -2269,7 +2396,7 @@ async function init(){
   const restored = loadCurrent();
   if(requested){
     const grams = Number(params.get("grams"));
-    if([25, 50, 100].includes(grams)){
+    if(grams >= 1 && grams <= 100000){
       currentBatchIndex = BATCH_SIZES.findIndex(size => size.grams === null);
       customGrams = grams;
     }

@@ -95,6 +95,7 @@ function publish({slot,number,copy}){
   const intro='Backyard seasoning experiments, side-by-side recipes and a fresh idea for your grill every Thursday.';
   writeFileSync(htmlPath(base),page(base,'The Weekly Smoke with Hank Pepper',intro,
     '<header>'+photo+'<div><small>PITBLEND · THURSDAYS</small><h1>The Weekly Smoke</h1></div></header><p class="lead">'+intro+'</p>'+
+    "<section id=\"newsletter\"><h2>Follow The Weekly Smoke</h2><p>Email signup is not open yet. Add a Thursday reminder to your own calendar. No email address needed.</p><a href=\"/assets/weekly-smoke.ics\" download>Download weekly reminder</a> · <a href=\"/guides/\">Explore the field guides</a></section>"+
     issues.map(i=>'<section><small>'+date(i.slot)+'</small><h2><a href="'+i.path+'">'+esc(i.headline)+'</a></h2><p>'+esc(i.description)+'</p></section>').join('')));
   const articles=read('articles/index.json').filter(a=>a.path!==base);
   save('articles/index.json',[{path:base,title:'The Weekly Smoke',changefreq:'weekly'},{path,title:headline},...articles]);

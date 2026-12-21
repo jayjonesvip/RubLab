@@ -10,6 +10,22 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://pitblend.com/guides/</loc></url>
+  <url><loc>https://pitblend.com/guides/brisket-rub/</loc></url>
+  <url><loc>https://pitblend.com/guides/rib-rub/</loc></url>
+  <url><loc>https://pitblend.com/guides/pulled-pork/</loc></url>
+  <url><loc>https://pitblend.com/guides/no-sugar-rub/</loc></url>
+  <url><loc>https://pitblend.com/guides/no-added-salt/</loc></url>
+  <url><loc>https://pitblend.com/guides/smoked-chicken/</loc></url>
+  <url><loc>https://pitblend.com/guides/rub-per-pound/</loc></url>
+  <url><loc>https://pitblend.com/guides/bbq-rub-calculator/</loc></url>
+  <url><loc>https://pitblend.com/guides/make-a-rub/</loc></url>
+  <url><loc>https://pitblend.com/guides/spice-jars/</loc></url>
+  <url><loc>https://pitblend.com/guides/spice-scales/</loc></url>
+  <url><loc>https://pitblend.com/guides/paprika/</loc></url>
+  <url><loc>https://pitblend.com/guides/rub-storage/</loc></url>
+  <url><loc>https://pitblend.com/guides/scale-a-rub/</loc></url>
+  <url><loc>https://pitblend.com/guides/rub-gifts/</loc></url>
   <url>
     <loc>https://pitblend.com/ingredients/allspice/</loc>
     <changefreq>monthly</changefreq>
@@ -294,12 +310,12 @@
   </url>
 
   <url>
-    <loc>https://pitblend.com/products/amazon-bbq-gear-pick-b0ddpp6ch2/</loc>
+    <loc>https://pitblend.com/products/pit-boss-150-wood-pellet-grill-smoker/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://pitblend.com/products/pit-boss-150-wood-pellet-grill-smoker/</loc>
+    <loc>https://pitblend.com/products/amazon-bbq-gear-pick-b0ddpp6ch2/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

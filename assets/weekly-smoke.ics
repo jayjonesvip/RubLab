@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PitBlend//Weekly Smoke//EN
+BEGIN:VEVENT
+UID:weekly-smoke@pitblend.com
+DTSTAMP:20261220T120000Z
+DTSTART;VALUE=DATE:20261224
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Read The Weekly Smoke
+URL:https://pitblend.com/weekly-smoke/
+DESCRIPTION:https://pitblend.com/weekly-smoke/
+END:VEVENT
+END:VCALENDAR

@@ -169,7 +169,7 @@ function updateGuideRecipe(article, recipe, ingredients) {
   const rows = Object.entries(recipe.items).map(([key, percent]) => {
     const { name, affiliateLink } = ingredients[key];
     const shop = affiliateLink
-      ? `<a href="${escapeAttr(affiliateLink)}" aria-label="Shop ${escapeAttr(name)} on Amazon" data-item="${escapeAttr(key)}" data-placement="guide" target="_blank" rel="noopener sponsored nofollow">Amazon ↗</a>`
+      ? `<a href="${escapeAttr(affiliateLink)}" aria-label="Shop ${escapeAttr(name)} on Amazon" data-item="${escapeAttr(key)}" data-placement="guide" target="_blank" rel="noopener sponsored nofollow">Amazon (paid link) ↗</a>`
       : "<span></span>";
     return `        <li><span>${escapeHtml(name)}</span><span data-percent="${percent}">${percent / 2} g</span>${shop}</li>`;
   });
@@ -261,7 +261,7 @@ ${body}
 }
 
 function ingredientPage(key, ingredient, slug, recipesUsingIngredient) {
-  const productUrl = ingredient.affiliateAddToCartLink || ingredient.affiliateLink || "";
+  const productUrl = ingredient.affiliateLink || "";
   const example = recipesUsingIngredient[0];
   const usage = example
     ? `Try ${example.items[key]} g per 100 g in ${example.name} and adjust the recipe by weight.`
@@ -275,7 +275,7 @@ function ingredientPage(key, ingredient, slug, recipesUsingIngredient) {
     ? recipesUsingIngredient.map(recipe => `<a class="pill" data-placement="ingredient" data-recipe="${escapeAttr(recipe.id)}" href="/?recipe=${encodeURIComponent(recipe.id)}#builder">${escapeHtml(recipe.name)} · ${recipe.items[key]}% →</a>`).join("\n")
     : `<p class="muted"><a href="/#builder">Build your own seasoning blend →</a></p>`;
   const productLink = productUrl
-    ? `<a class="btn" data-placement="ingredient" data-item="${escapeAttr(key)}" href="${escapeAttr(productUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a><p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>`
+    ? `<a class="btn" data-placement="ingredient" data-item="${escapeAttr(key)}" href="${escapeAttr(productUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon (paid link) ↗</a><p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>`
     : `<p class="muted"><a href="/ingredients/">Explore more seasonings →</a></p>`;
 
   const body = `<main class="wrap">
@@ -351,8 +351,8 @@ ${image ? `    <section class="card">${image}</section>` : ""}
         <div><span class="label">Type</span>${escapeHtml(product.productType || "Gear")}</div>
       </div>
       <div class="recipes" style="margin-bottom:18px">${product.categories.map(category => `<span class="pill">${escapeHtml(category)}</span>`).join("\n")}</div>
-      <a class="btn" data-placement="product" data-item="${escapeAttr(product.slug)}" href="${escapeAttr(product.affiliateUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a>
-      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+      ${product.pendingReview ? "<p>We’re checking this listing. Browse the equipment guide instead.</p>" : `<a class="btn" data-placement="product" data-item="${escapeAttr(product.slug)}" href="${escapeAttr(product.affiliateUrl)}" target="_blank" rel="noopener sponsored nofollow">View on Amazon ↗</a>
+      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>`}
     </aside>
 ${features ? `    <section class="card"><h2>What to consider</h2>${features}</section>` : ""}
   </div>
@@ -367,12 +367,13 @@ ${features ? `    <section class="card"><h2>What to consider</h2>${features}</se
 }
 
 function productIndexPage(products) {
-  const links = products
+  const links = products.filter(p => !p.pendingReview)
     .sort((a, b) => a.title.localeCompare(b.title))
     .map(product => `<a class="ingredient-link" href="/products/${product.slug}/"><strong>${escapeHtml(product.title)}</strong><span>${escapeHtml(product.category)} - ${escapeHtml(product.description)}</span></a>`)
     .join("\n");
   const body = `<main class="wrap">
   <p class="eyebrow">Gear Picks</p>
+  ${require("./guides.js").gear}
   <h1>BBQ and Grilling Product Picks</h1>
   <p class="lead">Choose a grill or smoker for your next cook, or find jars for your homemade rubs.</p>
   <section class="list">${links}</section>
@@ -386,7 +387,7 @@ function productIndexPage(products) {
   });
 }
 
-function writeSitemap(slugMap, articles, products) {
+function writeSitemap(slugMap, articles, products, ingredients, recipes) {
   const ingredientUrls = Object.values(slugMap)
     .sort()
     .map(slug => `  <url>
@@ -418,6 +419,7 @@ function writeSitemap(slugMap, articles, products) {
   </url>`)
     .join("\n");
 
+  const extra = require("./guides.js")(ingredients, recipes, products, slugMap);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -430,6 +432,7 @@ function writeSitemap(slugMap, articles, products) {
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+${extra.map(route => `  <url><loc>${SITE_URL}${route}</loc></url>`).join("\n")}
 ${ingredientUrls}
 ${articleUrls ? "\n" + articleUrls : ""}
 ${productIndexUrl ? "\n" + productIndexUrl : ""}
@@ -459,6 +462,9 @@ function main() {
   const recipes = loadRecipes();
   const articles = loadArticles();
   const products = loadProducts();
+  for(const url of [...Object.values(ingredients).map(i=>i.affiliateLink), ...products.map(p=>p.affiliateUrl)]){
+    if(url && !/^https:\/\/amzn\.to\/[a-zA-Z0-9]+$/.test(url)) throw new Error("Review unexpected affiliate destination");
+  }
   const slugMap = buildSlugMap(ingredients);
   updateBuilderSeeds(ingredients, recipes);
 
@@ -488,7 +494,7 @@ function main() {
       updateGuideRecipe(article, recipes.find(recipe => recipe.id === article.recipe), ingredients);
     }
   }
-  writeSitemap(slugMap, articles, products);
+  writeSitemap(slugMap, articles, products, ingredients, recipes);
   console.log(`Generated ${Object.keys(ingredients).length} ingredient pages, ${products.length} product pages and sitemap.xml`);
 }
 

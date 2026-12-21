@@ -56,10 +56,7 @@ Each ingredient has two affiliate fields:
 }
 ```
 
-Leave both fields as `null` when there is no affiliate URL. When either field
-contains an `http` or `https` URL, the Recipe Card shows a purchase button for
-that ingredient. `affiliateAddToCartLink` is preferred and renders as
-`Add to Cart`; otherwise `affiliateLink` displays the Amazon link.
+Only affiliateLink is published. Leave the legacy cart field null. Use an approved HTTPS amzn.to link.
 
 If fetch is not available, the app falls back to the embedded ingredient seed
 inside `index.html` so opening the file directly still works.
@@ -119,7 +116,7 @@ then visit `http://localhost:8000/`.
 
 ## Guided recipes and analytics
 
-Run `node scripts/generate-ingredient-pages.js` and `node scripts/check-site.js` after changing ingredients, recipes, articles or gear. The generator updates both offline data sets in index.html and the recipe cards marked in the brisket and binder guides. Public preset links accept a base recipe ID and an optional batch size of 25, 50 or 100 grams, e.g. `/?recipe=base_texas_brisket&grams=50#builder`. Opening a link previews a preset. Editing the mix replaces the current draft.
+Run `node scripts/generate-ingredient-pages.js` and `node scripts/check-site.js` after changing ingredients, recipes, articles or gear. The generator updates both offline data sets in index.html and the recipe cards marked in the brisket and binder guides. Public preset links accept a base recipe ID and an optional batch size of 1 to 100,000 grams, e.g. `/?recipe=base_texas_brisket&grams=50#builder`. Opening a link previews a preset. Editing the mix replaces the current draft.
 
 The profile is an estimate. Each 0–10 value is a weight-adjusted average of the ingredient ratings, rounded to one decimal. The radar, bars, preview and recipe summary share those values. Totals other than 100% still show the relative flavor profile, while weights reflect the entered percentages. Auto Balance allocates tenths by largest remainder. Pairings use ingredient-based style matches first and flavor affinity second. The numbers are suggestions, not probabilities.
 
@@ -151,3 +148,7 @@ Add a new file to `recipes/`, e.g. `base_carolina_mustard.json`:
 ```
 
 Then add `"base_carolina_mustard.json"` to `recipes/index.json`.
+
+## Field guides and revenue checks
+
+Edit scripts/field-notes.txt (pipe-separated guide rows) and scripts/guides.js, then run the existing generator, node scripts/check-site.js and node --test scripts/edition.test.mjs scripts/revenue.test.cjs. Review AFFILIATE-AUDIT.md when the catalog changes. Mark ambiguous products pendingReview in products.json. The equipment guide and archive signup placeholder are generated. Leave signupUrl empty until an approved provider is available. See REVENUE-DASHBOARD.md for event definitions.
