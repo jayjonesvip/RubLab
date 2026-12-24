@@ -31,7 +31,7 @@ for (const url of pages) {
         assert.ok(presets.some(recipe => recipe.id === id), href);
         assert.ok(tag.includes(`data-recipe="${id}"`), href);
       }
-    } else if (target.hostname === "amzn.to") {
+    } else if (target.hostname === "amzn.to" || target.hostname === "link.amazon") {
       assert.ok(tag.includes("sponsored") && tag.includes("data-item=") && tag.includes("data-placement="), tag);
     }
   }

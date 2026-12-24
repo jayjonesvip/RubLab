@@ -27,6 +27,25 @@ test('affiliate inventory, disclosures and quarantine',()=>{
   }
   assert.deepEqual(seen,new Set(published.keys()));
 });
+test('the backyard special keeps its three tracked Amazon links and photos outside weekly numbering',()=>{
+  const path='/weekly-smoke/hanks-backyard-grilling-setup/';
+  const html=read('.'+path+'index.html');
+  assert.ok(read('weekly-smoke/index.html').includes(path));
+  assert.ok(!read('weekly-smoke/issues.json').includes(path));
+  assert.ok(read('sitemap.xml').includes(path));
+  const links=[...html.matchAll(/<a [^>]*href="https:\/\/link\.amazon\/([^"]+)"[^>]*>/g)];
+  assert.deepEqual(links.map(m=>m[1]),['B0aLxxSA0','A080j0X2U','A0ewu17Ie']);
+  assert.ok(html.indexOf('As an Amazon Associate I earn from qualifying purchases')>=0);
+  assert.ok(html.indexOf('As an Amazon Associate')<links[0].index);
+  for(const [i,[tag]] of links.entries()){
+    assert.match(tag,/sponsored/);
+    assert.match(tag,/data-item="[^"]+"/);
+    assert.ok(tag.includes('data-placement="'+(i?'product':'ingredient')+'"'));
+  }
+  const photos=[...html.matchAll(/<img src="(\/assets\/products\/[^"]+)"/g)];
+  assert.equal(photos.length,3);
+  for(const [,src] of photos)assert.ok(fs.statSync('.'+src).size>0);
+});
 test('unique guide destinations, calculator totals and visible breadcrumbs',()=>{
   const dirs=fs.readdirSync('guides',{withFileTypes:true}).filter(x=>x.isDirectory());
   assert.ok(dirs.length>=15);

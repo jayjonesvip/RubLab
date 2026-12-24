@@ -1,0 +1,27 @@
+h1 span{display:block;margin-top:.45em;color:var(--orange);font:italic .55em/1.18 Georgia,serif;letter-spacing:-.02em}
+.disclosure,figcaption{color:var(--muted);font:14px/1.45 system-ui}
+section{margin-top:2.4em}
+.gear{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:28px;margin-block:30px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:white;border-radius:12px;padding:12px}
+figcaption{margin-top:10px;font-size:13px;text-align:center}
+figcaption a{color:inherit}
+.gear h3{font-size:1.35em;margin:0}
+.gear ul{padding-left:1.1em;margin-bottom:0}
+.gear li::marker{color:var(--orange)}
+.gear table{margin:0}
+.gear td{color:var(--orange);max-width:12em}
+td{white-space:normal}
+.shop{display:inline-block;background:var(--orange);color:#281b12;font:750 16px/1.4 system-ui;padding:13px 20px;text-decoration:none;border-radius:9px}
+.shop:hover,.shop:focus-visible{background:var(--cream);color:#281b12}
+.matchup :is(th,td):not(:first-child){text-align:center}
+.matchup thead{color:var(--orange)}
+.matchup th:first-child{width:26%}
+@media(max-width:620px){
+  .gear{grid-template-columns:1fr;gap:16px;margin-block:22px}
+  figure{width:min(100%,292px);margin:auto}
+  .gear table{font-size:15px}
+  .shop{display:block;text-align:center}
+  .matchup{table-layout:fixed;font-size:clamp(12px,3.4vw,15px)}
+  .matchup th:first-child{width:29%}
+}

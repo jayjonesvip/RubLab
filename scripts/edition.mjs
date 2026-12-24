@@ -44,7 +44,7 @@ export function validate(copy,number){
   };
   const headline=prose(copy.headline,12,108),description=prose(copy.description,30,195);
   const lead=prose(copy.lead,40,1200),signoff=prose(copy.signoff,12,700);
-  assert.ok(Array.isArray(copy.sections)&&copy.sections.length===3);
+  assert.ok(Array.isArray(copy.sections)&&[3,4].includes(copy.sections.length),'Expected three or four sections');
   const sections=copy.sections.map(s=>{
     assert.ok(Array.isArray(s.paragraphs)&&s.paragraphs.length>=2&&s.paragraphs.length<=4);
     return {title:prose(s.title,3,100),paragraphs:s.paragraphs.map(p=>prose(p,30,1250))};
@@ -92,15 +92,19 @@ function publish({slot,number,copy}){
   writeFileSync(htmlPath(path),page(path,headline,description,body,{'@context':'https://schema.org','@type':'Article',headline,description,datePublished:slot,url:site+path,author:{'@type':'Person',name:'Hank Pepper'},image:site+'/assets/hank-pepper-backyard.webp'}));
   issues.unshift(issue);
   save('weekly-smoke/issues.json',issues);
+  // Specials share the archive, but never advance the weekly slot or swap rotation.
+  const articles=read('articles/index.json').filter(a=>a.path!==base);
+  const archive=[...articles.filter(a=>a.specialEdition),...issues].sort((a,b)=>b.slot.localeCompare(a.slot));
   const intro='Backyard seasoning experiments, side-by-side recipes and a fresh idea for your grill every Thursday.';
   writeFileSync(htmlPath(base),page(base,'The Weekly Smoke with Hank Pepper',intro,
     '<header>'+photo+'<div><small>PITBLEND · THURSDAYS</small><h1>The Weekly Smoke</h1></div></header><p class="lead">'+intro+'</p>'+
     "<section id=\"newsletter\"><h2>Follow The Weekly Smoke</h2><p>Email signup is not open yet. Add a Thursday reminder to your own calendar. No email address needed.</p><a href=\"/assets/weekly-smoke.ics\" download>Download weekly reminder</a> · <a href=\"/guides/\">Explore the field guides</a></section>"+
-    issues.map(i=>'<section><small>'+date(i.slot)+'</small><h2><a href="'+i.path+'">'+esc(i.headline)+'</a></h2><p>'+esc(i.description)+'</p></section>').join('')));
-  const articles=read('articles/index.json').filter(a=>a.path!==base);
+    archive.map(i=>'<section><small>'+(i.specialEdition?'Special edition · ':'')+date(i.slot)+'</small><h2><a href="'+esc(i.path)+'">'+esc(i.headline||i.title)+'</a></h2><p>'+esc(i.description)+'</p></section>').join('')));
   save('articles/index.json',[{path:base,title:'The Weekly Smoke',changefreq:'weekly'},{path,title:headline},...articles]);
   const home=readFileSync('index.html','utf8');
-  const newHome=home.replace(/<!-- smoke -->[\s\S]*?<!-- end smoke -->/,'<!-- smoke -->\n<div class="smoke-banner">'+photo+'<div><a href="'+base+'">The Weekly Smoke · Hank Pepper</a><br><a href="'+path+'">'+esc(headline)+'</a></div></div>\n<!-- end smoke -->');
+  const bonus=archive.find(i=>i.specialEdition && i.slot===slot);
+  const extra=bonus?'<br><a class="smoke-special" href="'+esc(bonus.path)+'">Special edition · '+esc(bonus.shortTitle||bonus.title)+' →</a>':'';
+  const newHome=home.replace(/<!-- smoke -->[\s\S]*?<!-- end smoke -->/,()=>'<!-- smoke -->\n<div class="smoke-banner">'+photo+'<div><a href="'+base+'">The Weekly Smoke · Hank Pepper</a><br><a href="'+path+'">'+esc(headline)+'</a>'+extra+'</div></div>\n<!-- end smoke -->');
   assert.notEqual(newHome,home);
   writeFileSync('index.html',newHome);
 }
