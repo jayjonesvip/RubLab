@@ -635,22 +635,23 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 .smoke-banner a:hover{text-decoration:underline}
 .smoke-banner .smoke-special{display:inline-block;margin-top:3px;color:#ffae73;font-size:14px}
 .nav-drawers{max-width:1320px;margin:0 auto;padding:14px 24px 0;display:flex;position:relative;gap:10px;}
-.nav-drawers summary{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
-.nav-drawers details[open] summary,.nav-drawers summary:hover{border-color:var(--accent);color:var(--accent-light);}
-.nav-drawers summary:focus-visible{outline:2px solid var(--accent-light);}
+.nav-drawers summary,.gear-picks{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
+.gear-picks{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffae73;border-color:#965531;text-decoration:none}
+.nav-drawers details[open] summary,.nav-drawers summary:hover,.gear-picks:hover{border-color:var(--accent);color:var(--accent-light);}
+.nav-drawers summary:focus-visible,.gear-picks:focus-visible{outline:2px solid var(--accent-light);}
 .nav-drawers .drawer{position:absolute;z-index:5;top:100%;left:24px;right:24px;max-width:950px;max-height:55dvh;overflow:auto;background:var(--bg-2);box-shadow:var(--shadow);padding:12px;border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;}
 .nav-drawers .drawer>*{min-height:42px;}
 
 @media(max-width:720px){
-  .nav-drawers{padding:12px 12px 0;}
+  .nav-drawers{padding:12px 12px 0;gap:6px;display:grid;grid-template-columns:1.25fr 1fr 1.15fr;}
   .nav-label{display:none;}
   .blend-actions .btn{padding:11px 10px;font-size:.74rem;}
   .blend-actions .btn-primary{flex-basis:100%;text-align:center;}
   .blend-actions .btn:not(.btn-primary){flex:1;text-align:center;}
   .blend-actions #previousBlend{flex-basis:100%;}
   .main-grid .style-badge{max-width:100%;white-space:normal;font-family:Oswald,system-ui,sans-serif;}
-  .nav-drawers details{flex:1;}
-  .nav-drawers summary{padding:10px 5px;font-size:.76rem;text-align:center;}
+  .nav-drawers summary,.gear-picks{padding:11px 3px;font-size:clamp(.67rem,3.1vw,.76rem);text-align:center;letter-spacing:.015em;}
+  .gear-picks{gap:4px;}
   .nav-drawers .drawer{left:12px;right:12px;}
   .nav-drawers .drawer>*{width:100%;}
   .main-grid{margin-top:12px;}
@@ -703,7 +704,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   </div>
 </header>
 
-<nav class="nav-drawers" aria-label="Recipe library">
+<nav class="nav-drawers" aria-label="Recipes, guides and gear">
   <details name="library">
     <summary>Base recipes</summary>
     <div class="drawer" id="baseRecipeBar"></div>
@@ -720,9 +721,9 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
       <a class="article-guide" href="/articles/how-to-bloom-spices-in-hot-oil/">Bloom Spices</a>
       <a class="article-guide" href="/articles/celtic-sea-salt-in-water-myth-or-real/">Salt Water Myth</a>
       <a class="article-guide" href="/ingredients/">Ingredient library</a>
-      <a class="article-guide" href="/products/">Gear Picks</a>
     </div>
   </details>
+  <a class="gear-picks" href="/products/">Gear Picks <span aria-hidden="true">→</span></a>
 </nav>
 
 <!-- smoke -->

@@ -195,7 +195,7 @@ ${rows.join("\n")}
 }
 
 
-function pageShell({ title, description, canonicalPath, body }) {
+function pageShell({ title, description, canonicalPath, body, extraStyles = "" }) {
   const canonical = `${SITE_URL}${canonicalPath}`;
   return `<!doctype html>
 <html lang="en">
@@ -244,7 +244,7 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
 .ingredient-link{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .ingredient-link strong{display:block;margin-bottom:3px}
 .ingredient-link span{color:var(--muted);font-size:.86rem}
-</style>
+</style>${extraStyles}
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -373,16 +373,26 @@ function productIndexPage(products) {
     .join("\n");
   const body = `<main class="wrap">
   <p class="eyebrow">Gear Picks</p>
-  ${require("./guides.js").gear}
   <h1>BBQ and Grilling Product Picks</h1>
   <p class="lead">Choose a grill or smoker for your next cook, or find jars for your homemade rubs.</p>
-  <section class="list">${links}</section>
+  <a class="hank-feature" href="/weekly-smoke/hanks-backyard-grilling-setup/">
+    <img src="/assets/hank-pepper-backyard.webp" width="116" height="116" alt="">
+    <div>
+      <span class="eyebrow">The Weekly Smoke · Special Edition</span>
+      <h2>Hank’s backyard setup</h2>
+      <p>Take a look at Hank’s natural gas Weber, his trusty Pit Boss pellet smoker and the seasoning he reaches for when dinner can’t wait.</p>
+      <strong>Take the backyard tour →</strong>
+    </div>
+  </a>
+  <section class="list" aria-label="Browse gear">${links}</section>
+  ${require("./guides.js").gear}
 </main>`;
 
   return pageShell({
     title: "BBQ and Grilling Product Picks | PitBlend",
     description: "Compare grills and smokers for your next cook and find spice jars for homemade seasoning blends.",
     canonicalPath: "/products/",
+    extraStyles: '\n<link rel="stylesheet" href="/assets/gear-picks.css">',
     body
   });
 }

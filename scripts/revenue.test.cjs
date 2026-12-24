@@ -46,6 +46,17 @@ test('the backyard special keeps its three tracked Amazon links and photos outsi
   assert.equal(photos.length,3);
   for(const [,src] of photos)assert.ok(fs.statSync('.'+src).size>0);
 });
+test('Gear Picks is outside the homepage drawers and features Hank before the catalog',()=>{
+  const nav=read('index.html').match(/<nav class="nav-drawers"[\s\S]*?<\/nav>/)[0];
+  assert.match(nav.replace(/<details\b[\s\S]*?<\/details>/g,''),/href="\/products\/">Gear Picks/);
+  const gear=read('products/index.html');
+  const feature=gear.indexOf('href="/weekly-smoke/hanks-backyard-grilling-setup/"');
+  assert.ok(feature>0 && feature<gear.indexOf('class="list"'));
+  assert.ok(gear.includes('id="grinding"'));
+  for(const [,path] of read('sitemap.xml').matchAll(/<loc>https:\/\/pitblend.com(\/weekly-smoke\/[^<]*)<\/loc>/g)){
+    assert.match(read('.'+path+'index.html'),/<nav>.*href="\/products\/">Gear Picks<\/a>/,path);
+  }
+});
 test('unique guide destinations, calculator totals and visible breadcrumbs',()=>{
   const dirs=fs.readdirSync('guides',{withFileTypes:true}).filter(x=>x.isDirectory());
   assert.ok(dirs.length>=15);

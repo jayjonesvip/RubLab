@@ -62,7 +62,7 @@ function page(path,title,description,body,schema){
     '<meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+'/assets/hank-pepper-backyard.webp">'+
     '<link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/smoke.css"><script defer src="/assets/analytics.js"></script>'+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
-    '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
+    '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a class="gear-link" href="/products/">Gear Picks</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
     '</main><footer>Hank Pepper is PitBlend’s fictional backyard pitmaster. Columns are AI-assisted using the PitBlend recipe library.</footer></body></html>\n';
 }
 function card(r){
