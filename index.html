@@ -514,7 +514,7 @@ header.site-header{
   display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
   padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--border-soft);
 }
-.saved-name{font-weight:700;font-size:.92rem;}
+.saved-name{font-weight:700;font-size:.92rem;overflow-wrap:anywhere;}
 .saved-meta{font-size:.72rem;color:var(--text-faint);}
 .saved-actions{display:flex;gap:6px;flex-wrap:wrap;}
 .import-export{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
@@ -599,15 +599,25 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 }
 
 /* Guided recipe preview */
-#walkthrough{
+#walkthrough,#shareDialog{
   width:min(492px,94vw);max-height:92dvh;overflow:auto;color:var(--text);
   margin:auto;padding:clamp(16px,4vw,28px);background:var(--card);
   border:1px solid var(--border);border-top:3px solid var(--accent-light);border-radius:6px;
 }
-#walkthrough::backdrop{background:rgba(0,0,0,.78);}
+#walkthrough::backdrop,#shareDialog::backdrop{background:rgba(0,0,0,.78);}
+#shareDialog p{font-size:.93rem;color:var(--text-dim);margin:10px 0 18px;}
+#shareDialog label{font-weight:700;display:block;font-size:.87rem;}
+#shareDialog input{width:100%;font-size:1rem;margin-top:6px;padding:11px;background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:4px;}
+#shareDialog .walk-actions .btn{flex:1;}
+#shareDialog #shareStatus{margin-bottom:0;color:var(--accent-light);}
+#shareStatus:empty{display:none;}
+#shareCurrent{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#ffae73;border-color:#965531;}
+#shareCurrent:hover{border-color:#ffae73;}
+#builderHeading{min-width:0;flex:1;}
+#builderHeading .hint{display:block;margin-top:3px;}
 .walk-top,.walk-actions,.walk-row,.walk-choice,.walk-sizes{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .walk-top,#walkBody .walk-caption{font-size:.75rem;text-transform:uppercase;font-weight:700;letter-spacing:.09em;color:var(--accent-light);}
-#walkClose{background:none;color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;border:0;width:40px;height:40px;}
+#walkClose,#shareClose{background:none;color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;border:0;width:40px;height:40px;}
 #walkTitle{font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.2;outline:none;}
 #walkBody p{color:var(--text-dim);font-size:.94rem;margin:12px 0 16px;}
 .walk-choice,.walk-sizes button{
@@ -742,6 +752,23 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   </div>
 </dialog>
 
+<dialog id="shareDialog" aria-labelledby="shareTitle" aria-describedby="shareHelp">
+  <div class="walk-top">
+    <span id="shareSummary"></span>
+    <button type="button" id="shareClose" aria-label="Close sharing">×</button>
+  </div>
+  <h2 id="shareTitle">Share your blend</h2>
+  <p id="shareHelp">Anyone with the link can open and tweak a copy. It includes the recipe name, proportions and batch size. Your notes and pantry stay private.</p>
+  <label for="shareName">Recipe name on the link</label>
+  <input type="text" id="shareName" maxlength="100" placeholder="Shared blend" autocomplete="off">
+  <div class="walk-actions">
+    <button type="button" class="btn btn-primary" id="copyBlendLink" autofocus>Copy link</button>
+    <button type="button" class="btn" id="sendBlendLink" hidden>Share via…</button>
+  </div>
+  <p id="shareStatus" role="status"></p>
+  <input id="manualLink" readonly hidden aria-label="Recipe link">
+</dialog>
+
 <main class="wrap" id="builder">
   <div class="main-grid">
 
@@ -750,8 +777,11 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 
       <section class="card" aria-labelledby="builderHeading">
         <div class="card-head">
-          <h2 id="builderHeading"><span id="blendTitle">Blend Builder</span></h2>
-          <span class="hint">Percentages are by weight</span>
+          <h2 id="builderHeading"><span id="blendTitle">Blend Builder</span><span class="hint">Percentages are by weight</span></h2>
+          <button type="button" class="btn" id="shareCurrent" aria-haspopup="dialog" disabled>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>
+            Share blend
+          </button>
         </div>
 
         <div class="blend-actions">
@@ -879,7 +909,8 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
             </div>
             <div class="shop-tools">
               <button class="btn btn-ember" id="shopRecipe" aria-expanded="false" aria-controls="shopPanel">Shop this recipe</button>
-              <button class="btn" id="shareMix">Share ingredients</button>
+              <button class="btn" id="shareRecipe" aria-haspopup="dialog" disabled>Share recipe</button>
+              <button class="btn" id="shareMix">Share ingredient list</button>
               <div id="shopPanel" hidden>
                 <p>Check what you have. Your pantry stays on this device.</p>
                 <div id="pantry"></div>
@@ -1800,7 +1831,7 @@ function refreshShopping(grams){
     label.append(box,text);
     return label;
   }));
-  for(const id of ["shopRecipe","shareMix"]) shopNode(id).disabled = !shoppingRows.length;
+  for(const id of ["shopRecipe","shareMix","shareCurrent","shareRecipe"]) shopNode(id).disabled = !shoppingRows.length;
   const large = grams*totalPercent()/100 >= 100;
   shopNode("equipment").innerHTML = (large ?
     'Splitting a large batch? <a href="/products/spice-jars-for-seasoning-blends/">View spice jars</a>' :
@@ -1825,7 +1856,82 @@ async function sendList(rows,share){
     if(error.name!=="AbortError") window.prompt("Copy your list",text);
   }
 }
+// Share a snapshot, independent of the sender's recipe store or future edits.
+function batchGrams(){
+  return BATCH_SIZES[currentBatchIndex].grams ?? customGrams;
+}
+function selectBatch(grams){
+  const index = BATCH_SIZES.findIndex(size=>size.grams===grams);
+  currentBatchIndex = index < 0 ? BATCH_SIZES.findIndex(size=>size.grams===null) : index;
+  if(index < 0) customGrams = grams;
+}
+function makeBlendLink({items, grams, unit, name}){
+  const mix = Object.entries(items).map(([key,pct])=>key+":"+pct).join(",");
+  const params = new URLSearchParams({blend:"1",g:String(grams),mix});
+  if(unit==="volume") params.set("unit","volume");
+  if(name.trim()) params.set("name",name.trim());
+  return "https://pitblend.com/#"+params;
+}
+function parseBlendLink(hash){
+  if(hash.length>4096) return null;
+  const params = new URLSearchParams(hash.slice(1));
+  const grams = Number(params.get("g"));
+  const name = (params.get("name") || "").trim();
+  if(params.get("blend")!=="1" || !(grams>=1 && grams<=100000) || name.length>100) return null;
+  const items = {};
+  for(const entry of (params.get("mix") || "").split(",")){
+    const [key,amount,...extra] = entry.split(":");
+    if(!Object.hasOwn(INGREDIENTS,key) || Object.hasOwn(items,key) || extra.length ||
+       !/^\d{1,3}(?:\.\d)?$/.test(amount) || Number(amount)>100) return null;
+    items[key] = Number(amount);
+  }
+  if(!totalPercent(items)) return null;
+  return {items, grams, name:name || "Shared blend", unit:params.get("unit")==="volume" ? "volume" : "grams"};
+}
+function openBlendShare(saved){
+  const items = normalizeBlendPercentages(saved ? saved.items : blend,false);
+  const grams = saved?.batchGrams ?? batchGrams();
+  const unit = saved?.recipeCardUnit ?? recipeCardUnit;
+  if(!totalPercent(items)) return showToast("Add an ingredient amount before sharing.","error");
+  if(!(grams>=1 && grams<=100000)) return showToast("Choose a batch between 1 and 100,000 g before sharing.","error");
+  const dialog = shopNode("shareDialog");
+  const name = shopNode("shareName");
+  const manual = shopNode("manualLink");
+  const status = shopNode("shareStatus");
+  const send = shopNode("sendBlendLink");
+  const link = ()=>makeBlendLink({items,grams,unit,name:name.value});
+  name.value = (saved ? saved.name : shopNode("blendNameInput").value).trim().slice(0,100);
+  shopNode("shareSummary").textContent = grams+" g batch · "+totalPercent(items)+"% total";
+  name.oninput = ()=>{ manual.hidden=true; status.textContent=""; };
+  name.oninput();
+  shopNode("shareClose").onclick = ()=>dialog.close();
+  shopNode("copyBlendLink").onclick = async ()=>{
+    const url = link();
+    try{
+      await navigator.clipboard.writeText(url);
+      dialog.close();
+      showToast("Recipe link copied. Ready to send!");
+    }catch{
+      status.textContent = "Select and copy the link below.";
+      manual.value = url;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+    }
+  };
+  send.hidden = typeof navigator.share !== "function";
+  send.onclick = async ()=>{
+    try{
+      await navigator.share({title:name.value.trim() || "PitBlend recipe",url:link()});
+      dialog.close();
+    }catch(error){
+      if(error.name!=="AbortError") status.textContent = "Sharing is unavailable. Try Copy link instead.";
+    }
+  };
+  dialog.showModal();
+}
 function initShop(){
+  for(const id of ["shareCurrent","shareRecipe"]) shopNode(id).onclick=()=>openBlendShare();
   try { for(const k of JSON.parse(readLocal(pantryKey)||"[]")) owned.add(k); } catch {}
   shopNode("shopRecipe").addEventListener("click",event=>{
     const panel = shopNode("shopPanel");
@@ -1921,12 +2027,12 @@ function renderAll(){
 let previewing = false;
 function persistCurrent(){
   if(previewing) return;
+  document.getElementById("previousBlend").hidden = true;
   if(location.protocol !== "file:" && location.search && new URLSearchParams(location.search).has("recipe")){
     const url = new URL(location.href);
     url.searchParams.delete("recipe");
     url.searchParams.delete("grams");
     history.replaceState(history.state, "", url);
-    document.getElementById("previousBlend").hidden = true;
   }
   try{
     localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify({
@@ -1948,8 +2054,8 @@ function loadCurrent(){
       currentBatchIndex = BATCH_SIZES[data.batchIndex] ? data.batchIndex : 0;
       customGrams = Math.max(1, Number(data.customGrams) || 200);
       recipeCardUnit = data.recipeCardUnit === "volume" ? "volume" : "grams";
-      if(data.name) document.getElementById("blendNameInput").value = data.name;
-      if(data.notes) document.getElementById("rcNotes").value = data.notes;
+      document.getElementById("blendNameInput").value = data.name || "";
+      document.getElementById("rcNotes").value = data.notes || "";
       return true;
     }
   }catch(e){ /* ignore corrupt storage */ }
@@ -2003,6 +2109,8 @@ function loadRecipeById(id){
   const recipe = allRecipes.find(r => r.id === id);
   if(!recipe) return;
   blend = normalizeBlendPercentages(recipe.items, !!recipe.base);
+  if(recipe.batchGrams >= 1 && recipe.batchGrams <= 100000) selectBatch(recipe.batchGrams);
+  if(recipe.recipeCardUnit) recipeCardUnit = recipe.recipeCardUnit === "volume" ? "volume" : "grams";
   document.getElementById("blendNameInput").value = recipe.name;
   document.getElementById("rcNotes").value = recipe.notes || "";
   renderAll();
@@ -2025,6 +2133,8 @@ async function submitCommunityRecipe(){
     name,
     base: false,
     author: authorInput.value.trim() || "Anonymous",
+    batchGrams: batchGrams(),
+    recipeCardUnit,
     notes: document.getElementById("rcNotes").value,
     createdAt: Date.now(),
     items: JSON.parse(JSON.stringify(blend))
@@ -2073,7 +2183,7 @@ function renderCommunityRecipes(){
   if(!hasCloudStorage){
     document.getElementById("communityHeading").textContent = "Saved recipes";
     document.getElementById("shareBlendBtn").textContent = "Save blend";
-    document.getElementById("saveHelp").textContent = "Save a copy before experimenting. Export a JSON file to take your recipe to another device.";
+    document.getElementById("saveHelp").textContent = "Save a copy before experimenting. Use Share to send a recipe link to a friend or another device.";
   }
   const community = allRecipes.filter(r => !r.base);
   list.innerHTML = "";
@@ -2087,6 +2197,7 @@ function renderCommunityRecipes(){
       '<div><div class="saved-name">'+escapeHtml(recipe.name)+'</div><div class="saved-meta">by '+escapeHtml(recipe.author||"Anonymous")+' · '+Object.keys(recipe.items).length+' ingredients · '+new Date(recipe.createdAt).toLocaleDateString()+'</div></div>'+
       '<div class="saved-actions">'+
         '<button class="btn btn-sm" data-load-recipe="'+escapeHtml(recipe.id)+'">Load recipe</button>'+
+        '<button class="btn btn-sm" aria-haspopup="dialog" data-share-recipe="'+escapeHtml(recipe.id)+'">Share</button>'+
         '<button class="btn btn-sm btn-danger" data-del-recipe="'+escapeHtml(recipe.id)+'">Remove</button>'+
       '</div>';
     list.appendChild(item);
@@ -2182,7 +2293,9 @@ document.getElementById("resetBtn").addEventListener("click", resetBlend);
 document.getElementById("shareBlendBtn").addEventListener("click", submitCommunityRecipe);
 document.getElementById("communityList").addEventListener("click", function(e){
   const loadBtn = e.target.closest("[data-load-recipe]");
+  const shareBtn = e.target.closest("[data-share-recipe]");
   const delBtn = e.target.closest("[data-del-recipe]");
+  if(shareBtn) openBlendShare(allRecipes.find(r=>r.id===shareBtn.dataset.shareRecipe));
   if(loadBtn) loadRecipeById(loadBtn.dataset.loadRecipe);
   if(delBtn) deleteCommunityRecipeById(delBtn.dataset.delRecipe);
 });
@@ -2386,7 +2499,33 @@ library.addEventListener("focusout", event => {
   if(event.relatedTarget && !library.contains(event.relatedTarget)) closeLibrary();
 });
 
+// Consume the fragment before deferred analytics starts. Only edits persist a preview.
+function takeSharedHash(){
+  if(!location.hash.startsWith("#blend=")) return "";
+  const hash = location.hash;
+  history.replaceState(history.state,"",location.pathname+"#builder");
+  return hash;
+}
+function previewSharedBlend(hash,restored){
+  const shared = parseBlendLink(hash);
+  if(!shared){
+    showToast("That blend link is incomplete or invalid. Ask for a fresh link.","error");
+    return false;
+  }
+  blend = shared.items;
+  selectBatch(shared.grams);
+  recipeCardUnit = shared.unit;
+  shopNode("blendNameInput").value = shared.name;
+  shopNode("rcNotes").value = "";
+  shopNode("previousBlend").hidden = !restored;
+  previewing = true;
+  try{ renderAll(); }finally{ previewing = false; }
+  shopNode("builder").scrollIntoView({behavior:"instant"});
+  showToast("Shared blend opened. Edit your own copy.");
+  return true;
+}
 async function init(){
+  const sharedHash = takeSharedHash();
   initShop();
   // Restore the testimonial carousel only after confirming attribution and permission.
   await Promise.all([loadIngredients(), loadAllRecipes()]);
@@ -2397,6 +2536,20 @@ async function init(){
   const params = new URLSearchParams(location.search);
   const requested = allRecipes.find(r => r.base && r.id === params.get("recipe"));
   const restored = loadCurrent();
+  shopNode("previousBlend").onclick = event=>{
+    event.preventDefault();
+    if(loadCurrent()){
+      renderAll();
+      shopNode("builder").scrollIntoView({behavior:"instant"});
+    }else{
+      showToast("Your previous blend is no longer available.","error");
+    }
+  };
+  window.addEventListener("hashchange",()=>{
+    const hash = takeSharedHash();
+    if(hash) previewSharedBlend(hash,!!readLocal(STORAGE_KEY_CURRENT));
+  });
+  if(sharedHash && previewSharedBlend(sharedHash,restored)) return;
   if(requested){
     const grams = Number(params.get("grams"));
     if(grams >= 1 && grams <= 100000){

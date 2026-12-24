@@ -42,6 +42,7 @@ for (const url of pages) {
 const app = read("index.html").split("<script>").at(-1).split("</script>")[0];
 const stub = { addEventListener() {} };
 const context = vm.createContext({
+  URLSearchParams,
   document: { ...stub, getElementById: () => stub, querySelector: () => stub },
   ingredients
 });
@@ -57,7 +58,20 @@ vm.runInContext(app.replace(/\ninit\(\);/, `
   };
   globalThis.fallback = JSON.stringify(SEED_BASE_RECIPES);
   globalThis.library = JSON.stringify(SEED_INGREDIENTS);
+  globalThis.share = makeBlendLink;
+  globalThis.openShared = hash => JSON.stringify(parseBlendLink(hash));
 `), context);
+const snapshot = {name:"Jay’s #1 & 🔥", grams:134.7, unit:"volume", items:{paprika:33.3,kosherSalt:40.1,cumin:0}};
+const shared = new URL(context.share({...snapshot,notes:"private",author:"private",pantry:"private",id:"private"}));
+assert.equal(shared.origin,site);
+assert.equal(shared.search,"");
+assert.ok(!shared.href.includes("private"));
+assert.deepEqual(JSON.parse(context.openShared(shared.hash)),snapshot);
+for(const mix of ["","paprika:0","__proto__:5","paprika:100.1","cumin:1,cumin:2","unknown:10","thyme:NaN","thyme:-1","thyme:0.01"]){
+  assert.equal(context.openShared("#blend=1&g=100&mix="+mix),"null",mix);
+}
+assert.equal(context.openShared("#blend=1&g=Infinity&mix=cumin:10"),"null");
+assert.equal(context.openShared("#blend=2&g=100&mix=cumin:10"),"null");
 const inspect = (items, balance = false) => JSON.parse(context.inspectMix(items, balance));
 const fallback = JSON.parse(context.fallback);
 assert.deepEqual(JSON.parse(context.library), ingredients);
@@ -67,6 +81,8 @@ const expected = {
 };
 for (const recipe of presets) {
   const {id, items} = recipe;
+  const copy = {name:recipe.name, items, grams:113.4, unit:"grams"};
+  assert.deepEqual(JSON.parse(context.openShared(new URL(context.share(copy)).hash)),copy,id);
   const result = inspect(items, true);
   assert.deepEqual(fallback.find(r => r.id === id)?.items, items, id);
   assert.deepEqual(result.blend, items, id);
