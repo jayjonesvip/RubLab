@@ -34,17 +34,38 @@ test('the backyard special keeps its three tracked Amazon links and photos outsi
   assert.ok(!read('weekly-smoke/issues.json').includes(path));
   assert.ok(read('sitemap.xml').includes(path));
   const links=[...html.matchAll(/<a [^>]*href="https:\/\/link\.amazon\/([^"]+)"[^>]*>/g)];
-  assert.deepEqual(links.map(m=>m[1]),['B0aLxxSA0','A080j0X2U','A0ewu17Ie']);
+  assert.deepEqual(links.map(m=>m[1]),['B0aLxxSA0','B0aLxxSA0','A080j0X2U','A080j0X2U','A0ewu17Ie','A0ewu17Ie']);
   assert.ok(html.indexOf('As an Amazon Associate I earn from qualifying purchases')>=0);
   assert.ok(html.indexOf('As an Amazon Associate')<links[0].index);
   for(const [i,[tag]] of links.entries()){
     assert.match(tag,/sponsored/);
     assert.match(tag,/data-item="[^"]+"/);
-    assert.ok(tag.includes('data-placement="'+(i?'product':'ingredient')+'"'));
+    assert.ok(tag.includes('data-placement="'+(i<2?'ingredient':'product')+'"'));
   }
   const photos=[...html.matchAll(/<img src="(\/assets\/products\/[^"]+)"/g)];
   assert.equal(photos.length,3);
   for(const [,src] of photos)assert.ok(fs.statSync('.'+src).size>0);
+});
+test('Hank’s photos on both pages lead directly to the matching sponsored destinations',()=>{
+  const expected={
+    'weber-spirit-e425-natural-gas.png':['A080j0X2U','weber-spirit-e-425-natural-gas','product'],
+    'pit-boss-700fb2.jpg':['A0ewu17Ie','pit-boss-700fb2','product'],
+    'kinders-organic-the-blend.jpg':['B0aLxxSA0','kinders-organic-the-blend','ingredient']
+  };
+  for(const file of ['products/index.html','weekly-smoke/hanks-backyard-grilling-setup/index.html']){
+    const html=read(file);
+    const links=[...html.matchAll(/(<a [^>]*href="https:\/\/link\.amazon\/([^"]+)"[^>]*>)\s*<img src="\/assets\/products\/([^"]+)"[^>]*>\s*<\/a>/g)];
+    assert.deepEqual(links.map(m=>m[3]).sort(),Object.keys(expected).sort());
+    const disclosure=html.indexOf('As an Amazon Associate I earn from qualifying purchases');
+    assert.ok(disclosure>=0 && disclosure<links[0].index);
+    for(const [,tag,id,photo] of links){
+      const [code,item,placement]=expected[photo];
+      assert.equal(id,code);
+      assert.ok(tag.includes('data-item="'+item+'"') && tag.includes('data-placement="'+placement+'"'));
+      assert.match(tag,/rel="noopener sponsored nofollow"/);
+      assert.match(tag,/target="_blank"/);
+    }
+  }
 });
 test('Gear Picks is outside the homepage drawers and features Hank before the catalog',()=>{
   const nav=read('index.html').match(/<nav class="nav-drawers"[\s\S]*?<\/nav>/)[0];

@@ -3,6 +3,8 @@ h1 span{display:block;margin-top:.45em;color:var(--orange);font:italic .55em/1.1
 section{margin-top:2.4em}
 .gear{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:28px;margin-block:30px}
 figure{margin:0}
+figure > a{display:block;border-radius:12px}
+figure > a:is(:hover,:focus-visible){outline:3px solid var(--orange);outline-offset:3px}
 figure img{display:block;width:100%;height:auto;background:white;border-radius:12px;padding:12px}
 figcaption{margin-top:10px;font-size:13px;text-align:center}
 figcaption a{color:inherit}

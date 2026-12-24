@@ -1,7 +1,8 @@
 h1 {text-wrap:balance}
 .hank-feature {
+  position:relative;
   display:grid;
-  grid-template-columns:auto 1fr auto;
+  grid-template-columns:auto 1fr clamp(244px,28vw,320px);
   align-items:center;
   gap:clamp(18px,3vw,32px);
   padding:clamp(18px,3vw,32px);
@@ -9,13 +10,29 @@ h1 {text-wrap:balance}
   background:linear-gradient(115deg,#35251a,#201c18 80%);
   border:1px solid #795032;
   border-radius:12px;
-  text-decoration:none;
 }
-.hank-feature:hover,.hank-feature:focus-visible {border-color:#ffae73}
+.hank-tour {font-weight:700;text-decoration:none}
+.hank-tour::after {content:"";position:absolute;inset:0;border-radius:12px}
+.hank-tour:is(:hover,:focus-visible)::after {outline:2px solid #ffae73}
 .hank-feature > img {border:2pt solid #ffae73;border-radius:50%}
-.hank-gear {display:flex;align-items:center;justify-content:center}
+.hank-gear {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  text-align:center;
+  width:100%;
+  max-width:320px;
+  justify-self:center;
+}
+.hank-gear strong,.hank-gear small {grid-column:1/-1}
+.hank-gear strong {font-size:.94rem}
+.hank-gear small {font-size:.78rem;color:#d7c8bb;line-height:1.35}
+.hank-gear a {border-radius:50%;min-width:0}
+.hank-gear a:is(:hover,:focus-visible) img {border-color:#ffae73}
 .hank-gear img {
-  width:clamp(76px,9vw,104px);
+  display:block;
+  width:100%;
   aspect-ratio:1;
   object-fit:contain;
   padding:10px;
@@ -23,11 +40,10 @@ h1 {text-wrap:balance}
   background:white;
   border:3px solid #30231c;
 }
-.hank-gear img + img {margin-left:-12px}
-.hank-feature .eyebrow,.hank-feature strong {color:#ffae73}
+.hank-feature .eyebrow,.hank-feature strong,.hank-tour {color:#ffae73}
 .hank-feature h2 {font:700 clamp(1.65rem,4vw,2.4rem)/1.1 Georgia,serif;margin:5px 0 8px}
 .hank-feature p {margin:0 0 12px;max-width:65ch;color:#e4d6ca}
-.hank-feature:hover strong,.hank-feature:focus-visible strong {text-decoration:underline;text-underline-offset:4px}
+.hank-tour:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
 .list {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:32px}
 .gear-card {
   display:flex;
@@ -51,7 +67,7 @@ h1 {text-wrap:balance}
 .gear-card:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){
   .hank-feature {grid-template-columns:auto 1fr}
-  .hank-gear {grid-column:1/-1}
+  .hank-gear {grid-column:1/-1;max-width:260px}
   .list {gap:12px}
   .gear-card > :not(img) {margin-inline:14px}
 }
@@ -62,10 +78,10 @@ h1 {text-wrap:balance}
 @media(max-width:600px){
   main.wrap {padding-top:24px}
   .hank-feature {grid-template-columns:64px 1fr;gap:12px}
-  .hank-feature div {display:contents}
+  .hank-feature > div:first-of-type {display:contents}
   .hank-feature > img {width:64px;height:64px;grid-row:1/3}
   .hank-feature .eyebrow {font-size:.65rem;margin:0;line-height:1.35}
   .hank-feature h2 {margin:0;font-size:1.45rem}
-  .hank-feature p,.hank-feature strong {grid-column:1/-1;margin:0}
-  .hank-gear {grid-row:4}
+  .hank-feature p,.hank-tour {grid-column:1/-1;margin:0}
+  .hank-gear {margin-top:6px}
 }
