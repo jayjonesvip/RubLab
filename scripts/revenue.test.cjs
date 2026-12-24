@@ -57,6 +57,20 @@ test('Gear Picks is outside the homepage drawers and features Hank before the ca
     assert.match(read('.'+path+'index.html'),/<nav>.*href="\/products\/">Gear Picks<\/a>/,path);
   }
 });
+test('Gear Picks shows each published product with its own local photo',()=>{
+  const gear=read('products/index.html');
+  const cards=new Map([...gear.matchAll(/<a class="gear-card" href="([^"]+)">([\s\S]*?)<\/a>/g)]
+    .map(([,href,body])=>[href,body]));
+  for(const product of require('../products.json')){
+    const href='/products/'+product.slug+'/';
+    assert.equal(cards.has(href),!product.pendingReview,href);
+    if(product.pendingReview) continue;
+    const photo=product.cardImageUrl || product.imageUrl;
+    assert.ok(photo && fs.existsSync('.'+photo),href);
+    assert.ok(cards.get(href).includes('src="'+photo+'"'),href);
+    assert.match(cards.get(href),/<img [^>]*alt="[^"]+"/);
+  }
+});
 test('unique guide destinations, calculator totals and visible breadcrumbs',()=>{
   const dirs=fs.readdirSync('guides',{withFileTypes:true}).filter(x=>x.isDirectory());
   assert.ok(dirs.length>=15);

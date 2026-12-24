@@ -369,12 +369,21 @@ ${features ? `    <section class="card"><h2>What to consider</h2>${features}</se
 function productIndexPage(products) {
   const links = products.filter(p => !p.pendingReview)
     .sort((a, b) => a.title.localeCompare(b.title))
-    .map(product => `<a class="ingredient-link" href="/products/${product.slug}/"><strong>${escapeHtml(product.title)}</strong><span>${escapeHtml(product.category)} - ${escapeHtml(product.description)}</span></a>`)
+    .map(product => {
+      const photo = product.cardImageUrl || product.imageUrl;
+      return `<a class="gear-card" href="/products/${product.slug}/">
+      ${photo ? `<img src="${escapeAttr(photo)}" alt="${escapeAttr(product.imageAlt || product.title)}">` : ""}
+      <span class="eyebrow">${escapeHtml(product.category)}</span>
+      <h2>${escapeHtml(product.title)}</h2>
+      <p>${escapeHtml(product.cardDescription || product.description)}</p>
+      <strong>View details →</strong>
+    </a>`;
+    })
     .join("\n");
   const body = `<main class="wrap">
   <p class="eyebrow">Gear Picks</p>
-  <h1>BBQ and Grilling Product Picks</h1>
-  <p class="lead">Choose a grill or smoker for your next cook, or find jars for your homemade rubs.</p>
+  <h1>Backyard BBQ gear picks</h1>
+  <p class="lead">From a quick Tuesday burger to an all-day smoke, here’s what we’d put to work.</p>
   <a class="hank-feature" href="/weekly-smoke/hanks-backyard-grilling-setup/">
     <img src="/assets/hank-pepper-backyard.webp" width="116" height="116" alt="">
     <div>
@@ -383,6 +392,11 @@ function productIndexPage(products) {
       <p>Take a look at Hank’s natural gas Weber, his trusty Pit Boss pellet smoker and the seasoning he reaches for when dinner can’t wait.</p>
       <strong>Take the backyard tour →</strong>
     </div>
+    <span class="hank-gear">
+      <img src="/assets/products/weber-spirit-e425-natural-gas.png" alt="">
+      <img src="/assets/products/pit-boss-700fb2.jpg" alt="">
+      <img src="/assets/products/kinders-organic-the-blend.jpg" alt="">
+    </span>
   </a>
   <section class="list" aria-label="Browse gear">${links}</section>
   ${require("./guides.js").gear}
