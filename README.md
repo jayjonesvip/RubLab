@@ -6,6 +6,8 @@ Hank Pepper publishes a side-by-side seasoning experiment on Thursdays. The sche
 
 For local checks run `node --test scripts/edition.test.mjs` and `node scripts/check-site.js`. The archive lives at [The Weekly Smoke](https://pitblend.com/weekly-smoke/).
 
+Each post has a 1200 × 630 `share.jpg` beside its HTML. Run `npm ci --prefix scripts/social --ignore-scripts` before applying a draft locally. The publisher combines the headline, issue number, Hank’s portrait and a recipe-specific photo from the generated artwork in `scripts/social/topics.png`. No image service is called during publication. Run `node scripts/social/render.mjs` to fill in missing covers or add `--force` to rebuild them all. For hand-written special editions, set `shareTitle` and `shareTopic` in `articles/index.json` and point the social tags and first Article image at the post’s own `share.jpg`.
+
 ## Builder
 
 A free, browser-based BBQ rub builder. Design custom dry rubs by ingredient

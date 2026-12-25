@@ -56,10 +56,21 @@ export function validate(copy,number){
   assert.ok(!issues.some(i=>i.headline.toLowerCase()===headline.toLowerCase()));
   return {headline,description,lead,sections,signoff};
 }
+export function socialTags(path,title,description){
+  const url=site+path, image=url+'share.jpg';
+  const alt=path===base?title:'The Weekly Smoke with Hank Pepper · '+title;
+  const og={
+    type:path===base?'website':'article',url,site_name:'PitBlend',title,description,
+    image,'image:type':'image/jpeg','image:width':'1200','image:height':'630','image:alt':alt
+  };
+  const twitter={card:'summary_large_image',title,description,image,'image:alt':alt};
+  return Object.entries(og).map(([k,v])=>'<meta property="og:'+k+'" content="'+esc(v)+'">').join('')+
+    Object.entries(twitter).map(([k,v])=>'<meta name="twitter:'+k+'" content="'+esc(v)+'">').join('');
+}
 function page(path,title,description,body,schema){
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>'+esc(title)+' | PitBlend</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+site+path+'">'+
-    '<meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+'/assets/hank-pepper-backyard.webp">'+
+    socialTags(path,title,description)+
     '<link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/smoke.css"><script defer src="/assets/analytics.js"></script>'+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
     '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a class="gear-link" href="/products/">Gear Picks</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
@@ -82,14 +93,14 @@ function publish({slot,number,copy}){
   assert.ok(slot===thursday()&&(!issues.length||slot>issues[0].slot));
   const {headline,description,lead,sections,signoff}=validate(copy,number);
   const path=base+slot+'-'+slug(headline)+'/';
-  const issue={path,headline,slot,description};
+  const issue={path,headline,slot,description,recipeId:experiment(number).original.id};
   const photo='<img class="portrait" width="84" height="84" src="/assets/hank-pepper-backyard.webp" alt="Hank Pepper">';
   const body='<article><a class="kicker" href="'+base+'">The Weekly Smoke · No. '+(number+1)+'</a><h1>'+esc(headline)+'</h1>'+
     '<header>'+photo+'<div><b>Hank Pepper</b><br>Backyard pitmaster · '+date(slot)+'</div></header><p class="lead">'+esc(lead)+'</p>'+
     sections.map((s,i)=>'<h2>'+esc(s.title)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+(i===0?testTable(experiment(number)):'')).join('')+
     '<blockquote>'+esc(signoff)+'</blockquote><a href="'+base+'">All experiments →</a></article>';
   mkdirSync('.'+path,{recursive:true});
-  writeFileSync(htmlPath(path),page(path,headline,description,body,{'@context':'https://schema.org','@type':'Article',headline,description,datePublished:slot,url:site+path,author:{'@type':'Person',name:'Hank Pepper'},image:site+'/assets/hank-pepper-backyard.webp'}));
+  writeFileSync(htmlPath(path),page(path,headline,description,body,{'@context':'https://schema.org','@type':'Article',headline,description,datePublished:slot,url:site+path,author:{'@type':'Person',name:'Hank Pepper'},image:site+path+'share.jpg'}));
   issues.unshift(issue);
   save('weekly-smoke/issues.json',issues);
   // Specials share the archive, but never advance the weekly slot or swap rotation.
@@ -119,6 +130,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     if(!issues.length||issues[0].slot<slot)appendFileSync(process.env.GITHUB_OUTPUT,'ready=true\n');
   }else if(mode==='draft'){
     save('column.json',{slot,number,copy:writeCopy('prompts/hank-pepper.md',source(number))});
-  }else if(mode==='apply')publish(read('column.json'));
+  }else if(mode==='apply'){
+    const {buildCovers}=await import('./social/render.mjs');
+    publish(read('column.json'));
+    await buildCovers();
+  }
   else throw Error('Unknown mode');
 }

@@ -7,6 +7,25 @@ const presets = require("../recipes/index.json").map(file => require("../recipes
 const read = file => fs.readFileSync(file, "utf8");
 
 const site = "https://pitblend.com";
+// Check the archive list directly, even before the draft job rebuilds the sitemap.
+for(const {path} of require("../articles/index.json").filter(a=>a.path.startsWith("/weekly-smoke/"))){
+  const html=read("."+path+"index.html");
+  const image=site+path+"share.jpg";
+  for(const field of ['property="og:image"', 'name="twitter:image"']){
+    assert.equal(html.split(field).length,2,path);
+    assert.ok(html.includes('<meta '+field+' content="'+image+'">'),path);
+  }
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'),path);
+  if(path!=="/weekly-smoke/"){
+    const article=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal([article.image].flat()[0],image,path);
+  }
+  const jpg=fs.readFileSync("."+path+"share.jpg");
+  const frame=jpg.indexOf(Buffer.from([0xff,0xc0]));
+  assert.ok(jpg.readUInt16BE(0)===0xffd8 && frame>0 && jpg.readUInt16BE(jpg.length-2)===0xffd9,path);
+  assert.equal(jpg.readUInt16BE(frame+5),630,path);
+  assert.equal(jpg.readUInt16BE(frame+7),1200,path);
+}
 const pages = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const titles = new Set();
 for (const url of pages) {

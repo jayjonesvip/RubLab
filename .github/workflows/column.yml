@@ -43,7 +43,10 @@ jobs:
           path: column.json
           retention-days: 7
       - if: steps.plan.outputs.ready
-        run: node scripts/edition.mjs apply
+        run: |
+          npm ci --prefix scripts/social --ignore-scripts --no-audit --no-fund
+          node scripts/edition.mjs apply
+          node scripts/check-site.js
   publish:
     needs: write
     if: github.event_name == 'schedule' && needs.write.outputs.ready == 'true'
@@ -63,6 +66,7 @@ jobs:
           name: column
       - name: Verify and publish the edition
         run: |
+          npm ci --prefix scripts/social --ignore-scripts --no-audit --no-fund
           node scripts/edition.mjs apply
           node scripts/generate-ingredient-pages.js
           node scripts/check-site.js
