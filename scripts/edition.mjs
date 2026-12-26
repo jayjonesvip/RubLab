@@ -54,7 +54,15 @@ export function validate(copy,number){
   for(const k of [from,to])assert.ok(body.includes(name(k).toLowerCase().split(' ').at(-1)),'Missing featured ingredient');
   assert.ok(body.split(/\s+/).length>=300&&body.length<8500,'Unexpected article length');
   assert.ok(!issues.some(i=>i.headline.toLowerCase()===headline.toLowerCase()));
-  return {headline,description,lead,sections,signoff};
+  const result={headline,description,lead,sections,signoff};
+  // Never reject a valid column for a missing or unsuitable teaser.
+  if(typeof copy.facebook==='string'){
+    try{
+      const teaser=prose(copy.facebook,40,250);
+      if(!/[@#]|\w\.\w/i.test(teaser)) result.facebook=teaser;
+    }catch{ /* use the validated headline instead */ }
+  }
+  return result;
 }
 export function socialTags(path,title,description){
   const url=site+path, image=url+'share.jpg';
@@ -91,9 +99,10 @@ function testTable({original,variant,from,to,grams,inspiration}){
 function publish({slot,number,copy}){
   assert.equal(number,issues.length);
   assert.ok(slot===thursday()&&(!issues.length||slot>issues[0].slot));
-  const {headline,description,lead,sections,signoff}=validate(copy,number);
+  const {headline,description,lead,sections,signoff,facebook}=validate(copy,number);
   const path=base+slot+'-'+slug(headline)+'/';
-  const issue={path,headline,slot,description,recipeId:experiment(number).original.id};
+  const issue={path,headline,slot,description,recipeId:experiment(number).original.id,
+    facebook:facebook || headline+' Pull up a chair and try both batches with me.'};
   const photo='<img class="portrait" width="84" height="84" src="/assets/hank-pepper-backyard.webp" alt="Hank Pepper">';
   const body='<article><a class="kicker" href="'+base+'">The Weekly Smoke · No. '+(number+1)+'</a><h1>'+esc(headline)+'</h1>'+
     '<header>'+photo+'<div><b>Hank Pepper</b><br>Backyard pitmaster · '+date(slot)+'</div></header><p class="lead">'+esc(lead)+'</p>'+

@@ -17,6 +17,9 @@ test('prose cannot insert markup, links or measurements',()=>{
   const copy={headline:'A pepper and paprika experiment',description:'Which blend do you like on your potatoes?',lead:paragraph,
     sections:Array.from({length:3},()=>({title:'The taste test',paragraphs:[paragraph,paragraph]})),signoff:'Keep experimenting.'};
   assert.deepEqual(validate(copy,0),copyNormalized(copy));
+  const facebook='Is smoked paprika about to earn a permanent spot in my brisket rub?';
+  assert.equal(validate({...copy,facebook},0).facebook,facebook);
+  assert.equal(validate({...copy,facebook:facebook+' https://example.com'},0).facebook,undefined);
   const extra={...copy,sections:[...copy.sections,copy.sections[0]]};
   assert.equal(validate(extra,0).sections.length,4);
   assert.throws(()=>validate({...extra,sections:[...extra.sections,copy.sections[0]]},0));

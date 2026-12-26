@@ -8,6 +8,12 @@ For local checks run `node --test scripts/edition.test.mjs` and `node scripts/ch
 
 Each post has a 1200 × 630 `share.jpg` beside its HTML. Run `npm ci --prefix scripts/social --ignore-scripts` before applying a draft locally. The publisher combines the headline, issue number, Hank’s portrait and a recipe-specific photo from the generated artwork in `scripts/social/topics.png`. No image service is called during publication. Run `node scripts/social/render.mjs` to fill in missing covers or add `--force` to rebuild them all. For hand-written special editions, set `shareTitle` and `shareTopic` in `articles/index.json` and point the social tags and first Article image at the post’s own `share.jpg`.
 
+### PitBlend Facebook Page
+
+The scheduled Thursday job shares the new weekly issue after its article and preview are live. Copilot supplies the teaser with the column. If that field is missing or invalid, the job uses the headline and a short invitation. Special editions and manual draft runs do not post.
+
+Keep the long-lived PitBlend Page token in the repository Actions secret `PITBLEND_PAGE_TOKEN`. Never put credentials in files, workflow inputs or logs. Run **Verify PitBlend Facebook access** to confirm Page identity and read access without publishing. If a post fails, inspect the Page before rerunning the failed Facebook job that Thursday. It checks recent Page posts for the issue marker before submitting. To disconnect, remove the secret and revoke the app’s access in Meta.
+
 ## Builder
 
 A free, browser-based BBQ rub builder. Design custom dry rubs by ingredient

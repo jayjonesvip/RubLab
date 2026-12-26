@@ -1,0 +1,22 @@
+name: Verify PitBlend Facebook access
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test scripts/facebook.test.mjs
+      - name: Check Page identity and read access without posting
+        env:
+          PITBLEND_PAGE_TOKEN: ${{ secrets.PITBLEND_PAGE_TOKEN }}
+        run: node scripts/facebook.mjs check

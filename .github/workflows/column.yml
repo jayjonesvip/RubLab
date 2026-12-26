@@ -49,6 +49,8 @@ jobs:
           node scripts/check-site.js
   publish:
     needs: write
+    outputs:
+      revision: ${{ steps.release.outputs.revision }}
     if: github.event_name == 'schedule' && needs.write.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -65,18 +67,42 @@ jobs:
         with:
           name: column
       - name: Verify and publish the edition
+        id: release
         run: |
           npm ci --prefix scripts/social --ignore-scripts --no-audit --no-fund
           node scripts/edition.mjs apply
           node scripts/generate-ingredient-pages.js
           node scripts/check-site.js
-          node --test scripts/edition.test.mjs scripts/revenue.test.cjs
+          node --test scripts/edition.test.mjs scripts/revenue.test.cjs scripts/facebook.test.mjs
           git add articles/index.json weekly-smoke sitemap.xml index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish The Weekly Smoke"
           git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Request the branch-based Pages build
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+  facebook:
+    needs: publish
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.publish.outputs.revision != ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wait for the article and its preview
+        run: node scripts/facebook.mjs wait
+      - name: Share this Thursday's issue on the PitBlend Page
+        env:
+          PITBLEND_PAGE_TOKEN: ${{ secrets.PITBLEND_PAGE_TOKEN }}
+        run: node scripts/facebook.mjs post
