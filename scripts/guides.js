@@ -8,9 +8,10 @@ const notes = fs.readFileSync(__dirname+'/field-notes.txt','utf8').trim().split(
   return {slug,title,preset,intro,step,a,next,b,related,key};
 });
 const link = n => `<a href="/guides/${n.slug}/">${esc(n.title)}</a>`;
-function page(route,title,description,body){
+function page(route,title,description,body,calculator){
   const crumbs = [['PitBlend','/'],['Field guides','/guides/']];
-  if(route!='/guides/') crumbs.push([title,route]);
+  const heading = calculator ? 'BBQ Rub Calculator' : title;
+  if(route!='/guides/') crumbs.push([heading,route]);
   const schema = {'@context':'https://schema.org','@type':'BreadcrumbList',
     itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:origin+url}))};
   fs.mkdirSync('.'+route,{recursive:true});
@@ -23,13 +24,14 @@ function page(route,title,description,body){
 <link rel="stylesheet" href="/assets/field.css">
 ${navigation.styles}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<script defer src="/assets/analytics.js"></script><script defer src="/assets/field.js"></script></head>
+${calculator ? calculator.head + '\n<script defer src="/assets/rub-calculator.js"></script>' : '<script defer src="/assets/field.js"></script>'}
+<script defer src="/assets/analytics.js"></script></head>
 <body>
 ${navigation.header}
 <main><nav aria-label="Breadcrumb">${crumbs.map(([name,url])=>url===route?esc(name):`<a href="${url}">${name}</a>`).join(' / ')}</nav>
-<header><small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small><h1>${esc(title)}</h1><p>${esc(description)}</p></header>
+<header>${calculator ? '' : '<small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small>'}<h1>${esc(heading)}</h1><p>${esc(calculator ? 'Pick a blend and enter your meat weight or batch size. Get every spice in grams and ounces, free.' : description)}</p></header>
 ${body}
-<footer><a href="/recipes/">All rub &amp; seasoning recipes</a> · <a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>
+<footer>${calculator ? '' : '<a href="/guides/bbq-rub-calculator/">BBQ rub calculator</a> · '}<a href="/recipes/">All rub &amp; seasoning recipes</a> · <a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>
 </main></body></html>\n`);
 }
 module.exports = function(ingredients,recipes,products,slugs){
@@ -43,6 +45,11 @@ module.exports = function(ingredients,recipes,products,slugs){
     const recipe=recipes.find(r=>r.id==='base_'+n.preset);
     const route='/guides/'+n.slug+'/';
     routes.push(route);
+    if(n.slug==='bbq-rub-calculator'){
+      const calculator = require('./rub-calculator')({recipes,recipe,ingredients,slugs,esc,note:n,origin,route});
+      page(route,n.title,n.intro,calculator.body,calculator);
+      continue;
+    }
     const ing=ingredients[n.key];
     const jar=['spice-jars','rub-gifts','rub-storage'].includes(n.slug);
     const product=products.find(p=>p.slug==='spice-jars-for-seasoning-blends'&&!p.pendingReview);

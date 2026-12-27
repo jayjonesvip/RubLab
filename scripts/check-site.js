@@ -35,6 +35,21 @@ assert.equal(list.itemListElement.length, presets.length);
 assert.ok(read("index.html").includes('href="/recipes/"'));
 assert.equal(pages.filter(url => url === site + "/recipes/").length, 1);
 const notes = require("./recipe-notes");
+const calculatorPath = "/guides/bbq-rub-calculator/";
+const calculator = read("." + calculatorPath + "index.html");
+const formulas = JSON.parse(calculator.match(/<script type="application\/json" id="formulas">([\s\S]+?)<\/script>/)[1]);
+assert.equal(formulas.length, presets.length);
+assert.ok(read("index.html").includes(`href="${calculatorPath}"`));
+assert.ok(calculator.includes('<h1>BBQ Rub Calculator</h1>'));
+for (const { id, items } of presets) {
+  const formula = formulas.find(f => f.id === id);
+  assert.equal(formula?.slug, notes[id].slug, id);
+  assert.deepEqual(formula.rows.map(r => [r.name, r.pct]),
+    Object.entries(items).map(([k, pct]) => [ingredients[k].name, pct]), id);
+  assert.ok(formula.rows.every(r => fs.existsSync("./ingredients/" + r.slug + "/index.html")), id);
+  const recipe = read("recipes/" + formula.slug + "/index.html");
+  assert.ok(recipe.includes(`href="${calculatorPath}#recipe=${id}&amp;grams=100"`), id);
+}
 // A column links to both recipes even when the featured swap only borrows
 // one ingredient. Preserve its original pairing as the rotation changes.
 const issues = require("../weekly-smoke/issues.json");

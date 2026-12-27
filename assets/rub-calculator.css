@@ -1,0 +1,70 @@
+main{max-width:1100px}
+main header{border:0;padding:0;margin:24px 0}
+main header h1,.planner h2,.explain h2{font-family:Georgia,serif;color:#fff4da;letter-spacing:-.04em}
+main header h1{margin:6px 0 10px;font-size:clamp(32px,5vw,58px)}
+main header p{max-width:70ch;margin:0;color:#e6d8c7}
+main small{font-size:12px;font-weight:800;color:#ffae73}
+.planner{display:grid;grid-template-columns:44% 56%;padding:0;border-radius:18px}
+.planner [hidden]{display:none}
+.choices,.weights{padding:clamp(18px,2.5vw,30px);min-width:0}
+.choices{background:#30251d;border-radius:18px 0 0 18px;border-right:1px solid #544233}
+.pick{display:flex;gap:16px;align-items:center}
+.pick img{border-radius:14px;object-fit:cover}
+.pick h2{font-size:clamp(21px,2.1vw,27px);margin:4px 0}
+#method{text-decoration:none}
+#chosen{color:#fff4da}
+#method:hover{text-decoration:underline}
+#controls{margin-top:18px}
+#controls label,#controls legend{display:block;margin:14px 0 5px;font-size:15px;font-weight:650}
+#controls input[type=number],#controls select{
+  display:block;width:100%;min-width:0;min-height:46px;border-radius:8px;padding:10px;
+  background:#fff4da;color:#281a11;border:0;font:600 16px/1.25 system-ui;
+}
+#controls fieldset{display:flex;gap:7px;min-width:0;border:0;margin:14px 0 0;padding:0}
+#controls legend{padding:0}
+#controls fieldset label{
+  flex:1;display:flex;gap:7px;align-items:center;justify-content:center;
+  min-height:45px;cursor:pointer;color:#fff4da;border:1px solid #8c664a;border-radius:8px;margin:0;
+}
+#controls label:has(:checked){background:#54321e;border-color:#ffae73}
+#controls [type=radio]{width:16px;height:16px;accent-color:#ed8438;margin:0;padding:0}
+.amount{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:8px}
+.planner p,#equivalent{font-size:15px;line-height:1.5}
+#equivalent,.planner p{color:#d4c6b8}
+.planner p{margin:10px 0 0}
+#result{margin:4px 0;font-size:clamp(30px,3vw,40px)}
+#result.invalid{font:600 17px/1.4 system-ui;letter-spacing:0;color:#ffb092}
+.weights table{margin:12px 0 22px}
+.weights td:not(:first-child){white-space:nowrap}
+.weights .cta{display:block;text-align:center;text-decoration:none;background:#ffae73;line-height:1.35}
+.weights .cta:hover{background:#fff4da}
+.explain{max-width:740px;margin:46px auto}
+.explain h2{font-size:clamp(26px,3vw,34px);margin:1.2em 0 .4em}
+.explain p{margin:.7em 0}
+.explain :target{scroll-margin-top:1em}
+@media(max-width:850px){
+  .planner{grid-template-columns:1fr}
+  .choices{border-right:0;border-bottom:1px solid #544233;border-radius:18px 18px 0 0}
+  .pick img{width:60px;height:60px}
+  .choices,.weights{padding:16px}
+  main header{margin:14px 0}
+  .planner{margin-top:16px}
+}
+@media(max-width:480px){
+  main header p{font-size:16px;line-height:1.4}
+  main header h1{font-size:clamp(27px,8.3vw,36px)}
+  main nav{font-size:13px}
+  #controls{margin-top:12px}
+  #controls fieldset label{font-size:14px}
+  .weights td,.weights th{padding:7px 2px;font-size:13px}
+  .weights td:first-child{overflow-wrap:anywhere}
+  .weights td:not(:first-child){white-space:normal;overflow-wrap:anywhere}
+  .planner{margin-inline:-5px}
+  .weights .cta{font-size:15px}
+}
+@media print{
+  .planner{display:block}
+  .choices,.weights{background:white;border:0}
+  #controls,#method,.planner .cta,.explain,.weights p{display:none}
+  .planner h2,.planner small,.planner a,#equivalent{color:black}
+}

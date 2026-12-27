@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BBQ rub calculator for any batch size | PitBlend</title>
-<meta name="description" content="Calculate individual spice weights from a target jar weight. Try the simple three-part blend here or open the builder to change the formula.">
+<title>BBQ Rub Calculator by Meat Weight or Batch Size | PitBlend</title>
+<meta name="description" content="Calculate dry rub for ribs, brisket or chicken by meat weight or batch size. Pick a recipe to see each spice in grams and ounces, then customize it for free.">
 <link rel="canonical" href="https://pitblend.com/guides/bbq-rub-calculator/">
 <link rel="icon" href="/assets/favicon-32.png">
 <link rel="stylesheet" href="/assets/field.css">
 <link rel="stylesheet" href="/assets/site-header.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PitBlend","item":"https://pitblend.com/"},{"@type":"ListItem","position":2,"name":"Field guides","item":"https://pitblend.com/guides/"},{"@type":"ListItem","position":3,"name":"BBQ rub calculator for any batch size","item":"https://pitblend.com/guides/bbq-rub-calculator/"}]}</script>
-<script defer src="/assets/analytics.js"></script><script defer src="/assets/field.js"></script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PitBlend","item":"https://pitblend.com/"},{"@type":"ListItem","position":2,"name":"Field guides","item":"https://pitblend.com/guides/"},{"@type":"ListItem","position":3,"name":"BBQ Rub Calculator","item":"https://pitblend.com/guides/bbq-rub-calculator/"}]}</script>
+<link rel="stylesheet" href="/assets/rub-calculator.css">
+<meta property="og:title" content="BBQ Rub Calculator by Meat Weight or Batch Size | PitBlend">
+<meta property="og:description" content="Calculate dry rub for ribs, brisket or chicken by meat weight or batch size. Pick a recipe to see each spice in grams and ounces, then customize it for free.">
+<meta property="og:url" content="https://pitblend.com/guides/bbq-rub-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pitblend.com/assets/recipes/all-purpose-dry-rub.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PitBlend BBQ Rub Calculator","url":"https://pitblend.com/guides/bbq-rub-calculator/","description":"Calculate dry rub for ribs, brisket or chicken by meat weight or batch size. Pick a recipe to see each spice in grams and ounces, then customize it for free.","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="/assets/rub-calculator.js"></script>
+<script defer src="/assets/analytics.js"></script></head>
 <body>
 <header class="pb-header">
   <nav aria-label="Main">
@@ -22,22 +30,78 @@
     <a class="pb-build" href="/#builder">Build a rub <span aria-hidden="true">→</span></a>
   </nav>
 </header>
-<main><nav aria-label="Breadcrumb"><a href="/">PitBlend</a> / <a href="/guides/">Field guides</a> / BBQ rub calculator for any batch size</nav>
-<header><small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small><h1>BBQ rub calculator for any batch size</h1><p>Calculate individual spice weights from a target jar weight. Try the simple three-part blend here or open the builder to change the formula.</p></header>
-<h2>Start with net weight</h2><p>Weigh a filled jar and subtract the empty jar with the same lid. A 165 g filled jar minus a 90 g empty one gives a 75 g target. Enter 75 below. Capacity in fluid ounces alone cannot tell you that weight.</p>
-<section><small>WEIGHT CALCULATOR</small><h2>Salt Pepper Garlic</h2>
-<p><a href="/recipes/salt-pepper-garlic-seasoning/">See the full recipe and mixing tips →</a></p>
-<label>Batch (g) <input id="grams" type="number" min="0.01" step="any" value="50"></label>
-<p id="result" role="status">50 g batch</p>
-<table><thead><tr><th>Ingredient</th><th>Share</th><th>Grams</th></tr></thead><tbody>
-<tr><td><a href="/ingredients/sea-salt/">Sea Salt</a></td><td>33.4%</td><td data-pct="33.4">16.7</td></tr>
-<tr><td><a href="/ingredients/black-pepper/">Black Pepper</a></td><td>33.3%</td><td data-pct="33.3">16.65</td></tr>
-<tr><td><a href="/ingredients/dehydrated-garlic/">Dehydrated Garlic</a></td><td>33.3%</td><td data-pct="33.3">16.65</td></tr>
-</tbody></table>
-<a class="cta" data-recipe="base_salt_pepper_garlic" data-placement="field_guide" href="/?recipe=base_salt_pepper_garlic&amp;grams=50#builder">Customize 50 g in the builder →</a>
-<p>The builder accepts batches from 1 g. Opening a preset previews the mix before you edit it.</p></section>
-<h2>Handle rounding</h2><p>At 75 g the sea salt target is 25.05 g. A 1 g kitchen scale will show about 25 g for each ingredient. For a tiny chile fraction, use a finer scale or make a larger batch. Calculator results round each row separately.</p>
-<aside>As an Amazon Associate I earn from qualifying purchases.<br><a href="https://amzn.to/4yfDF5S" data-item="seaSalt" data-placement="field_guide" rel="sponsored nofollow noopener" target="_blank">See Sea Salt on Amazon (paid link) ↗</a></aside>
-<p>Read next · <a href="/guides/spice-scales/">Choosing a digital scale for small spice batches</a></p>
+<main><nav aria-label="Breadcrumb"><a href="/">PitBlend</a> / <a href="/guides/">Field guides</a> / BBQ Rub Calculator</nav>
+<header><h1>BBQ Rub Calculator</h1><p>Pick a blend and enter your meat weight or batch size. Get every spice in grams and ounces, free.</p></header>
+<section class="planner" aria-label="Calculate your rub">
+  <div class="choices">
+    <div class="pick">
+      <img id="dish" src="/assets/recipes/salt-pepper-garlic-seasoning.jpg" alt="" width="76" height="76">
+      <div><small>BASE RECIPE</small><h2><a id="method" href="/recipes/salt-pepper-garlic-seasoning/"><span id="chosen">Salt, Pepper &amp; Garlic Seasoning (SPG)</span> ↗</a></h2></div>
+    </div>
+    <div id="controls" hidden>
+      <label for="blend">Choose a seasoning</label>
+      <select id="blend"><option value="base_starter">All-Purpose Dry Rub</option>
+<option value="base_texas_brisket">Texas Brisket Rub</option>
+<option value="base_sweet_rib">Sweet Rib Rub</option>
+<option value="base_spicy_chicken">Spicy Chicken Rub</option>
+<option value="base_carolina_bbq">Carolina BBQ Rub</option>
+<option value="base_salt_free_all_purpose">Salt-Free All-Purpose Seasoning</option>
+<option value="base_salt_pepper_garlic" selected>Salt, Pepper &amp; Garlic Seasoning (SPG)</option>
+<option value="base_seafood_spice">Seafood Seasoning</option>
+<option value="base_slap_ya_mama_salt_free">Salt-Free Cajun Seasoning</option>
+<option value="base_lemon_pepper_seasoning">Lemon Pepper Seasoning</option>
+<option value="base_italian_seasoning">Italian Seasoning</option>
+<option value="base_greek_seasoning">Greek Seasoning</option>
+<option value="base_pizza_seasoning">Pizza Seasoning</option>
+<option value="base_zaatar_spice_blend">Za’atar Spice Blend</option>
+<option value="base_poultry_seasoning">Poultry Seasoning</option></select>
+      <fieldset><legend>Calculate by</legend>
+        <label><input type="radio" name="mode" value="batch" checked>Batch size</label>
+        <label><input type="radio" name="mode" value="meat">Meat weight</label>
+      </fieldset>
+      <div id="batch-panel">
+        <label for="grams">How much rub do you want?</label>
+        <div class="amount"><input id="grams" type="number" value="50" min="0" step="any" inputmode="decimal">
+          <select id="batch-unit" aria-label="Batch unit"><option value="g">grams</option><option value="oz">ounces</option></select>
+        </div>
+      </div>
+      <div id="meat-panel" hidden>
+        <label for="meat">How much meat are you cooking?</label>
+        <div class="amount"><input id="meat" type="number" value="8" min="0" step="any" inputmode="decimal">
+          <select id="meat-unit" aria-label="Meat unit"><option value="lb">pounds</option><option value="kg">kilograms</option></select>
+        </div>
+        <label id="rate-label" for="rate">Rub per pound (g)</label>
+        <input id="rate" type="number" value="4" min="0" step="any" inputmode="decimal" aria-describedby="rate-help">
+        <p id="rate-help">This is an example. Use the amount you like for this cut. <a href="#coating">Find your rate ↓</a></p>
+      </div>
+    </div>
+    <noscript>Here’s a 50 g example. Enable JavaScript to change the blend or batch size.</noscript>
+  </div>
+  <div class="weights">
+    <small>YOUR DRY RUB</small>
+    <h2 id="result" role="status">50 g batch</h2>
+    <div id="equivalent">1.764 oz by weight</div>
+    <table aria-label="Spice weights"><thead><tr><th>Ingredient</th><th>Share</th><th>Grams</th><th>Oz</th></tr></thead>
+      <tbody><tr><td><a href="/ingredients/sea-salt/">Sea Salt</a></td><td>33.4%</td><td data-pct="33.4">16.7</td><td>0.589</td></tr>
+<tr><td><a href="/ingredients/black-pepper/">Black Pepper</a></td><td>33.3%</td><td data-pct="33.3">16.65</td><td>0.587</td></tr>
+<tr><td><a href="/ingredients/dehydrated-garlic/">Dehydrated Garlic</a></td><td>33.3%</td><td data-pct="33.3">16.65</td><td>0.587</td></tr></tbody>
+    </table>
+    <a class="cta" data-recipe="base_salt_pepper_garlic" data-placement="rub_calculator" href="/?recipe=base_salt_pepper_garlic&amp;grams=50#builder">Customize 50 g in PitBlend →</a>
+    <p>Change the ratio, check the flavor profile or print a recipe card in the builder. Each weight is rounded separately.</p>
+  </div>
+</section>
+<script type="application/json" id="formulas">[{"id":"base_starter","name":"All-Purpose Dry Rub","slug":"all-purpose-dry-rub","rows":[{"name":"Kosher Salt","slug":"kosher-salt","pct":25},{"name":"Black Pepper","slug":"black-pepper","pct":25},{"name":"Garlic Powder","slug":"garlic-powder","pct":25},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":10},{"name":"Parsley","slug":"parsley","pct":15}]},{"id":"base_texas_brisket","name":"Texas Brisket Rub","slug":"texas-brisket-rub","rows":[{"name":"Kosher Salt","slug":"kosher-salt","pct":30},{"name":"Black Pepper","slug":"black-pepper","pct":40},{"name":"Garlic Powder","slug":"garlic-powder","pct":15},{"name":"Onion Powder","slug":"onion-powder","pct":10},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":5}]},{"id":"base_sweet_rib","name":"Sweet Rib Rub","slug":"sweet-rib-rub","rows":[{"name":"Brown Sugar","slug":"brown-sugar","pct":30},{"name":"Paprika","slug":"paprika","pct":25},{"name":"Smoked Paprika","slug":"smoked-paprika","pct":10},{"name":"Kosher Salt","slug":"kosher-salt","pct":15},{"name":"Garlic Powder","slug":"garlic-powder","pct":10},{"name":"Chili Powder","slug":"chili-powder","pct":5},{"name":"Black Pepper","slug":"black-pepper","pct":5}]},{"id":"base_spicy_chicken","name":"Spicy Chicken Rub","slug":"spicy-chicken-rub","rows":[{"name":"Kosher Salt","slug":"kosher-salt","pct":18},{"name":"Garlic Powder","slug":"garlic-powder","pct":20},{"name":"Onion Powder","slug":"onion-powder","pct":10},{"name":"Paprika","slug":"paprika","pct":18},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":14},{"name":"Chili Powder","slug":"chili-powder","pct":12},{"name":"Black Pepper","slug":"black-pepper","pct":5},{"name":"Oregano","slug":"oregano","pct":3}]},{"id":"base_carolina_bbq","name":"Carolina BBQ Rub","slug":"carolina-bbq-rub","rows":[{"name":"Paprika","slug":"paprika","pct":18.4},{"name":"Kosher Salt","slug":"kosher-salt","pct":19.7},{"name":"White Sugar","slug":"white-sugar","pct":15.8},{"name":"Brown Sugar","slug":"brown-sugar","pct":15.8},{"name":"Cumin","slug":"cumin","pct":7.9},{"name":"Chili Powder","slug":"chili-powder","pct":10.5},{"name":"Black Pepper","slug":"black-pepper","pct":7.9},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":4}]},{"id":"base_salt_free_all_purpose","name":"Salt-Free All-Purpose Seasoning","slug":"salt-free-all-purpose-seasoning","rows":[{"name":"Garlic Powder","slug":"garlic-powder","pct":41.6},{"name":"Onion Powder","slug":"onion-powder","pct":24.6},{"name":"Black Pepper","slug":"black-pepper","pct":9.2},{"name":"Dried Basil","slug":"dried-basil","pct":4.6},{"name":"Parsley","slug":"parsley","pct":3.1},{"name":"Thyme","slug":"thyme","pct":4.6},{"name":"Dried Marjoram","slug":"dried-marjoram","pct":4.6},{"name":"Dried Savory","slug":"dried-savory","pct":4.6},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":3.1}]},{"id":"base_salt_pepper_garlic","name":"Salt, Pepper & Garlic Seasoning (SPG)","slug":"salt-pepper-garlic-seasoning","rows":[{"name":"Sea Salt","slug":"sea-salt","pct":33.4},{"name":"Black Pepper","slug":"black-pepper","pct":33.3},{"name":"Dehydrated Garlic","slug":"dehydrated-garlic","pct":33.3}]},{"id":"base_seafood_spice","name":"Seafood Seasoning","slug":"seafood-seasoning","rows":[{"name":"Celery Salt","slug":"celery-salt","pct":52.9},{"name":"Ground Bay Leaves","slug":"ground-bay-leaves","pct":5},{"name":"Smoked Paprika","slug":"smoked-paprika","pct":17.7},{"name":"Black Pepper","slug":"black-pepper","pct":11.4},{"name":"Mustard Powder","slug":"mustard-powder","pct":7.6},{"name":"Allspice","slug":"allspice","pct":1.9},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":1.9},{"name":"Cinnamon","slug":"cinnamon","pct":0.6},{"name":"Nutmeg","slug":"nutmeg","pct":0.6},{"name":"Ginger","slug":"ginger","pct":0.4}]},{"id":"base_slap_ya_mama_salt_free","name":"Salt-Free Cajun Seasoning","slug":"salt-free-cajun-seasoning","rows":[{"name":"Garlic Powder","slug":"garlic-powder","pct":31.7},{"name":"Onion Powder","slug":"onion-powder","pct":28.3},{"name":"Paprika","slug":"paprika","pct":24.7},{"name":"Black Pepper","slug":"black-pepper","pct":5.3},{"name":"Oregano","slug":"oregano","pct":1.8},{"name":"Thyme","slug":"thyme","pct":1.8},{"name":"Red Pepper Flakes","slug":"red-pepper-flakes","pct":1.8},{"name":"Cayenne Pepper","slug":"cayenne-pepper","pct":1.8},{"name":"Cumin","slug":"cumin","pct":1.8},{"name":"Smoked Paprika","slug":"smoked-paprika","pct":1}]},{"id":"base_lemon_pepper_seasoning","name":"Lemon Pepper Seasoning","slug":"lemon-pepper-seasoning","rows":[{"name":"Lemon Peel Powder","slug":"lemon-peel-powder","pct":40},{"name":"Black Pepper","slug":"black-pepper","pct":30},{"name":"Kosher Salt","slug":"kosher-salt","pct":20},{"name":"Garlic Powder","slug":"garlic-powder","pct":6},{"name":"Onion Powder","slug":"onion-powder","pct":4}]},{"id":"base_italian_seasoning","name":"Italian Seasoning","slug":"italian-seasoning","rows":[{"name":"Dried Basil","slug":"dried-basil","pct":30},{"name":"Oregano","slug":"oregano","pct":30},{"name":"Parsley","slug":"parsley","pct":15},{"name":"Thyme","slug":"thyme","pct":12},{"name":"Rosemary","slug":"rosemary","pct":10},{"name":"Garlic Powder","slug":"garlic-powder","pct":3}]},{"id":"base_greek_seasoning","name":"Greek Seasoning","slug":"greek-seasoning","rows":[{"name":"Oregano","slug":"oregano","pct":14},{"name":"Dried Basil","slug":"dried-basil","pct":9.3},{"name":"Dried Dill","slug":"dried-dill","pct":3.1},{"name":"Onion Powder","slug":"onion-powder","pct":24.8},{"name":"Garlic Powder","slug":"garlic-powder","pct":27.9},{"name":"Kosher Salt","slug":"kosher-salt","pct":11.6},{"name":"Black Pepper","slug":"black-pepper","pct":9.3}]},{"id":"base_pizza_seasoning","name":"Pizza Seasoning","slug":"pizza-seasoning","rows":[{"name":"Oregano","slug":"oregano","pct":16.7},{"name":"Dried Basil","slug":"dried-basil","pct":8.3},{"name":"Garlic Powder","slug":"garlic-powder","pct":25},{"name":"Onion Powder","slug":"onion-powder","pct":22.2},{"name":"Thyme","slug":"thyme","pct":2.8},{"name":"Rosemary","slug":"rosemary","pct":2.8},{"name":"Red Pepper Flakes","slug":"red-pepper-flakes","pct":2.8},{"name":"Sea Salt","slug":"sea-salt","pct":16.7},{"name":"Black Pepper","slug":"black-pepper","pct":2.7}]},{"id":"base_zaatar_spice_blend","name":"Za’atar Spice Blend","slug":"zaatar-spice-blend","rows":[{"name":"Sesame Seeds","slug":"sesame-seeds","pct":48},{"name":"Thyme","slug":"thyme","pct":16},{"name":"Ground Sumac","slug":"ground-sumac","pct":16},{"name":"Oregano","slug":"oregano","pct":8},{"name":"Sea Salt","slug":"sea-salt","pct":8},{"name":"Cumin","slug":"cumin","pct":2},{"name":"Lemon Peel Powder","slug":"lemon-peel-powder","pct":2}]},{"id":"base_poultry_seasoning","name":"Poultry Seasoning","slug":"poultry-seasoning","rows":[{"name":"Thyme","slug":"thyme","pct":22},{"name":"Ground Sage","slug":"ground-sage","pct":20},{"name":"Nutmeg","slug":"nutmeg","pct":17},{"name":"Dried Marjoram","slug":"dried-marjoram","pct":15},{"name":"Black Pepper","slug":"black-pepper","pct":15},{"name":"Rosemary","slug":"rosemary","pct":11}]}]</script>
+<div class="explain">
+  <h2 id="coating">How much dry rub do I need per pound?</h2>
+  <p>Weigh your shaker before and after seasoning. If you use 12 g on 3 lb of ribs, that’s 4 g per pound. At that rate, 8 lb takes 32 g of rub. A rack of ribs has more surface to cover than a compact roast of the same weight, so measure again when you switch cuts.</p>
+  <p>Try that example with <a href="/recipes/sweet-rib-rub/">Sweet Rib Rub</a>. Brown sugar makes up 30% of the blend, so you’ll need 9.6 g of it. The kosher salt accounts for another 4.8 g. If the meat is already seasoned, you can lower the salt in the builder.</p>
+  <h2>How do I scale a BBQ rub recipe?</h2>
+  <p>Multiply the batch weight by each ingredient’s percentage and divide by 100. In <a href="/recipes/texas-brisket-rub/">Texas Brisket Rub</a>, black pepper is 40% of the blend. For a 75 g batch, weigh 30 g of pepper. Doubling the batch to 150 g takes 60 g of pepper.</p>
+  <h2>How much rub fits in a spice jar?</h2><p>Weigh a filled jar and subtract the empty jar with the same lid. A 165 g filled jar minus a 90 g empty one gives a 75 g target for that blend. Fluid ounces measure volume. Coarse herbs and fine powders can fill the same jar at very different weights.</p>
+  <h2>What if my scale only shows whole grams?</h2><p>For a 75 g batch of salt, pepper and garlic, the sea salt target is 25.05 g. A whole-gram scale will show about 25 g for each ingredient. For a tiny amount of cayenne, use a finer scale or make a larger batch.</p>
+  <h2>More ways to plan your cook</h2>
+  <p><a href="/guides/rub-per-pound/">Measure rub per pound</a> · <a href="/guides/scale-a-rub/">Fill multiple jars</a> · <a href="/guides/spice-scales/">Choose a scale</a></p>
+  <aside>As an Amazon Associate I earn from qualifying purchases.<br><a href="https://amzn.to/4yfDF5S" data-item="seaSalt" data-placement="field_guide" rel="sponsored nofollow noopener" target="_blank">See sea salt on Amazon (paid link) ↗</a></aside>
+</div>
 <footer><a href="/recipes/">All rub &amp; seasoning recipes</a> · <a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>
 </main></body></html>

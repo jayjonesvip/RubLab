@@ -83,7 +83,7 @@ ${navigation.header}
 <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([name, link]) => link === url ? esc(name) : `<a href="${link}">${esc(name)}</a>`).join(' <span aria-hidden="true">/</span> ')}</nav>
 ${body}
 </main>
-<footer><a href="/recipes/">All recipes</a><a href="/ingredients/">Ingredients</a><a href="/guides/">Rub calculators</a><a href="/weekly-smoke/">The Weekly Smoke</a></footer>
+<footer><a href="/recipes/">All recipes</a><a href="/ingredients/">Ingredients</a><a href="/guides/bbq-rub-calculator/">BBQ rub calculator</a><a href="/weekly-smoke/">The Weekly Smoke</a></footer>
 </body>
 </html>
 `);
@@ -157,6 +157,7 @@ ${groups.map(group => `<section id="${groupId(group)}">
 ${weights.map(([k, pct]) => `          <tr><th scope="row"><a href="/ingredients/${slugs[k]}/">${esc(ingredients[k].name)}</a></th><td data-pct="${pct}">${pct} g</td></tr>`).join("\n")}
         </tbody>
       </table>
+      <p class="hint"><a id="scale-rub" href="/guides/bbq-rub-calculator/#recipe=${id}&amp;grams=100">Scale this blend by meat weight or jar size →</a></p>
       <p class="hint">For amounts below your scale’s resolution, use a larger batch or a <a href="/guides/spice-scales/">finer scale</a>.</p>
     </section>
     <section>
