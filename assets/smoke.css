@@ -5,6 +5,8 @@ nav,header{display:flex;align-items:center;gap:16px}
 nav{border-bottom:1px solid var(--line);padding:10px max(16px,calc((100% - 900px)/2));justify-content:space-between}
 nav a{display:flex;align-items:center;min-height:44px;gap:9px;text-decoration:none;font:750 16px system-ui;color:var(--cream)}
 nav a:first-child{font-size:23px;letter-spacing:-1px}
+/* Follow the metal rim inside the square icon so the header shows through. */
+nav a:first-child img{border-radius:50%;clip-path:ellipse(41.6% 42.8% at 50% 49.5%)}
 nav .gear-link{margin-left:auto;color:var(--orange)}
 main,footer{width:min(710px,calc(100% - 36px));margin:clamp(28px,6vw,64px) auto}
 a{color:var(--orange);text-underline-offset:.2em}
