@@ -717,7 +717,9 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 <nav class="nav-drawers" aria-label="Recipes, guides and gear">
   <details name="library">
     <summary>Base recipes</summary>
-    <div class="drawer" id="baseRecipeBar"></div>
+    <div class="drawer" id="baseRecipeBar">
+      <a class="btn btn-primary" href="/recipes/">Browse all recipes with photos →</a>
+    </div>
   </details>
   <details name="library">
     <summary><span class="nav-label">Seasoning </span>Guides</summary>
@@ -968,7 +970,7 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
   <p>Would you try a 100 g jar of your blend for $14.99 before shipping? This is an idea we're exploring. No orders, payment or contact details.</p>
   <button class="btn btn-ember" id="jarVote">I’d try it at $14.99</button>
   <span id="voteStatus" role="status"></span>
-  <p><a href="/guides/">BBQ field guides</a> · <a href="/assets/pitblend-reference.txt" download>Download the free seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a></p>
+  <p><a href="/recipes/">Dry rub &amp; seasoning recipes</a> · <a href="/guides/">BBQ field guides</a> · <a href="/assets/pitblend-reference.txt" download>Download the free seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a></p>
 </section>
 <footer class="site-footer">PitBlend — experiment with confidence before you mix. Calculations run in your browser. We use Google Analytics to measure site activity and affiliate clicks. <a href="/facebook-privacy/" style="color:var(--accent-light)">Facebook app privacy</a></footer>
 
@@ -2163,7 +2165,7 @@ function renderBaseRecipeBar(){
   const bar = document.getElementById("baseRecipeBar");
   if(!bar) return;
   const bases = allRecipes.filter(r => r.base).sort((a,b) => a.createdAt - b.createdAt);
-  bar.innerHTML = "";
+  bar.querySelectorAll(".preset-btn").forEach(button => button.remove());
   bases.forEach(recipe=>{
     const btn = el("button","preset-btn", '<span class="preset-dot"></span>'+recipe.name);
     btn.addEventListener("click", ()=>{

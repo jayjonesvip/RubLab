@@ -27,6 +27,40 @@ for(const {path} of require("../articles/index.json").filter(a=>a.path.startsWit
   assert.equal(jpg.readUInt16BE(frame+7),1200,path);
 }
 const pages = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+// Check the public recipe catalog against the same JSON the builder loads.
+const graph = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+const catalog = read("recipes/index.html");
+const list = graph(catalog).find(node => node["@type"] === "ItemList");
+assert.equal(list.itemListElement.length, presets.length);
+assert.ok(read("index.html").includes('href="/recipes/"'));
+assert.equal(pages.filter(url => url === site + "/recipes/").length, 1);
+const notes = require("./recipe-notes");
+const descriptions = new Set();
+for (const {id, items} of presets) {
+  const route = "/recipes/" + notes[id].slug + "/";
+  const url = site + route;
+  assert.equal(pages.filter(page => page === url).length, 1, id);
+  assert.ok(catalog.includes(`href="${route}"`), id);
+  assert.ok(list.itemListElement.some(entry => entry.url === url), id);
+  const html = read("." + route + "index.html");
+  const schema = graph(html).find(node => node["@type"] === "Recipe");
+  assert.equal(schema.url, url);
+  assert.equal(schema.recipeYield, "100 g");
+  assert.ok(!descriptions.has(schema.description), id);
+  descriptions.add(schema.description);
+  assert.ok(fs.existsSync("." + new URL(schema.image).pathname), id);
+  const steps = schema.recipeInstructions;
+  assert.ok(steps.length && steps.every(step => step["@type"] === "HowToStep" && step.text.trim()), id);
+  const rows = [...html.matchAll(/<th scope="row"><a [^>]+>([^<]+)<\/a><\/th><td data-pct="([\d.]+)">([\d.]+) g<\/td>/g)];
+  assert.deepEqual(rows.map(([,name,pct,g]) => {
+    assert.equal(pct, g, id);
+    return g + " g " + name;
+  }), schema.recipeIngredient, id);
+  const expected = Object.entries(items).map(([key,pct]) => pct + " g " + ingredients[key].name);
+  assert.deepEqual([...schema.recipeIngredient].sort(), expected.sort(), id);
+  const links = html.match(/<a class="customize"[^>]*>/g);
+  assert.ok(links?.length && links.every(tag => tag.includes(`href="/?recipe=${id}&amp;grams=100#builder"`)), id);
+}
 const titles = new Set();
 for (const url of pages) {
   const file = "." + new URL(url).pathname + "index.html";

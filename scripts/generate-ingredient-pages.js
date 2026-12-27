@@ -452,6 +452,10 @@ function writeSitemap(slugMap, articles, products, ingredients, recipes) {
     .join("\n");
 
   const extra = require("./guides.js")(ingredients, recipes, products, slugMap);
+  extra.push(...require("./recipe-pages.js")({
+    root: ROOT, site: SITE_URL, recipes, ingredients, slugs: slugMap,
+    write: writeFileIfChanged, esc: escapeHtml
+  }));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -527,7 +531,7 @@ function main() {
     }
   }
   writeSitemap(slugMap, articles, products, ingredients, recipes);
-  console.log(`Generated ${Object.keys(ingredients).length} ingredient pages, ${products.length} product pages and sitemap.xml`);
+  console.log(`Generated ${recipes.length} recipes, ${Object.keys(ingredients).length} ingredient pages, ${products.length} product pages and sitemap.xml`);
 }
 
 main();

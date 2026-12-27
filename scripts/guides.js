@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const recipeNotes = require('./recipe-notes');
 const origin = 'https://pitblend.com';
 const esc = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const notes = fs.readFileSync(__dirname+'/field-notes.txt','utf8').trim().split(/\r?\n/).map(line=>{
@@ -23,7 +24,7 @@ function page(route,title,description,body){
 <body><main><nav aria-label="Breadcrumb">${crumbs.map(([name,url])=>url===route?esc(name):`<a href="${url}">${name}</a>`).join(' / ')}</nav>
 <header><small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small><h1>${esc(title)}</h1><p>${esc(description)}</p></header>
 ${body}
-<footer><a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>
+<footer><a href="/recipes/">All rub &amp; seasoning recipes</a> · <a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>
 </main></body></html>\n`);
 }
 module.exports = function(ingredients,recipes,products,slugs){
@@ -41,6 +42,7 @@ module.exports = function(ingredients,recipes,products,slugs){
     const byWeight=n.slug==='rub-per-pound';
     page(route,n.title,n.intro,`<h2>${n.step}</h2><p>${n.a}</p>
 <section><small>WEIGHT CALCULATOR</small><h2>${esc(recipe.name)}</h2>
+<p><a href="/recipes/${recipeNotes[recipe.id].slug}/">See the full recipe and mixing tips →</a></p>
 ${byWeight?'<label>Meat (lb) <input id="lb" type="number" min="0.01" step="any" value="8"></label> <label>Rub (g/lb) <input id="rate" type="number" min="0.01" step="any" value="4"></label>':'<label>Batch (g) <input id="grams" type="number" min="0.01" step="any" value="50"></label>'}
 <p id="result" role="status">${byWeight?32:50} g batch</p>
 <table><thead><tr><th>Ingredient</th><th>Share</th><th>Grams</th></tr></thead><tbody>
