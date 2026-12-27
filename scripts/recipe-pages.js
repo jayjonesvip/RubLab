@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const notes = require("./recipe-notes");
+const navigation = require("./site-header");
 
 const hub = "/recipes/";
 const route = r => hub + r.slug + "/";
@@ -71,15 +72,13 @@ module.exports = function generateRecipes({ root, site, recipes, ingredients, sl
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="${site + photo(cover)}">
 <link rel="stylesheet" href="/assets/recipes.css">
+${navigation.styles}
 <script type="application/ld+json">${data}</script>
 <script defer src="/assets/analytics.js"></script>
 ${current ? '<script defer src="/assets/recipe-batch.js"></script>' : ""}
 </head>
 <body>
-<header><nav aria-label="Main">
-  <a class="brand" href="/"><img width="36" height="36" src="/assets/pitblend-icon.png" alt="">PitBlend</a>
-  <a href="/products/">Gear Picks</a><a href="/#builder">Blend Builder</a>
-</nav></header>
+${navigation.header}
 <main>
 <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([name, link]) => link === url ? esc(name) : `<a href="${link}">${esc(name)}</a>`).join(' <span aria-hidden="true">/</span> ')}</nav>
 ${body}

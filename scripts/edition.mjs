@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {writeCopy,plain} from './column-cli.mjs';
 import recipeNotes from './recipe-notes.js';
+import navigation from './site-header.js';
 
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n');
@@ -82,7 +83,7 @@ function page(path,title,description,body,schema){
     socialTags(path,title,description)+
     '<link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/smoke.css"><script defer src="/assets/analytics.js"></script>'+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
-    '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a class="gear-link" href="/products/">Gear Picks</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
+    navigation.styles+'</head><body>'+navigation.header+'<main>'+body+
     '</main><footer>Hank Pepper is PitBlend’s fictional backyard pitmaster. Columns are AI-assisted using the PitBlend recipe library.</footer></body></html>\n';
 }
 export function recipeLinks({recipeId,inspirationId}){

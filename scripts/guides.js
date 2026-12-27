@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const recipeNotes = require('./recipe-notes');
+const navigation = require('./site-header');
 const origin = 'https://pitblend.com';
 const esc = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const notes = fs.readFileSync(__dirname+'/field-notes.txt','utf8').trim().split(/\r?\n/).map(line=>{
@@ -20,14 +21,11 @@ function page(route,title,description,body){
 <link rel="canonical" href="${origin+route}">
 <link rel="icon" href="/assets/favicon-32.png">
 <link rel="stylesheet" href="/assets/field.css">
+${navigation.styles}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script defer src="/assets/analytics.js"></script><script defer src="/assets/field.js"></script></head>
 <body>
-<header class="site-header"><nav aria-label="Main">
-  <a class="brand" href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a>
-  <a class="gear-link" href="/products/">Gear Picks</a>
-  <a href="/#builder">Build a rub →</a>
-</nav></header>
+${navigation.header}
 <main><nav aria-label="Breadcrumb">${crumbs.map(([name,url])=>url===route?esc(name):`<a href="${url}">${name}</a>`).join(' / ')}</nav>
 <header><small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small><h1>${esc(title)}</h1><p>${esc(description)}</p></header>
 ${body}
@@ -36,8 +34,11 @@ ${body}
 }
 module.exports = function(ingredients,recipes,products,slugs){
   const routes=['/guides/'];
-  page(routes[0],'BBQ rub calculators and field guides','Choose a cut, plan a batch or compare tools. Each guide includes a working formula you can change.',
-    ['Start with the meat','Mix and measure','Store and share'].map((title,i)=>`<h2>${title}</h2><div class="grid">${notes.filter(n=>(i===0?notes.indexOf(n)<6:i===2?['rub-storage','rub-gifts','spice-jars'].includes(n.slug):notes.indexOf(n)>=6&&!['rub-storage','rub-gifts','spice-jars'].includes(n.slug))).map(link).join('')}</div>`).join(''));
+  const articles = require('../articles/index.json').filter(a=>a.path.startsWith('/articles/'));
+  const reading = articles.map(a=>`<a href="${esc(a.path)}">${esc(a.title)}</a>`).join('');
+  page(routes[0],'BBQ rub calculators and field guides','Choose a cut, plan a batch or compare tools. Explore the calculators and read up on seasoning techniques.',
+    ['Start with the meat','Mix and measure','Store and share'].map((title,i)=>`<h2>${title}</h2><div class="grid">${notes.filter(n=>(i===0?notes.indexOf(n)<6:i===2?['rub-storage','rub-gifts','spice-jars'].includes(n.slug):notes.indexOf(n)>=6&&!['rub-storage','rub-gifts','spice-jars'].includes(n.slug))).map(link).join('')}</div>`).join('')+
+    `<h2>Seasoning tips &amp; techniques</h2><div class="grid">${reading}</div>`);
   for(const n of notes){
     const recipe=recipes.find(r=>r.id==='base_'+n.preset);
     const route='/guides/'+n.slug+'/';

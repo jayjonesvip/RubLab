@@ -68,14 +68,14 @@ test('Hank’s photos on both pages lead directly to the matching sponsored dest
   }
 });
 test('Gear Picks is outside the homepage drawers and features Hank before the catalog',()=>{
-  const nav=read('index.html').match(/<nav class="nav-drawers"[\s\S]*?<\/nav>/)[0];
+  const nav=read('index.html').match(/<nav aria-label="Main">[\s\S]*?<\/nav>/)[0];
   assert.match(nav.replace(/<details\b[\s\S]*?<\/details>/g,''),/href="\/products\/">Gear Picks/);
   const gear=read('products/index.html');
   const feature=gear.indexOf('href="/weekly-smoke/hanks-backyard-grilling-setup/"');
   assert.ok(feature>0 && feature<gear.indexOf('class="list"'));
   assert.ok(gear.includes('id="grinding"'));
   for(const [,path] of read('sitemap.xml').matchAll(/<loc>https:\/\/pitblend.com(\/weekly-smoke\/[^<]*)<\/loc>/g)){
-    assert.match(read('.'+path+'index.html'),/<nav>.*href="\/products\/">Gear Picks<\/a>/,path);
+    assert.match(read('.'+path+'index.html'),/<nav aria-label="Main">[\s\S]*?href="\/products\/">Gear Picks<\/a>/,path);
   }
 });
 test('Gear Picks shows each published product with its own local photo',()=>{

@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const navigation = require("./site-header");
 
 const SITE_URL = "https://pitblend.com";
 const ROOT = path.resolve(__dirname, "..");
@@ -213,11 +214,6 @@ function pageShell({ title, description, canonicalPath, body, extraStyles = "" }
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
 a{color:inherit}
 .wrap{width:min(1040px,calc(100% - 32px));margin:0 auto}
-.top{border-bottom:1px solid var(--line);background:#151515}
-.top-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.brand img{width:46px;height:46px;border-radius:50%}
-.back{color:var(--muted);font-size:.9rem;text-decoration:none}
 main{padding:42px 0 56px}
 .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:800;margin:0 0 10px}
 h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;margin:0 0 14px}
@@ -245,15 +241,11 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
 .ingredient-link strong{display:block;margin-bottom:3px}
 .ingredient-link span{color:var(--muted);font-size:.86rem}
 </style>${extraStyles}
+${navigation.styles}
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="/"><img src="/assets/pitblend-icon.png" alt="">PitBlend</a>
-    <a class="back" href="/">Blend Builder</a>
-  </div>
-</header>
+${navigation.header}
 ${body}
 </body>
 </html>
@@ -493,6 +485,15 @@ function updateBuilderSeeds(ingredients, recipes) {
 }
 
 
+// Keep the handwritten pages and archived columns in sync with the generated ones.
+function refreshHeader(route) {
+  const file = path.join(ROOT, route, "index.html");
+  const source = normalizeNewlines(fs.readFileSync(file, "utf8"));
+  const block = /<header class="pb-header">[\s\S]*?<\/header>/;
+  if (!block.test(source)) throw Error("Missing site header in " + route);
+  writeFileIfChanged(file, source.replace(block, () => navigation.header));
+}
+
 function main() {
   const ingredients = readJson(INGREDIENTS_PATH);
   const recipes = loadRecipes();
@@ -503,6 +504,8 @@ function main() {
   }
   const slugMap = buildSlugMap(ingredients);
   updateBuilderSeeds(ingredients, recipes);
+  refreshHeader("/");
+  refreshHeader("/facebook-privacy/");
 
   fs.mkdirSync(INGREDIENTS_DIR, { recursive: true });
   writeFileIfChanged(path.join(INGREDIENTS_DIR, "index.html"), ingredientIndexPage(ingredients, slugMap));
@@ -526,6 +529,7 @@ function main() {
   }
 
   for (const article of articles) {
+    refreshHeader(article.path);
     if (article.recipe) {
       updateGuideRecipe(article, recipes.find(recipe => recipe.id === article.recipe), ingredients);
     }

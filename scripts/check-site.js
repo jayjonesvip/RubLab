@@ -39,8 +39,12 @@ const notes = require("./recipe-notes");
 // one ingredient. Preserve its original pairing as the rotation changes.
 const issues = require("../weekly-smoke/issues.json");
 const specials = require("../articles/index.json").filter(a => a.specialEdition && a.path.startsWith("/weekly-smoke/"));
+const smokeArchive = read("weekly-smoke/index.html");
+const homepageFeature = read("index.html").split("<!-- smoke -->")[1].split("<!-- end smoke -->")[0];
+assert.ok(homepageFeature.includes(`href="${issues[0].path}"`), "Latest Weekly Smoke on the homepage");
 const related = new Map(presets.map(r => [r.id, []]));
 for (const story of [...issues, ...specials]) {
+  assert.ok(smokeArchive.includes(`href="${story.path}"`), "Archive link to " + story.path);
   const article = read("." + story.path + "index.html");
   const ids = story.specialEdition ? [story.recipeId].filter(Boolean) : [story.recipeId, story.inspirationId];
   assert.equal(new Set(ids).size, ids.length, story.path);
@@ -80,6 +84,15 @@ for (const {id, items} of presets) {
   assert.ok(links?.length && links.every(tag => tag.includes(`href="/?recipe=${id}&amp;grams=100#builder"`)), id);
 }
 const titles = new Set();
+const navigation = require("./site-header");
+for (const route of ["/", "/recipes/", "/ingredients/", "/guides/", "/weekly-smoke/", "/products/", "/#builder"]) {
+  assert.ok(navigation.header.includes(`href="${route}"`), "Navigation link to " + route);
+}
+for (const url of [...new Set([...pages, site + "/facebook-privacy/"])]) {
+  const html = read("." + new URL(url).pathname + "index.html").replace(/\r\n/g, "\n");
+  assert.equal(html.split(navigation.header).length, 2, "Shared header on " + url);
+  assert.equal(html.split(navigation.styles).length, 2, "Header styles on " + url);
+}
 for (const url of pages) {
   const file = "." + new URL(url).pathname + "index.html";
   const html = read(file);

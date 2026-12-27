@@ -118,40 +118,9 @@ button{font-family:inherit;}
 .skip-link{position:absolute;left:-9999px;}
 .skip-link:focus{left:12px;top:12px;background:var(--accent);color:#141414;padding:8px 14px;border-radius:var(--radius-sm);z-index:999;}
 
-/* ---------- Header ---------- */
-header.site-header{
-  padding:18px 24px;
-  border-bottom:1px solid var(--border-soft);
-  background:var(--bg-2);
-}
-.header-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns: minmax(140px,220px) minmax(240px,1fr) auto;align-items:center;gap:36px;}
-.logo-block{min-width:0;}
-.logo{
-  margin:0;
-  display:block;
-  flex:0 0 auto;
-}
-.logo img{
-  display:block;
-  width:min(220px, 100%);
-  height:auto;
-}
-.sr-only{
-  position:absolute;
-  width:1px;height:1px;
-  padding:0;margin:-1px;
-  overflow:hidden;
-  clip:rect(0,0,0,0);
-  white-space:nowrap;
-  border:0;
-}
-.header-copy{display:flex;flex-direction:column;gap:10px;max-width:520px;min-width:0;}
-.tagline{font-size:1.35rem;font-weight:700;margin:0;}
-.subdesc{margin:0;font-size:.92rem;color:var(--text-dim);max-width:520px;}
-.header-actions,.blend-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.header-actions a,.blend-actions a{text-decoration:none;}
-.blend-actions{margin:0 0 16px;}
-.blend-actions .btn-primary,.header-actions .btn-primary{background:var(--accent-light);}
+.blend-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px;}
+.blend-actions a{text-decoration:none;}
+.blend-actions .btn-primary{background:var(--accent-light);}
 #builder,#batch,#recipe,#flavor{scroll-margin-top:16px;}
 #blendTitle{overflow-wrap:anywhere;}
 #previousBlend{color:var(--text-dim);font-size:.86rem;}
@@ -159,13 +128,7 @@ header.site-header{
 .import-export{padding-bottom:14px;}
 .col-left,.col-right{min-width:0;}
 @media(max-width:720px){
-  .site-header .header-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;}
-  .site-header .header-copy{grid-column:1/-1;grid-row:2;gap:3px;}
-  .site-header .tagline{font-size:1.12rem;}
-  .site-header .subdesc{font-size:.85rem;}
-  .logo img{width:min(150px,100%);}
   .wrap{padding:0 12px 40px;}
-  .site-header .header-actions .btn{padding:12px 13px;}
   .main-grid .card,.bottom-grid .card{padding:14px;}
   .main-grid .recipe-card{padding:10px;}
   .ing-row .ing-cat-badge{display:none;}
@@ -237,8 +200,6 @@ header.site-header{
 }
 .testimonial-dot[aria-current="true"]{background:var(--accent);}
 @media (max-width:720px){
-  .header-inner{display:flex;align-items:flex-start;flex-direction:column;gap:12px;}
-  .header-copy{max-width:520px;min-width:0;}
   .testimonial-slide.is-active{display:flex;}
   .testimonial-slide{padding-right:0;align-items:flex-start;flex-direction:column;gap:6px;}
   .testimonial-dots{position:static;transform:none;padding-bottom:12px;}
@@ -638,31 +599,24 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 #walkBody .walk-caption{margin-bottom:4px;}
 #walkBody .walk-note{font-size:.81rem;margin-bottom:0;}
 #wizardBtn:disabled{cursor:progress;}
-.smoke-banner{display:flex;gap:12px;align-items:center;max-width:1320px;margin:12px auto 0;padding:0 clamp(12px,2vw,24px);line-height:1.35}
-.smoke-banner img{flex:none;width:44px;height:44px;border:2pt solid #ffae73;border-radius:50%}
-.smoke-banner a{color:#fff1d5;font-weight:700;text-decoration:none;font-size:15px}
-.smoke-banner a:first-child{color:#ffae73;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.smoke-banner a:hover{text-decoration:underline}
-.smoke-banner .smoke-special{display:inline-block;margin-top:3px;color:#ffae73;font-size:14px}
-.nav-drawers{max-width:1320px;margin:0 auto;padding:14px 24px 0;display:flex;position:relative;gap:10px;}
-.nav-drawers summary,.gear-picks{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
-.gear-picks{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffae73;border-color:#965531;text-decoration:none}
-.nav-drawers details[open] summary,.nav-drawers summary:hover,.gear-picks:hover{border-color:var(--accent);color:var(--accent-light);}
-.nav-drawers summary:focus-visible,.gear-picks:focus-visible{outline:2px solid var(--accent-light);}
-.nav-drawers .drawer{position:absolute;z-index:5;top:100%;left:24px;right:24px;max-width:950px;max-height:55dvh;overflow:auto;background:var(--bg-2);box-shadow:var(--shadow);padding:12px;border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;}
+.nav-drawers{display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:relative;}
+.nav-drawers summary{font-size:.82rem;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;min-height:42px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius-sm);}
+.nav-drawers details[open] summary,.nav-drawers summary:hover{border-color:var(--accent);color:var(--accent-light);}
+.nav-drawers summary:focus-visible{outline:2px solid var(--accent-light);}
+.nav-drawers .drawer{position:absolute;z-index:5;top:100%;right:0;left:0;max-height:55dvh;overflow:auto;background:var(--bg-2);box-shadow:var(--shadow);padding:12px;border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;}
 .nav-drawers .drawer>*{min-height:42px;}
 
 @media(max-width:720px){
-  .nav-drawers{padding:12px 12px 0;gap:6px;display:grid;grid-template-columns:1.25fr 1fr 1.15fr;}
+  .nav-drawers{gap:8px;}
   .nav-label{display:none;}
   .blend-actions .btn{padding:11px 10px;font-size:.74rem;}
   .blend-actions .btn-primary{flex-basis:100%;text-align:center;}
   .blend-actions .btn:not(.btn-primary){flex:1;text-align:center;}
   .blend-actions #previousBlend{flex-basis:100%;}
   .main-grid .style-badge{max-width:100%;white-space:normal;font-family:Oswald,system-ui,sans-serif;}
-  .nav-drawers summary,.gear-picks{padding:11px 3px;font-size:clamp(.67rem,3.1vw,.76rem);text-align:center;letter-spacing:.015em;}
-  .gear-picks{gap:4px;}
-  .nav-drawers .drawer{left:12px;right:12px;}
+  .nav-drawers summary{padding:11px 3px;font-size:clamp(.67rem,3.1vw,.76rem);text-align:center;letter-spacing:.015em;}
+  .nav-drawers details{flex:1;}
+  .nav-drawers h2{width:100%;}
   .nav-drawers .drawer>*{width:100%;}
   .main-grid{margin-top:12px;}
 }
@@ -692,51 +646,42 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8821854151323022"
      crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/site-header.css">
 </head>
 <body>
 <a href="#builder" class="skip-link">Skip to blend builder</a>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="logo-block">
-      <h1 class="logo">
-        <span class="sr-only">PitBlend BBQ rub calculator and seasoning blend builder</span>
-        <img src="assets/pitblend-logo-badge.png" alt="PitBlend logo" aria-hidden="true">
-      </h1>
+<header class="pb-header">
+  <nav aria-label="Main">
+    <a class="pb-brand" href="/"><img src="/assets/pitblend-icon.png" width="42" height="42" alt="">PitBlend</a>
+    <a class="pb-recipes" href="/recipes/">Recipes</a>
+    <div class="pb-links">
+      <a href="/ingredients/">Ingredients</a>
+      <a href="/guides/">Guides</a>
+      <a href="/weekly-smoke/">The Weekly Smoke</a>
+      <a href="/products/">Gear Picks</a>
     </div>
-    <div class="header-copy">
-      <p class="tagline">Build your own dry rub</p>
-      <p class="subdesc">Choose your meat, adjust the flavor and get a printable recipe. Free, with no sign-up.</p>
-    </div>
-    <div class="header-actions">
-      <button class="btn btn-primary" id="wizardBtn" aria-haspopup="dialog" disabled>Guide me →</button>
-    </div>
-  </div>
+    <a class="pb-build" href="/#builder">Build a rub <span aria-hidden="true">→</span></a>
+  </nav>
 </header>
 
-<nav class="nav-drawers" aria-label="Recipes, guides and gear">
-  <details name="library">
-    <summary>Base recipes</summary>
-    <div class="drawer" id="baseRecipeBar">
-      <a class="btn btn-primary" href="/recipes/">Browse all recipes with photos →</a>
+<section class="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-copy">
+    <p class="overline">Dry rubs &amp; seasonings</p>
+    <h1 id="welcome-title">What’s on <em>the grill?</em></h1>
+    <p>Pick a recipe, then make it yours. Adjust the heat, salt and batch size for free. No sign-up needed.</p>
+    <div class="welcome-actions">
+      <a href="/recipes/">Browse recipes <span aria-hidden="true">→</span></a>
+      <button id="wizardBtn" type="button" aria-haspopup="dialog" disabled>Guide me</button>
     </div>
-  </details>
-  <details name="library">
-    <summary><span class="nav-label">Seasoning </span>Guides</summary>
-    <div class="drawer">
-      <a class="article-guide" href="/articles/what-are-the-5-basic-spices-every-home-cook-needs/">5 Basic Spices</a>
-      <a class="article-guide" href="/weekly-smoke/hanks-backyard-grilling-setup/">Hank’s grilling setup</a>
-      <a class="article-guide" href="/guides/">BBQ calculators &amp; rub guides</a>
-      <a class="article-guide" href="/articles/how-do-you-know-which-seasonings-go-together/">Seasoning Pairings</a>
-      <a class="article-guide" href="/articles/how-long-should-dry-rub-sit-on-brisket-before-smoking/">Brisket Rub Timing</a>
-      <a class="article-guide" href="/articles/should-you-use-a-binder-for-dry-rub/">Rub Binders</a>
-      <a class="article-guide" href="/articles/how-to-bloom-spices-in-hot-oil/">Bloom Spices</a>
-      <a class="article-guide" href="/articles/celtic-sea-salt-in-water-myth-or-real/">Salt Water Myth</a>
-      <a class="article-guide" href="/ingredients/">Ingredient library</a>
-    </div>
-  </details>
-  <a class="gear-picks" href="/products/">Gear Picks <span aria-hidden="true">→</span></a>
-</nav>
+  </div>
+  <div class="featured-rubs">
+    <a href="/recipes/texas-brisket-rub/"><img width="308" height="308" fetchpriority="high" src="/assets/recipes/texas-brisket-rub.jpg" alt=""><span>Texas Brisket Rub</span></a>
+    <a href="/recipes/sweet-rib-rub/"><img width="308" height="308" src="/assets/recipes/sweet-rib-rub.jpg" alt=""><span>Sweet Rib Rub</span></a>
+    <a href="/recipes/spicy-chicken-rub/"><img width="308" height="308" src="/assets/recipes/spicy-chicken-rub.jpg" alt=""><span>Spicy Chicken Rub</span></a>
+  </div>
+</section>
 
 <!-- smoke -->
 <div class="smoke-banner"><img class="portrait" width="84" height="84" src="/assets/hank-pepper-backyard.webp" alt="Hank Pepper"><div><a href="/weekly-smoke/">The Weekly Smoke · Hank Pepper</a><br><a href="/weekly-smoke/2026-12-24-can-onion-powder-make-a-sweet-rib-rub-even-better/">Can onion powder make a sweet rib rub even better?</a><br><a class="smoke-special" href="/weekly-smoke/hanks-backyard-grilling-setup/">Special edition · Hank’s backyard setup →</a></div></div>
@@ -772,6 +717,29 @@ footer.site-footer{text-align:center;color:var(--text-faint);font-size:.78rem;pa
 </dialog>
 
 <main class="wrap" id="builder">
+<nav class="nav-drawers" aria-label="Builder shortcuts">
+  <h2>BBQ rub calculator</h2>
+  <details name="library">
+    <summary>Load a recipe</summary>
+    <div class="drawer" id="baseRecipeBar">
+      <a class="btn btn-primary" href="/recipes/">Browse all recipes with photos →</a>
+    </div>
+  </details>
+  <details name="library">
+    <summary><span class="nav-label">Seasoning </span>Guides</summary>
+    <div class="drawer">
+      <a class="article-guide" href="/articles/what-are-the-5-basic-spices-every-home-cook-needs/">5 Basic Spices</a>
+      <a class="article-guide" href="/weekly-smoke/hanks-backyard-grilling-setup/">Hank’s grilling setup</a>
+      <a class="article-guide" href="/guides/">BBQ calculators &amp; rub guides</a>
+      <a class="article-guide" href="/articles/how-do-you-know-which-seasonings-go-together/">Seasoning Pairings</a>
+      <a class="article-guide" href="/articles/how-long-should-dry-rub-sit-on-brisket-before-smoking/">Brisket Rub Timing</a>
+      <a class="article-guide" href="/articles/should-you-use-a-binder-for-dry-rub/">Rub Binders</a>
+      <a class="article-guide" href="/articles/how-to-bloom-spices-in-hot-oil/">Bloom Spices</a>
+      <a class="article-guide" href="/articles/celtic-sea-salt-in-water-myth-or-real/">Salt Water Myth</a>
+      <a class="article-guide" href="/ingredients/">Ingredient library</a>
+    </div>
+  </details>
+</nav>
   <div class="main-grid">
 
     <!-- LEFT COLUMN -->
@@ -2527,6 +2495,8 @@ function previewSharedBlend(hash,restored){
   return true;
 }
 async function init(){
+  // Jump within an open preset without dropping its recipe and batch parameters.
+  if(location.search) document.querySelector(".pb-build").href = "#builder";
   const sharedHash = takeSharedHash();
   initShop();
   // Restore the testimonial carousel only after confirming attribution and permission.

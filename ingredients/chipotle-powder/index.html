@@ -14,11 +14,6 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
 a{color:inherit}
 .wrap{width:min(1040px,calc(100% - 32px));margin:0 auto}
-.top{border-bottom:1px solid var(--line);background:#151515}
-.top-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.brand img{width:46px;height:46px;border-radius:50%}
-.back{color:var(--muted);font-size:.9rem;text-decoration:none}
 main{padding:42px 0 56px}
 .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:800;margin:0 0 10px}
 h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;margin:0 0 14px}
@@ -46,14 +41,22 @@ h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,4rem);line-height:.98;ma
 .ingredient-link strong{display:block;margin-bottom:3px}
 .ingredient-link span{color:var(--muted);font-size:.86rem}
 </style>
+<link rel="stylesheet" href="/assets/site-header.css">
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="/"><img src="/assets/pitblend-icon.png" alt="">PitBlend</a>
-    <a class="back" href="/">Blend Builder</a>
-  </div>
+<header class="pb-header">
+  <nav aria-label="Main">
+    <a class="pb-brand" href="/"><img src="/assets/pitblend-icon.png" width="42" height="42" alt="">PitBlend</a>
+    <a class="pb-recipes" href="/recipes/">Recipes</a>
+    <div class="pb-links">
+      <a href="/ingredients/">Ingredients</a>
+      <a href="/guides/">Guides</a>
+      <a href="/weekly-smoke/">The Weekly Smoke</a>
+      <a href="/products/">Gear Picks</a>
+    </div>
+    <a class="pb-build" href="/#builder">Build a rub <span aria-hidden="true">→</span></a>
+  </nav>
 </header>
 <main class="wrap">
   <p class="eyebrow">Heat / Smoke</p>
