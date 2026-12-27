@@ -18,10 +18,17 @@ function page(route,title,description,body){
 <title>${esc(title)} | PitBlend</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${origin+route}">
+<link rel="icon" href="/assets/favicon-32.png">
 <link rel="stylesheet" href="/assets/field.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script defer src="/assets/analytics.js"></script><script defer src="/assets/field.js"></script></head>
-<body><main><nav aria-label="Breadcrumb">${crumbs.map(([name,url])=>url===route?esc(name):`<a href="${url}">${name}</a>`).join(' / ')}</nav>
+<body>
+<header class="site-header"><nav aria-label="Main">
+  <a class="brand" href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a>
+  <a class="gear-link" href="/products/">Gear Picks</a>
+  <a href="/#builder">Build a rub →</a>
+</nav></header>
+<main><nav aria-label="Breadcrumb">${crumbs.map(([name,url])=>url===route?esc(name):`<a href="${url}">${name}</a>`).join(' / ')}</nav>
 <header><small>PITBLEND &nbsp; / &nbsp; FIELD NOTES</small><h1>${esc(title)}</h1><p>${esc(description)}</p></header>
 ${body}
 <footer><a href="/recipes/">All rub &amp; seasoning recipes</a> · <a href="/assets/pitblend-reference.txt" download>Download seasoning cheat sheet</a> · <a href="/weekly-smoke/">The Weekly Smoke</a> · <a href="/products/">Gear guide</a></footer>

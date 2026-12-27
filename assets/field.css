@@ -5,8 +5,22 @@ a,small{color:#ffb36c;text-underline-offset:4px}
 a:hover{color:white}
 small{font-weight:700;letter-spacing:.13em}
 nav,footer,aside{font-size:.94rem;color:#ded2c2}
-header,footer{border-top:1px solid #604532;padding:1.6rem 0;margin-top:1.5rem}
-header{padding-bottom:0}
+.site-header{border-bottom:1px solid #493c30}
+.site-header nav{display:flex;align-items:center;gap:16px;max-width:900px;margin:auto;padding:10px 16px}
+.site-header a{display:flex;align-items:center;gap:9px;min-height:44px;font:750 16px system-ui;color:#fff4da;text-decoration:none}
+.site-header .brand{font-size:23px;letter-spacing:-1px;margin-right:auto}
+.brand img{border-radius:50%;clip-path:ellipse(41.6% 42.8% at 50% 49.5%)}
+.site-header .gear-link{color:#ffac62}
+.site-header a:hover{color:white;text-decoration:underline}
+@media(max-width:460px){.site-header a{font-size:14px}}
+@media(max-width:390px){
+  .site-header nav{gap:12px;padding:14px 12px}
+  .site-header a{font-size:13px}
+  .site-header .brand{font-size:19px;gap:6px}
+  .brand img{width:28px;height:28px}
+}
+main header,footer{border-top:1px solid #604532;padding:1.6rem 0;margin-top:1.5rem}
+main header{padding-bottom:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
 h1{font-size:clamp(2rem,6vw,3.4rem);margin:.6rem 0}
 section,aside,.grid a{background:#26211c;border:1px solid #544233;padding:clamp(12px,3vw,24px);border-radius:14px;margin:1.5rem 0}
@@ -20,4 +34,4 @@ td:first-child,th:first-child{text-align:left}
 .cta:hover{color:black;background:#ffd69a}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .grid a{margin:0;font-weight:600}
-@media print{body,section,a,small{background:white;color:black}nav,aside,footer,.cta{display:none}}
+@media print{body,section,a,small{background:white;color:black}.site-header,nav,aside,footer,.cta{display:none}}
