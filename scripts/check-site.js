@@ -100,7 +100,7 @@ for (const {id, items} of presets) {
 }
 const titles = new Set();
 const navigation = require("./site-header");
-for (const route of ["/", "/recipes/", "/ingredients/", "/guides/", "/weekly-smoke/", "/products/", "/#builder"]) {
+for (const route of ["/", calculatorPath, "/recipes/", "/ingredients/", "/guides/", "/weekly-smoke/", "/products/", "/#builder"]) {
   assert.ok(navigation.header.includes(`href="${route}"`), "Navigation link to " + route);
 }
 for (const url of [...new Set([...pages, site + "/facebook-privacy/"])]) {
