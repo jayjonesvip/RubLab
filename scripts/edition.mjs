@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,appendFileSync,existsSync,mkdirSync} from 'no
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {writeCopy,plain} from './column-cli.mjs';
+import recipeNotes from './recipe-notes.js';
 
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n');
@@ -84,29 +85,35 @@ function page(path,title,description,body,schema){
     '</head><body><nav><a href="/"><img src="/assets/pitblend-icon.png" width="36" height="36" alt="">PitBlend</a><a class="gear-link" href="/products/">Gear Picks</a><a href="/#builder">Build a rub →</a></nav><main>'+body+
     '</main><footer>Hank Pepper is PitBlend’s fictional backyard pitmaster. Columns are AI-assisted using the PitBlend recipe library.</footer></body></html>\n';
 }
-function card(r){
-  return '<a class="recipe" data-recipe="'+r.id+'" href="/?recipe='+r.id+'&amp;grams=100#builder">Open '+esc(r.name)+' →</a>';
+export function recipeLinks({recipeId,inspirationId}){
+  const row=(id,label)=>{
+    const {slug,name}=recipeNotes[id];
+    return `<div class="blend-link"><a href="/recipes/${slug}/"><img src="/assets/recipes/${slug}.jpg" width="62" height="62" loading="lazy" alt=""><span><small>${label}</small>${esc(name)} →</span></a>`+
+      `<a class="recipe" data-recipe="${id}" data-placement="weekly_smoke" href="/?recipe=${id}&amp;grams=100#builder" aria-label="Customize ${esc(name)} in PitBlend">Customize</a></div>`;
+  };
+  return row(recipeId,'Base recipe')+row(inspirationId,'Inspiration for the swap');
 }
-function testTable({original,variant,from,to,grams,inspiration}){
+function testTable({original,variant,from,to,grams},issue){
   const rows=Object.keys(variant.items).map(k=>{
     const href='/ingredients/'+slug(name(k))+'/';
     const label=existsSync(htmlPath(href))?'<a href="'+href+'">'+esc(name(k))+'</a>':esc(name(k));
     return '<tr'+([from,to].includes(k)?' class="change"':'')+'><th scope="row">'+label+'</th><td>'+(original.items[k]||0)+' g</td><td>'+variant.items[k]+' g</td></tr>';
   });
   return '<aside><small>HANK’S TEST KITCHEN · 100 G EACH</small><h2>Try the swap</h2><p>Start with '+esc(original.name)+'. For batch B, replace '+grams+' g of '+esc(name(from).toLowerCase())+' with '+esc(name(to).toLowerCase())+'. Keep everything else the same.</p>'+
-    '<table><thead><tr><th>Ingredient</th><th>A · Base</th><th>B · Test</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+card(original)+'<p>Borrowed from '+card(inspiration)+'</p></aside>';
+    '<table><thead><tr><th>Ingredient</th><th>A · Base</th><th>B · Test</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+recipeLinks(issue)+'</aside>';
 }
 function publish({slot,number,copy}){
   assert.equal(number,issues.length);
   assert.ok(slot===thursday()&&(!issues.length||slot>issues[0].slot));
   const {headline,description,lead,sections,signoff,facebook}=validate(copy,number);
   const path=base+slot+'-'+slug(headline)+'/';
-  const issue={path,headline,slot,description,recipeId:experiment(number).original.id,
+  const swap=experiment(number);
+  const issue={path,headline,slot,description,recipeId:swap.original.id,inspirationId:swap.inspiration.id,
     facebook:facebook || headline+' Pull up a chair and try both batches with me.'};
   const photo='<img class="portrait" width="84" height="84" src="/assets/hank-pepper-backyard.webp" alt="Hank Pepper">';
   const body='<article><a class="kicker" href="'+base+'">The Weekly Smoke · No. '+(number+1)+'</a><h1>'+esc(headline)+'</h1>'+
     '<header>'+photo+'<div><b>Hank Pepper</b><br>Backyard pitmaster · '+date(slot)+'</div></header><p class="lead">'+esc(lead)+'</p>'+
-    sections.map((s,i)=>'<h2>'+esc(s.title)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+(i===0?testTable(experiment(number)):'')).join('')+
+    sections.map((s,i)=>'<h2>'+esc(s.title)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+(i===0?testTable(swap,issue):'')).join('')+
     '<blockquote>'+esc(signoff)+'</blockquote><a href="'+base+'">All experiments →</a></article>';
   mkdirSync('.'+path,{recursive:true});
   writeFileSync(htmlPath(path),page(path,headline,description,body,{'@context':'https://schema.org','@type':'Article',headline,description,datePublished:slot,url:site+path,author:{'@type':'Person',name:'Hank Pepper'},image:site+path+'share.jpg'}));

@@ -31,9 +31,20 @@ td{font-variant-numeric:tabular-nums;white-space:nowrap}
 .change{background:#49321d}
 .change td{font-weight:bold}
 th a{color:var(--cream)}
-.recipe{font:bold 16px/1.4 system-ui}
-aside>.recipe{display:inline-block;background:var(--orange);color:#281b12;padding:13px 20px;border-radius:9px;text-decoration:none}
-aside>.recipe:hover{background:var(--cream)}
+.blend-link,.blend-link a:first-child{display:flex;align-items:center;gap:14px}
+.blend-link{justify-content:space-between;padding-top:16px}
+.blend-link+.blend-link{margin-top:16px;border-top:1px solid #594431}
+.blend-link a:first-child{font:bold 20px/1.2 Georgia,serif;text-decoration:none}
+.blend-link a:first-child:hover span{text-decoration:underline}
+.blend-link img{border-radius:10px;flex:none}
+.blend-link small{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+.blend-link .recipe{padding:12px 16px;font:bold 15px/1.4 system-ui;border:1px solid var(--orange);border-radius:9px;text-decoration:none}
+.blend-link:first-of-type .recipe{background:var(--orange);color:#281b12}
+.blend-link .recipe:hover{background:var(--cream);color:#281b12}
+@media(max-width:540px){
+  .blend-link{display:grid;gap:10px}
+  .blend-link .recipe{justify-self:start;margin-left:76px;padding:10px 16px}
+}
 blockquote{border-left:4px solid var(--orange);margin:32px 0;padding:0 18px;font-style:italic;font-size:1.15em}
 section,footer{border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:460px){table{font-size:13px}body{font-size:17px}.portrait{width:65px;height:65px}nav a{font-size:14px}}

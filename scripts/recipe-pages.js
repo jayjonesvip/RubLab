@@ -7,6 +7,27 @@ const route = r => hub + r.slug + "/";
 const photo = r => "/assets/recipes/" + r.slug + ".jpg";
 
 module.exports = function generateRecipes({ root, site, recipes, ingredients, slugs, write, esc }) {
+  const issues = require("../weekly-smoke/issues.json");
+  const specials = require("../articles/index.json").filter(a => a.specialEdition && a.path.startsWith("/weekly-smoke/"));
+  const archive = [...issues, ...specials].sort((a, b) => b.slot.localeCompare(a.slot));
+  function hankArticles(id) {
+    const matches = archive.filter(a => a.recipeId === id || a.inspirationId === id);
+    if (!matches.length) return "";
+    const stories = matches.map(a => {
+      const role = a.specialEdition ? "Special edition" : a.recipeId === id ? "Hank’s base recipe" : "This blend inspired the swap";
+      return `<a class="story" href="${esc(a.path)}">
+      <small>${role}</small>
+      <h3>${esc(a.headline || a.shortTitle || a.title)}&nbsp;<span aria-hidden="true">→</span></h3>
+      <p>${esc(a.description)}</p>
+    </a>`;
+    });
+    return `\n<section class="hank">
+    <div class="byline"><img width="66" height="66" loading="lazy" src="/assets/hank-pepper-backyard.webp" alt="">
+      <div><small>The Weekly Smoke</small><h2>From Hank Pepper</h2></div>
+    </div>
+    ${stories.slice(0, 2).join("\n")}${stories.length > 2 ? `<details><summary>More from Hank on this blend (${stories.length - 2})</summary>${stories.slice(2).join("\n")}</details>` : ""}
+  </section>`;
+  }
   const byId = new Map(recipes.map(r => [r.id, r]));
   const entries = Object.entries(notes).map(([id, copy]) => {
     if (!byId.has(id)) throw Error("Missing base recipe " + id);
@@ -145,7 +166,7 @@ ${weights.map(([k, pct]) => `          <tr><th scope="row"><a href="/ingredients
       <aside><small>Make it yours</small><p>${esc(r.tip)}</p>${customize}</aside>
     </section>
   </div>
-</article>
+</article>${hankArticles(id)}
 <section class="more"><h2>Try another blend</h2>
   <div class="grid">${related.slice(0, 3).map(card).join("\n")}</div>
   <a href="/recipes/">Browse all recipes →</a>

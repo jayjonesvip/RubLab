@@ -35,6 +35,22 @@ assert.equal(list.itemListElement.length, presets.length);
 assert.ok(read("index.html").includes('href="/recipes/"'));
 assert.equal(pages.filter(url => url === site + "/recipes/").length, 1);
 const notes = require("./recipe-notes");
+// A column links to both recipes even when the featured swap only borrows
+// one ingredient. Preserve its original pairing as the rotation changes.
+const issues = require("../weekly-smoke/issues.json");
+const specials = require("../articles/index.json").filter(a => a.specialEdition && a.path.startsWith("/weekly-smoke/"));
+const related = new Map(presets.map(r => [r.id, []]));
+for (const story of [...issues, ...specials]) {
+  const article = read("." + story.path + "index.html");
+  const ids = story.specialEdition ? [story.recipeId].filter(Boolean) : [story.recipeId, story.inspirationId];
+  assert.equal(new Set(ids).size, ids.length, story.path);
+  for (const id of ids) {
+    assert.ok(related.has(id), story.path + " missing recipe " + id);
+    assert.ok(article.includes(`href="/recipes/${notes[id].slug}/"`), story.path + " → " + id);
+    assert.ok(article.includes(`href="/?recipe=${id}&amp;grams=100#builder"`), story.path + " → builder");
+    related.get(id).push(story.path);
+  }
+}
 const descriptions = new Set();
 for (const {id, items} of presets) {
   const route = "/recipes/" + notes[id].slug + "/";
@@ -43,6 +59,8 @@ for (const {id, items} of presets) {
   assert.ok(catalog.includes(`href="${route}"`), id);
   assert.ok(list.itemListElement.some(entry => entry.url === url), id);
   const html = read("." + route + "index.html");
+  const linksToHank = [...html.matchAll(/<a class="story" href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(linksToHank.sort(), related.get(id).sort(), id);
   const schema = graph(html).find(node => node["@type"] === "Recipe");
   assert.equal(schema.url, url);
   assert.equal(schema.recipeYield, "100 g");

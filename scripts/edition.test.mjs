@@ -1,6 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {experiment,validate} from './edition.mjs';
+import {experiment,validate,recipeLinks} from './edition.mjs';
+import notes from './recipe-notes.js';
+
+test('each rotation links to the base and inspiration pages alongside their builders',()=>{
+  for(let i=0;i<104;i++){
+    const {original,inspiration}=experiment(i);
+    const html=recipeLinks({recipeId:original.id,inspirationId:inspiration.id});
+    for(const {id} of [original,inspiration]){
+      assert.ok(html.includes(`href="/recipes/${notes[id].slug}/"`));
+      assert.ok(html.includes(`href="/?recipe=${id}&amp;grams=100#builder"`));
+    }
+  }
+});
 
 test('two years of recipe pairs preserve batch weight and change only two quantities',()=>{
   for(let i=0;i<104;i++){
