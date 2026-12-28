@@ -15,6 +15,12 @@ header b{color:var(--cream);font-size:18px}
 header h1{color:var(--cream);font-family:Georgia;margin:6px 0}
 .portrait{flex:none;border:2pt solid #ffae73;border-radius:50%;background:#f6ca70}
 .lead{font-size:1.18em}
+.calculator-special .deck{margin:-.35em 0 1.3em;color:var(--orange);font:italic 1.28em/1.3 Georgia,serif}
+.calculator-special .batch-photo{display:block;width:100%;height:auto;border-radius:16px;margin:1.6em 0}
+.calculator-special .open-tool{display:inline-block;padding:14px 18px;border-radius:9px;background:#ffae73;color:#281b12;font:750 16px/1.35 system-ui;text-decoration:none}
+.calculator-special .open-tool:hover{background:var(--cream)}
+.calculator-special li{padding:4px 0}
+.calculator-special tfoot{color:var(--orange);font-weight:bold}
 article p{text-wrap:pretty}
 aside{margin:36px 0;background:#28221b;border:1px solid #674827;border-radius:16px;padding:clamp(14px,4vw,32px)}
 aside h2,section h2{margin-top:.3em}

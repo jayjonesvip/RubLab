@@ -5,6 +5,19 @@
     "changefreq": "weekly"
   },
   {
+    "path": "/weekly-smoke/how-much-bbq-rub-do-i-need/",
+    "title": "How much BBQ rub do I actually need? I finally did the math.",
+    "specialEdition": true,
+    "recipeId": "base_sweet_rib",
+    "batchGrams": 32,
+    "relatedRecipes": ["base_texas_brisket", "base_spicy_chicken", "base_carolina_bbq", "base_salt_pepper_garlic"],
+    "shortTitle": "How much BBQ rub do I actually need?",
+    "shareTitle": "How much BBQ rub do I actually need?",
+    "sharePhoto": "ribs-and-scale.webp",
+    "slot": "2026-12-28",
+    "description": "Hank Pepper puts PitBlend’s new BBQ Rub Calculator to work on eight pounds of ribs, with a simple shaker trick to find your own seasoning rate."
+  },
+  {
     "path": "/weekly-smoke/2026-12-24-can-onion-powder-make-a-sweet-rib-rub-even-better/",
     "title": "Can onion powder make a sweet rib rub even better?"
   },

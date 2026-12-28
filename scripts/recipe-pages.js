@@ -12,7 +12,7 @@ module.exports = function generateRecipes({ root, site, recipes, ingredients, sl
   const specials = require("../articles/index.json").filter(a => a.specialEdition && a.path.startsWith("/weekly-smoke/"));
   const archive = [...issues, ...specials].sort((a, b) => b.slot.localeCompare(a.slot));
   function hankArticles(id) {
-    const matches = archive.filter(a => a.recipeId === id || a.inspirationId === id);
+    const matches = archive.filter(a => a.recipeId === id || a.inspirationId === id || a.relatedRecipes?.includes(id));
     if (!matches.length) return "";
     const stories = matches.map(a => {
       const role = a.specialEdition ? "Special edition" : a.recipeId === id ? "Hank’s base recipe" : "This blend inspired the swap";

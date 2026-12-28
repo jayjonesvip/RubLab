@@ -59,7 +59,7 @@ export async function buildCovers(force=false){
   ];
   const sheet=await loadImage(local('topics.png'));
   const portrait=await loadImage('assets/hank-pepper-backyard.webp');
-  for(const {path,headline,label,topic} of cards){
+  for(const {path,headline,label,topic,sharePhoto} of cards){
     assert.match(path,/^\/weekly-smoke\/(?:[a-z0-9-]+\/)?$/);
     const file='.'+path+'share.jpg';
     if(!force && existsSync(file)) continue;
@@ -69,7 +69,12 @@ export async function buildCovers(force=false){
     const side=sheet.width/4;
     ctx.fillStyle='#18130f';
     ctx.fillRect(0,0,1200,630);
-    ctx.drawImage(sheet,(tile%4)*side+3,Math.floor(tile/4)*side+3,side-6,side-6,550,-10,650,650);
+    if(sharePhoto){
+      assert.match(sharePhoto,/^[a-z0-9-]+\.webp$/);
+      ctx.drawImage(await loadImage('.'+path+sharePhoto),550,-10,650,650);
+    }else{
+      ctx.drawImage(sheet,(tile%4)*side+3,Math.floor(tile/4)*side+3,side-6,side-6,550,-10,650,650);
+    }
     const fade=ctx.createLinearGradient(550,0,855,0);
     fade.addColorStop(0,'#18130f');
     fade.addColorStop(.4,'rgba(24,19,15,0.86)');

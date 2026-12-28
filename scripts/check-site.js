@@ -61,12 +61,14 @@ const related = new Map(presets.map(r => [r.id, []]));
 for (const story of [...issues, ...specials]) {
   assert.ok(smokeArchive.includes(`href="${story.path}"`), "Archive link to " + story.path);
   const article = read("." + story.path + "index.html");
-  const ids = story.specialEdition ? [story.recipeId].filter(Boolean) : [story.recipeId, story.inspirationId];
+  const ids = story.specialEdition ? [story.recipeId, ...(story.relatedRecipes || [])].filter(Boolean) : [story.recipeId, story.inspirationId];
   assert.equal(new Set(ids).size, ids.length, story.path);
   for (const id of ids) {
     assert.ok(related.has(id), story.path + " missing recipe " + id);
     assert.ok(article.includes(`href="/recipes/${notes[id].slug}/"`), story.path + " → " + id);
-    assert.ok(article.includes(`href="/?recipe=${id}&amp;grams=100#builder"`), story.path + " → builder");
+    if (!story.relatedRecipes?.includes(id)) {
+      assert.ok(article.includes(`href="/?recipe=${id}&amp;grams=${story.batchGrams || 100}#builder"`), story.path + " → builder");
+    }
     related.get(id).push(story.path);
   }
 }
