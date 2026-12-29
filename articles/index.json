@@ -5,6 +5,20 @@
     "changefreq": "weekly"
   },
   {
+    "path": "/weekly-smoke/walmart-dollar-seasoning-bbq-rubs/",
+    "title": "Two BBQ rubs from Walmart’s $1 spice bin",
+    "specialEdition": true,
+    "relatedRecipes": [
+      "base_spicy_chicken",
+      "base_sweet_rib"
+    ],
+    "shortTitle": "Two BBQ rubs from Walmart’s $1 spice bin",
+    "shareTitle": "Two BBQ rubs from Walmart’s $1 spice bin",
+    "sharePhoto": "walmart-spices.webp",
+    "slot": "2026-12-29",
+    "description": "Hank Pepper turns three Great Value seasonings into a peppery chicken rub and a sweet rib rub. Get both 25 g recipes and the cost of each batch."
+  },
+  {
     "path": "/weekly-smoke/how-much-bbq-rub-do-i-need/",
     "title": "How much BBQ rub do I actually need? I finally did the math.",
     "specialEdition": true,
