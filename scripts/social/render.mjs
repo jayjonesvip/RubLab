@@ -71,7 +71,9 @@ export async function buildCovers(force=false){
     ctx.fillRect(0,0,1200,630);
     if(sharePhoto){
       assert.match(sharePhoto,/^[a-z0-9-]+\.webp$/);
-      ctx.drawImage(await loadImage('.'+path+sharePhoto),550,-10,650,650);
+      const photo=await loadImage('.'+path+sharePhoto);
+      const edge=Math.min(photo.width,photo.height);
+      ctx.drawImage(photo,(photo.width-edge)/2,(photo.height-edge)/2,edge,edge,550,-10,650,650);
     }else{
       ctx.drawImage(sheet,(tile%4)*side+3,Math.floor(tile/4)*side+3,side-6,side-6,550,-10,650,650);
     }

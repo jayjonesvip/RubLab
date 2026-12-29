@@ -50,3 +50,9 @@ th a{color:var(--cream)}
 blockquote{border-left:4px solid var(--orange);margin:32px 0;padding:0 18px;font-style:italic;font-size:1.15em}
 section,footer{border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:460px){table{font-size:13px}body{font-size:17px}.portrait{width:65px;height:65px}}
+.budget-special figure{margin:1.6em 0}
+.budget-special figure .batch-photo{margin:0 0 10px}
+.budget-special figcaption{font:14px/1.5 system-ui;color:var(--muted)}
+.budget-special .budget-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.budget-special #recipes{scroll-margin-top:20px}
+@media(max-width:540px){.budget-links a{flex:1 0 100%;text-align:center}}
